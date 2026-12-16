@@ -6,8 +6,8 @@
    keyboard-navigable menu that shows only the best matches.
 
    Integration contract: on selection it sets input.value and fires bubbling
-   `input` + `change` events, so the existing build.js / trade.js `change`
-   handlers (and inventory.js reading .value) keep working unchanged.
+   `input` + `change` events, so the existing build.js `change`
+   handler (and inventory.js reading .value) keeps working unchanged.
 
    Vanilla IIFE, no modules — reads window.__MINEWIND_DATA__ at event time.
    ========================================================================== */
@@ -174,7 +174,7 @@
     }, 0);
   });
 
-  // capture phase so we can pre-empt build.js / trade.js Enter/Escape handlers
+  // capture phase so we can pre-empt build.js / inventory.js Enter/Escape handlers
   document.addEventListener('keydown', function(ev){
     if (ev.target !== curInput || !menu || menu.hidden) return;
     if (ev.key === 'ArrowDown'){

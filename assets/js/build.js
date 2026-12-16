@@ -420,63 +420,6 @@
     </div>`;
   }
 
-  // ---- market offers for the missing essences of the active set ----
-  // Cross-references the unowned essences of the shopping list with the live
-  // Trade listings (window.__TRADE__, set up by trade.js which loads after this
-  // file — only read lazily at render time). Cheapest offer first; legacy
-  // free-text prices can't be compared so they sort last.
-  function marketMarkup(items){
-    const T = window.__TRADE__;
-    if (!T || !T.FB) return '';
-    // one line per distinct missing essence+tier (the same essence on two
-    // slots is still one market search)
-    const missing = [];
-    const seen = new Set();
-    items.filter(i => !i.owned).forEach(it => {
-      const id = norm(it.name) + '|' + it.level;
-      if (seen.has(id)) return;
-      seen.add(id);
-      missing.push(it);
-    });
-    if (!missing.length) return '';
-    T.ensureListings();
-    if (!T.listingsLoaded()){
-      return `<div class="market"><div class="market-head"><h4>${escapeHtml(tr('build.market'))}</h4></div>
-        <p class="market-empty">${escapeHtml(tr('build.marketLoading'))}</p></div>`;
-    }
-    const listings = T.getListings().map(doc => doc.data()).filter(d => d.kind === 'essence');
-    let total = 0, totalKnown = 0;
-    const rows = missing.map(it => {
-      const offers = listings.filter(d => norm(d.essence || '') === norm(it.name) && (d.level || 1) === it.level);
-      offers.sort((a, b) => {
-        const ea = T.priceEggs(a), eb = T.priceEggs(b);
-        if (ea == null && eb == null) return 0;
-        if (ea == null) return 1;
-        if (eb == null) return -1;
-        return ea - eb;
-      });
-      const best = offers[0];
-      const eggs = best ? T.priceEggs(best) : null;
-      if (eggs != null){ total += eggs; totalKnown++; }
-      const offer = best
-        ? `<span class="market-price">${escapeHtml(T.formatPrice(best))}</span>
-           <span class="market-seller">${escapeHtml(best.seller || '?')}${offers.length > 1 ? ` <span class="market-more">+${offers.length - 1}</span>` : ''}</span>`
-        : `<span class="market-none">${escapeHtml(tr('build.marketNone'))}</span>`;
-      return `<div class="market-row${best ? '' : ' none'}">
-        <span class="buy-name">${escapeHtml(it.name)}</span>
-        <span class="buy-lvl">${ROMAN[it.level-1]}</span>
-        ${offer}
-      </div>`;
-    }).join('');
-    const totalLabel = totalKnown
-      ? `<span class="stat-cost" title="${escapeHtml(tr('build.marketTotal'))}">≈ ${Math.round(total / 64 * 10) / 10}s${totalKnown < missing.length ? ' +' : ''}</span>`
-      : '';
-    return `<div class="market">
-      <div class="market-head"><h4>${escapeHtml(tr('build.market'))}</h4>${totalLabel}</div>
-      <div class="market-list">${rows}</div>
-    </div>`;
-  }
-
   // Is this essence+tier in the in-game inventory (Inventaire tab)? Read from
   // localStorage at render time — inventory.js dispatches 'invchange' on save.
   function invHas(name, level){
@@ -541,7 +484,6 @@
         </div>
       </div>
       <div class="buy-list">${rows}</div>
-      ${marketMarkup(items)}
     </div>`;
   }
 
@@ -726,15 +668,11 @@
 
   // ---- tabs ----
   const TAB_KEY = 'minewind-tab';
-  const tradeView = document.getElementById('trade-view');
-  const modView = document.getElementById('mod-view');
   const invView = document.getElementById('inv-view');
   let built = false;
   function setTab(tab){
     codexView.hidden = tab !== 'codex';
     buildView.hidden = tab !== 'build';
-    if (tradeView) tradeView.hidden = tab !== 'trade';
-    if (modView) modView.hidden = tab !== 'mod';
     if (invView) invView.hidden = tab !== 'inv';
     tabs.querySelectorAll('.tab').forEach(b => {
       const on = b.getAttribute('data-tab') === tab;
@@ -769,21 +707,11 @@
   });
   const imported = importFromHash();
   const savedTab = localStorage.getItem(TAB_KEY);
-  setTab(imported ? 'build' : (savedTab === 'build' || savedTab === 'trade' || savedTab === 'inv') ? savedTab : 'codex');
+  setTab(imported ? 'build' : (savedTab === 'build' || savedTab === 'inv') ? savedTab : 'codex');
 
   // refresh the "in your inventory" badges when the Inventaire tab changes
   document.addEventListener('invchange', () => {
     if (built && !buildView.hidden) renderBuild();
-  });
-
-  // refresh the market offers section when trade listings arrive/change
-  // (skip while the user is typing in the set-name field: a re-render would
-  // steal the focus)
-  document.addEventListener('tradelistings', () => {
-    if (!built || buildView.hidden) return;
-    const focused = document.activeElement;
-    if (focused && (focused.id === 'set-name' || focused.classList.contains('ess-input'))) return;
-    renderBuild();
   });
 
   // ---- keep in sync with language switches from app.js ----

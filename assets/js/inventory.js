@@ -136,15 +136,15 @@
       </div>
       <div class="inv-panel">
         <div class="inv-add">
-          <label class="trade-field inv-field-ess">
-            <span class="trade-sub">${escapeHtml(tr('inv.essenceLabel'))}</span>
-            <input id="inv-ess" class="trade-input" type="text" data-esspick placeholder="${escapeHtml(tr('inv.searchEssence'))}" autocomplete="off" spellcheck="false">
+          <label class="form-field inv-field-ess">
+            <span class="form-label">${escapeHtml(tr('inv.essenceLabel'))}</span>
+            <input id="inv-ess" class="form-input" type="text" data-esspick placeholder="${escapeHtml(tr('inv.searchEssence'))}" autocomplete="off" spellcheck="false">
           </label>
-          <label class="trade-field inv-field-lvl">
-            <span class="trade-sub">${escapeHtml(tr('levelWord'))}</span>
-            <select id="inv-lvl" class="trade-select"></select>
+          <label class="form-field inv-field-lvl">
+            <span class="form-label">${escapeHtml(tr('levelWord'))}</span>
+            <select id="inv-lvl" class="form-select"></select>
           </label>
-          <button id="inv-add-btn" class="trade-publish" type="button">${escapeHtml(tr('inv.add'))}</button>
+          <button id="inv-add-btn" class="form-submit" type="button">${escapeHtml(tr('inv.add'))}</button>
         </div>
         ${items.length ? `<div class="inv-list">${rows}</div>` : `<p class="inv-empty">${escapeHtml(tr('inv.empty'))}</p>`}
       </div>`;

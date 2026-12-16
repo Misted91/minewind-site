@@ -1,8 +1,7 @@
 /*
    inventory.css — Inventory tab: owned in-game essences (add form, list, stats)
-   Header uses the shared .view-head template (chrome.css). Reuses
-   .trade-field/.trade-sub/.trade-input/.trade-select/.trade-publish (trade.css)
-   and .buy-name/.buy-lvl/.buy-price/.stat-own/.stat-cost/.chip-x (build.css).
+   Header uses the shared .view-head template (chrome.css) and reuses
+   .buy-name/.buy-lvl/.buy-price/.stat-own/.stat-cost/.chip-x (build.css).
 */
 
 .inv-panel{
@@ -14,15 +13,65 @@
 .inv-stats{ font-family: var(--font-mono); font-size:11.5px; }
 .inv-empty{ margin:0; font-size:13.5px; color: var(--text-dim); }
 
+/* add-form controls */
+.form-field{ display:flex; flex-direction:column; gap:4px; }
+.form-field .form-label{ margin:0; }
+.form-field .form-select{ width:100%; }
+.form-label{
+  font-family: var(--font-mono);
+  font-size:10.5px; letter-spacing:0.05em; text-transform:uppercase;
+  color: var(--text-faint);
+  margin:4px 0 -2px;
+}
+.form-input{
+  font-family: var(--font-sans);
+  font-size:14px;
+  color: var(--text);
+  background: var(--bg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:9px 12px;
+  outline:none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.form-input::placeholder{ color: var(--text-faint); }
+.form-input:focus{ border-color: var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.form-select{
+  font-family: var(--font-mono);
+  font-size:12px;
+  color: var(--text-dim);
+  background: var(--bg);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:4px 6px;
+  cursor:pointer;
+}
+.form-select:disabled{ opacity:0.55; cursor:default; }
+.form-submit{
+  align-self:flex-start;
+  font-family: var(--font-sans);
+  font-size:14px; font-weight:600;
+  color: var(--on-accent);
+  background: var(--accent);
+  border:1px solid var(--accent);
+  border-radius:8px;
+  padding:10px 18px;
+  cursor:pointer;
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.form-submit:hover{ filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 8px 20px -10px var(--accent); }
+.form-submit:active{ transform: translateY(0) scale(0.98); }
+.form-submit:disabled{ opacity:0.6; cursor:default; transform:none; box-shadow:none; }
+
 /* add form: labelled essence + level fields, button aligned on the fields */
 .inv-add{ display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-bottom:16px; }
 .inv-field-ess{ flex:1 1 240px; min-width:0; }
 .inv-field-lvl{ flex:0 0 172px; min-width:0; }
-.inv-add .trade-input,
-.inv-add .trade-select,
-.inv-add .trade-publish{ height:40px; }
-.inv-add .trade-select{ font-size:12.5px; padding:0 8px; border-radius:8px; }
-.inv-add .trade-publish{ flex:0 0 auto; align-self:flex-end; padding-top:0; padding-bottom:0; }
+.inv-add .form-input,
+.inv-add .form-select,
+.inv-add .form-submit{ height:40px; }
+.inv-add .form-select{ font-size:12.5px; padding:0 8px; border-radius:8px; }
+.inv-add .form-submit{ flex:0 0 auto; align-self:flex-end; padding-top:0; padding-bottom:0; }
 
 .inv-list{ display:flex; flex-direction:column; gap:1px; }
 .inv-row{

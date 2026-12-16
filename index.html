@@ -9,13 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/base.css?v=20261001a">
+<link rel="stylesheet" href="assets/css/base.css?v=20261216a">
 <link rel="stylesheet" href="assets/css/chrome.css?v=20261001a">
 <link rel="stylesheet" href="assets/css/codex.css?v=20261001a">
-<link rel="stylesheet" href="assets/css/build.css?v=20261001a">
-<link rel="stylesheet" href="assets/css/trade.css?v=20261001a">
-<link rel="stylesheet" href="assets/css/inventory.css?v=20261001a">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261001a">
+<link rel="stylesheet" href="assets/css/build.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/inventory.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261216a">
 <script>
   // set theme + active tab before paint to avoid a flash
   try {
@@ -23,7 +22,7 @@
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
     // same rule as setTab() in build.js: a shared-set link opens Équipement, else the saved tab
     var tab = /[#&]s=/.test(location.hash) ? 'build' : localStorage.getItem('minewind-tab');
-    document.documentElement.setAttribute('data-tab', (tab === 'build' || tab === 'trade' || tab === 'inv') ? tab : 'codex');
+    document.documentElement.setAttribute('data-tab', (tab === 'build' || tab === 'inv') ? tab : 'codex');
   } catch (e) {}
 </script>
 </head>
@@ -49,8 +48,6 @@
     <button class="tab active" type="button" role="tab" id="tab-codex" aria-controls="codex-view" aria-selected="true" data-tab="codex">Codex</button>
     <button class="tab" type="button" role="tab" id="tab-build" aria-controls="build-view" aria-selected="false" data-tab="build" data-i18n="build.tab">Équipement</button>
     <button class="tab" type="button" role="tab" id="tab-inv" aria-controls="inv-view" aria-selected="false" data-tab="inv" data-i18n="inv.tab">Inventaire</button>
-    <button class="tab" type="button" role="tab" id="tab-trade" aria-controls="trade-view" aria-selected="false" data-tab="trade" data-i18n="trade.tab">Trade</button>
-    <button class="tab" type="button" role="tab" id="tab-mod" aria-controls="mod-view" aria-selected="false" data-tab="mod" data-i18n="trade.modTab" hidden>Modération</button>
   </nav>
 
   <div id="codex-view" role="tabpanel" aria-labelledby="tab-codex">
@@ -94,14 +91,6 @@
     <div id="inv-inner"></div>
   </div>
 
-  <div id="trade-view" role="tabpanel" aria-labelledby="tab-trade" hidden>
-    <div id="trade-inner"></div>
-  </div>
-
-  <div id="mod-view" role="tabpanel" aria-labelledby="tab-mod" hidden>
-    <div id="mod-inner"></div>
-  </div>
-
   <footer>
     <span data-i18n="footer1">Données extraites des fichiers de prix &amp; descriptions Minewind — 256 essences répertoriées.</span><br>
     <span data-i18n="footer2">Les prix sont des paliers indicatifs issus d'échanges observés par la communauté, pas des valeurs fixes.</span><br>
@@ -111,23 +100,16 @@
 </div>
 
 <script src="assets/js/data.js?v=20250701c"></script>
-<script src="assets/js/i18n/fr.js?v=20261001a"></script>
-<script src="assets/js/i18n/en.js?v=20261001a"></script>
-<script src="assets/js/i18n/de.js?v=20261001a"></script>
-<script src="assets/js/i18n/es.js?v=20261001a"></script>
-<script src="assets/js/i18n/it.js?v=20261001a"></script>
+<script src="assets/js/i18n/fr.js?v=20261216a"></script>
+<script src="assets/js/i18n/en.js?v=20261216a"></script>
+<script src="assets/js/i18n/de.js?v=20261216a"></script>
+<script src="assets/js/i18n/es.js?v=20261216a"></script>
+<script src="assets/js/i18n/it.js?v=20261216a"></script>
 <script src="assets/js/i18n/index.js?v=20250701c"></script>
-<script src="assets/js/esspicker.js?v=20260709a"></script>
-<script src="assets/js/selectpick.js?v=20261001a"></script>
+<script src="assets/js/esspicker.js?v=20261216a"></script>
+<script src="assets/js/selectpick.js?v=20261216a"></script>
 <script src="assets/js/codex.js?v=20261001a"></script>
-<script src="assets/js/build.js?v=20261001a"></script>
-<script src="assets/js/inventory.js?v=20261001a"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
-<script src="assets/js/firebase-init.js?v=20260706a"></script>
-<script src="assets/js/trade.js?v=20261001a"></script>
-<script src="assets/js/trade-mod.js?v=20261001a"></script>
+<script src="assets/js/build.js?v=20261216a"></script>
+<script src="assets/js/inventory.js?v=20261216a"></script>
 </body>
 </html>

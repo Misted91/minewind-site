@@ -27,19 +27,14 @@ sert le dossier. Pas d'étape de compilation.
     `<input data-esspick>` (remplace le `<datalist>` natif non stylable).
     Expose `window.EssPicker.filters` pour des filtres de candidats par input ;
     `build.js` y enregistre `filters.build` (essences éligibles à un slot).
+  - `selectpick.js` : dropdown stylé partagé pour les `<select>` natifs
+    (`.form-select`, `.lvl-select`, `.soul-count`).
   - `codex.js` : logique onglet Codex (recherche, cartes, thème, guide, langue).
   - `build.js` : logique onglet Équipement (sets multiples, slots, liste d'achat).
-    Gère aussi la barre d'onglets globale (Codex/Équipement/Inventaire/Trade/Mod).
+    Gère aussi la barre d'onglets globale (Codex/Équipement/Inventaire).
   - `inventory.js` : onglet Inventaire (essences possédées en jeu, quantités,
     valeur estimée). Persiste `minewind-inventory` et émet `invchange`, que
     `build.js` écoute pour le badge « dans ton inventaire » de la liste d'achat.
-  - `firebase-init.js` : init Firebase (compat SDK) + App Check ; expose
-    `window.__FB__`. `null` si le SDK CDN est bloqué.
-  - `trade.js` : onglet Marché (gate de vérification, formulaire de vente,
-    annonces, expiration). Expose `window.__TRADE__` (état + helpers partagés).
-  - `trade-mod.js` : onglet Modération (rendu du panneau, abonnements admin,
-    actions valider/rejeter, ban/déban, gestion des modos owner-only). Lit et
-    complète `window.__TRADE__` ; **se charge après** `trade.js`.
 - `csv/` : sources brutes (`prices`, `aliases`, `explanations`) ayant servi à
   produire `data.js`.
 - `README.md` : doc utilisateur de la structure.
@@ -65,14 +60,10 @@ sert le dossier. Pas d'étape de compilation.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → trade → inventory → responsive`.
-- JS : `data → i18n/{langues} → i18n/index → esspicker → codex → build →
-  inventory → firebase-init → trade → trade-mod`. `esspicker.js` **doit** venir
-  avant `build.js` (qui enregistre son filtre via `window.EssPicker`).
-  `trade-mod.js` **doit** venir après `trade.js` : il
-  consomme `window.__TRADE__` que `trade.js` met en place (helpers, état partagé
-  `verifiedByUid`/`verifiedPseudos` par référence, `getUid`), et y enregistre en
-  retour `renderAdmin` / `checkModerator` que `trade.js` appelle de façon gardée.
+- CSS : `base → chrome → codex → build → inventory → responsive`.
+- JS : `data → i18n/{langues} → i18n/index → esspicker → selectpick → codex →
+  build → inventory`. `esspicker.js` **doit** venir avant `build.js` (qui
+  enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI
 

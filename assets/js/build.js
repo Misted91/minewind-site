@@ -669,11 +669,13 @@
   // ---- tabs ----
   const TAB_KEY = 'minewind-tab';
   const invView = document.getElementById('inv-view');
+  const talentsView = document.getElementById('talents-view');
   let built = false;
   function setTab(tab){
     codexView.hidden = tab !== 'codex';
     buildView.hidden = tab !== 'build';
     if (invView) invView.hidden = tab !== 'inv';
+    if (talentsView) talentsView.hidden = tab !== 'talents';
     tabs.querySelectorAll('.tab').forEach(b => {
       const on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('active', on);
@@ -707,7 +709,8 @@
   });
   const imported = importFromHash();
   const savedTab = localStorage.getItem(TAB_KEY);
-  setTab(imported ? 'build' : (savedTab === 'build' || savedTab === 'inv') ? savedTab : 'codex');
+  const talentsLink = /[#&]t=/.test(location.hash || '');
+  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'inv' || savedTab === 'talents') ? savedTab : 'codex');
 
   // refresh the "in your inventory" badges when the Inventaire tab changes
   document.addEventListener('invchange', () => {

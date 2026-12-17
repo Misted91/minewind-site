@@ -15,6 +15,7 @@ minewind-site/
 │  │  ├─ codex.css           onglet Codex : recherche, légende, boutons aléatoires, cartes
 │  │  ├─ build.css           onglet Équipement : sets, slots, âmes, liste d'achat
 │  │  ├─ inventory.css       onglet Inventaire : essences possédées en jeu
+│  │  ├─ talents.css         onglet Talents : planificateur Warrior/Rogue/Wizard
 │  │  └─ responsive.css      media queries + préférences de mouvement (chargé en dernier)
 │  └─ js/
 │     ├─ data.js            données des essences (généré — ne pas éditer à la main)
@@ -25,7 +26,9 @@ minewind-site/
 │     ├─ build.js           logique de l'onglet Équipement (sets, slots, liste d'achat)
 │     ├─ esspicker.js       combobox autocomplete partagé (essences)
 │     ├─ selectpick.js      dropdown stylé partagé pour les <select>
-│     └─ inventory.js       onglet Inventaire : essences possédées en jeu (localStorage)
+│     ├─ inventory.js       onglet Inventaire : essences possédées en jeu (localStorage)
+│     ├─ talents-data.js    données des 142 talents (captures en jeu, Origin)
+│     └─ talents.js         planificateur de talents (31 points, partage par lien)
 └─ csv/                     sources brutes (prix, alias, descriptions) ayant servi à data.js
 ```
 
@@ -34,9 +37,9 @@ minewind-site/
 Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
-- **CSS** : `base → chrome → codex → build → inventory → responsive` (cascade).
+- **CSS** : `base → chrome → codex → build → inventory → talents → responsive` (cascade).
 - **JS** : `data` puis les langues `i18n/*` puis `i18n/index` puis `esspicker`,
-  `selectpick`, `codex`, `build` et `inventory`.
+  `selectpick`, `codex`, `build`, `inventory`, `talents-data` et `talents`.
 
 ## Cache busting
 

@@ -114,5 +114,32 @@ window.__I18N_STRINGS__.fr = {
     essenceLabel: 'Essence',
     qtyDec: 'Diminuer la quantité',
     qtyInc: 'Augmenter la quantité'
+  },
+  talents: {
+    tab: 'Talents',
+    heading: 'Planificateur de talents',
+    intro: '31 points de talent au niveau global 30 (1 par niveau + 1). Un palier se débloque avec le nombre de points indiqué dépensés dans sa classe. Sauvegardé automatiquement sur cet appareil.',
+    spent: 'Points dépensés',
+    remaining: '{n} restants',
+    classPoints: '{n} pts',
+    tier: '{p} points',
+    tierLocked: 'Verrouillé : dépense {p} points en {cls} pour débloquer ce palier.',
+    search: 'Rechercher un talent…',
+    allTags: 'Toutes les catégories',
+    reset: 'Réinitialiser',
+    resetConfirm: 'Réinitialiser tous tes talents ?',
+    share: 'Partager',
+    shareCopied: 'Lien copié !',
+    source: 'Données transcrites de captures en jeu (mise à jour Origin, décembre 2026). Noms et descriptions en anglais, comme en jeu.',
+    resetInfo: 'En jeu, « Forget all talents » rembourse tous les points, gratuitement une fois par heure.',
+    blockedTier: '{name} est verrouillé : il faut {p} points dépensés en {cls} avant ce palier (tu en as {n}).',
+    blockedTotal: 'Plafond atteint : 31 points de talent maximum.',
+    blockedRemove: 'Retrait bloqué : le palier {p} points de {cls} a besoin de {p} points dépensés avant lui. Retire d’abord les talents de ce palier.',
+    blockedMax: '{name} est déjà au niveau maximum.',
+    levelOf: 'Niveau {n}/{max}',
+    requires: '{skill} {level}',
+    inc: 'Ajouter un point à {name}',
+    dec: 'Retirer un point à {name}',
+    noResults: 'Aucun talent ne correspond à ta recherche.'
   }
 };

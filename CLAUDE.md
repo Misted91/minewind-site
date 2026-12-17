@@ -17,6 +17,7 @@ sert le dossier. Pas d'étape de compilation.
   - `codex.css` : onglet Codex (recherche, légende, boutons aléatoires, cartes)
   - `build.css` : onglet Équipement (sets, slots, âmes, liste d'achat)
   - `inventory.css` : onglet Inventaire (essences possédées en jeu)
+  - `talents.css` : onglet Talents (planificateur Warrior/Rogue/Wizard)
   - `responsive.css` : media queries + reduced-motion — **chargé en dernier**
 - `assets/js/`
   - `data.js` : données des essences. **Généré** — ne pas éditer à la main.
@@ -35,6 +36,12 @@ sert le dossier. Pas d'étape de compilation.
   - `inventory.js` : onglet Inventaire (essences possédées en jeu, quantités,
     valeur estimée). Persiste `minewind-inventory` et émet `invchange`, que
     `build.js` écoute pour le badge « dans ton inventaire » de la liste d'achat.
+  - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard),
+    transcrites de captures en jeu (Origin, déc. 2026). **Ordre append-only** :
+    les liens de partage `#t=` encodent les niveaux par index dans chaque classe.
+  - `talents.js` : planificateur de talents (paliers 0–30 points par classe,
+    plafond 31 points, retrait bloqué si un palier deviendrait orphelin,
+    partage `#t=`, persistance `minewind-talents`).
 - `csv/` : sources brutes (`prices`, `aliases`, `explanations`) ayant servi à
   produire `data.js`.
 - `README.md` : doc utilisateur de la structure.
@@ -55,14 +62,14 @@ sert le dossier. Pas d'étape de compilation.
   rechargement navigateur. `legal.html` charge aussi `base.css` : y reporter la
   même version.
 - **Persistance** : `localStorage` (`minewind-theme`, `minewind-lang`,
-  `minewind-tab`, `minewind-builds`, `minewind-inventory`). `build.js` migre l'ancien format
+  `minewind-tab`, `minewind-builds`, `minewind-inventory`, `minewind-talents`). `build.js` migre l'ancien format
   `minewind-build` → `minewind-builds`.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → inventory → responsive`.
+- CSS : `base → chrome → codex → build → inventory → talents → responsive`.
 - JS : `data → i18n/{langues} → i18n/index → esspicker → selectpick → codex →
-  build → inventory`. `esspicker.js` **doit** venir avant `build.js` (qui
+  build → inventory → talents-data → talents`. `esspicker.js` **doit** venir avant `build.js` (qui
   enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI

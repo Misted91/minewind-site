@@ -114,5 +114,32 @@ window.__I18N_STRINGS__.de = {
     essenceLabel: 'Essenz',
     qtyDec: 'Menge verringern',
     qtyInc: 'Menge erhöhen'
+  },
+  talents: {
+    tab: 'Talente',
+    heading: 'Talentplaner',
+    intro: '31 Talentpunkte auf globaler Stufe 30 (1 pro Stufe + 1). Eine Stufe wird freigeschaltet, sobald die angezeigte Punktzahl in ihrer Klasse ausgegeben wurde. Automatisch auf diesem Gerät gespeichert.',
+    spent: 'Ausgegebene Punkte',
+    remaining: '{n} übrig',
+    classPoints: '{n} Pkt.',
+    tier: '{p} Punkte',
+    tierLocked: 'Gesperrt: Gib {p} Punkte in {cls} aus, um diese Stufe freizuschalten.',
+    search: 'Talent suchen…',
+    allTags: 'Alle Kategorien',
+    reset: 'Zurücksetzen',
+    resetConfirm: 'Alle Talente zurücksetzen?',
+    share: 'Teilen',
+    shareCopied: 'Link kopiert!',
+    source: 'Daten aus Screenshots im Spiel transkribiert (Origin-Update, Dezember 2026). Namen und Beschreibungen auf Englisch, wie im Spiel.',
+    resetInfo: 'Im Spiel erstattet „Forget all talents“ alle Punkte, kostenlos einmal pro Stunde.',
+    blockedTier: '{name} ist gesperrt: Du brauchst {p} ausgegebene Punkte in {cls} vor dieser Stufe (du hast {n}).',
+    blockedTotal: 'Maximum erreicht: höchstens 31 Talentpunkte.',
+    blockedRemove: 'Entfernen blockiert: Die {p}-Punkte-Stufe von {cls} braucht {p} davor ausgegebene Punkte. Entferne zuerst die Talente dieser Stufe.',
+    blockedMax: '{name} ist bereits auf Maximalstufe.',
+    levelOf: 'Stufe {n}/{max}',
+    requires: '{skill} {level}',
+    inc: 'Einen Punkt zu {name} hinzufügen',
+    dec: 'Einen Punkt von {name} entfernen',
+    noResults: 'Kein Talent entspricht deiner Suche.'
   }
 };

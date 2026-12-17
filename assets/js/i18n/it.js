@@ -114,5 +114,32 @@ window.__I18N_STRINGS__.it = {
     essenceLabel: 'Essenza',
     qtyDec: 'Diminuisci la quantità',
     qtyInc: 'Aumenta la quantità'
+  },
+  talents: {
+    tab: 'Talenti',
+    heading: 'Pianificatore di talenti',
+    intro: '31 punti talento al livello globale 30 (1 per livello + 1). Un livello si sblocca spendendo il numero di punti indicato nella sua classe. Salvato automaticamente su questo dispositivo.',
+    spent: 'Punti spesi',
+    remaining: '{n} rimasti',
+    classPoints: '{n} pt',
+    tier: '{p} punti',
+    tierLocked: 'Bloccato: spendi {p} punti in {cls} per sbloccare questo livello.',
+    search: 'Cerca un talento…',
+    allTags: 'Tutte le categorie',
+    reset: 'Reimposta',
+    resetConfirm: 'Reimpostare tutti i talenti?',
+    share: 'Condividi',
+    shareCopied: 'Link copiato!',
+    source: 'Dati trascritti da screenshot in gioco (aggiornamento Origin, dicembre 2026). Nomi e descrizioni in inglese, come in gioco.',
+    resetInfo: 'In gioco, «Forget all talents» rimborsa tutti i punti, gratis una volta all’ora.',
+    blockedTier: '{name} è bloccato: servono {p} punti spesi in {cls} prima di questo livello (ne hai {n}).',
+    blockedTotal: 'Limite raggiunto: massimo 31 punti talento.',
+    blockedRemove: 'Rimozione bloccata: il livello da {p} punti di {cls} richiede {p} punti spesi prima. Rimuovi prima i talenti di quel livello.',
+    blockedMax: '{name} è già al livello massimo.',
+    levelOf: 'Livello {n}/{max}',
+    requires: '{skill} {level}',
+    inc: 'Aggiungi un punto a {name}',
+    dec: 'Rimuovi un punto da {name}',
+    noResults: 'Nessun talento corrisponde alla ricerca.'
   }
 };

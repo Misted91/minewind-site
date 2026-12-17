@@ -114,5 +114,32 @@ window.__I18N_STRINGS__.en = {
     essenceLabel: 'Essence',
     qtyDec: 'Decrease quantity',
     qtyInc: 'Increase quantity'
+  },
+  talents: {
+    tab: 'Talents',
+    heading: 'Talent planner',
+    intro: '31 talent points at global level 30 (1 per level + 1). A tier unlocks once you have spent the shown number of points in its class. Saved automatically on this device.',
+    spent: 'Points spent',
+    remaining: '{n} left',
+    classPoints: '{n} pts',
+    tier: '{p} points',
+    tierLocked: 'Locked: spend {p} points in {cls} to unlock this tier.',
+    search: 'Search a talent…',
+    allTags: 'All categories',
+    reset: 'Reset',
+    resetConfirm: 'Reset all your talents?',
+    share: 'Share',
+    shareCopied: 'Link copied!',
+    source: 'Data transcribed from in-game screenshots (Origin update, December 2026).',
+    resetInfo: 'In game, “Forget all talents” refunds every point, free once per hour.',
+    blockedTier: '{name} is locked: you need {p} points spent in {cls} before this tier (you have {n}).',
+    blockedTotal: 'Cap reached: 31 talent points maximum.',
+    blockedRemove: 'Removal blocked: the {p}-point {cls} tier needs {p} points spent before it. Remove that tier’s talents first.',
+    blockedMax: '{name} is already at max level.',
+    levelOf: 'Level {n}/{max}',
+    requires: '{skill} {level}',
+    inc: 'Add a point to {name}',
+    dec: 'Remove a point from {name}',
+    noResults: 'No talent matches your search.'
   }
 };

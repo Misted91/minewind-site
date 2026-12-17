@@ -140,6 +140,8 @@ window.__I18N_STRINGS__.fr = {
     requires: '{skill} {level}',
     inc: 'Ajouter un point à {name}',
     dec: 'Retirer un point à {name}',
-    noResults: 'Aucun talent ne correspond à ta recherche.'
+    noResults: 'Aucun talent ne correspond à ta recherche.',
+    alsoIn: 'Résultats aussi dans :',
+    classMenu: 'Choisir une classe',
   }
 };

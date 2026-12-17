@@ -200,6 +200,23 @@
   var activeTag = '';
   var message = '';
   var built = false;
+  var CLASS_KEY = 'minewind-talents-class';
+  var activeClass = 'Warrior';
+  try {
+    var savedClass = localStorage.getItem(CLASS_KEY);
+    if (CLASSES.indexOf(savedClass) >= 0) activeClass = savedClass;
+  } catch (e) {}
+  function setClass(cls){
+    if (CLASSES.indexOf(cls) < 0) return;
+    activeClass = cls;
+    try { localStorage.setItem(CLASS_KEY, cls); } catch (e) {}
+    renderDynamic();
+    // Bring the top of the planner back into view when switching from deep in a class.
+    var anchor = document.getElementById('talent-summary');
+    if (anchor && window.scrollY > anchor.offsetTop + 40){
+      window.scrollTo({ top: Math.max(0, anchor.offsetTop - 12), behavior: 'smooth' });
+    }
+  }
 
   function allTags(){
     var seen = {}, out = [];
@@ -241,46 +258,61 @@
       '</span></div></article>';
   }
 
-  function classesHtml(){
-    var anyVisible = false;
-    var html = CLASSES.map(function(cls){
-      var spent = classPoints(state, cls);
-      var desc = (DATA.meta.classes || {})[cls] || '';
-      var tiers = TIERS.map(function(p){
-        var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p && matches(t); });
-        if (!talents.length) return '';
-        anyVisible = true;
-        var locked = spent < p;
-        var note = locked
-          ? '<span class="talent-tier-lock">' + escapeHtml(fmt(tr('talents.tierLocked'), { p: p, cls: cls })) + '</span>'
-          : '';
-        return '<section class="talent-tier' + (locked ? ' locked' : '') + '">' +
-          '<div class="talent-tier-head"><span class="talent-tier-label">' + escapeHtml(fmt(tr('talents.tier'), { p: p })) + '</span>' + note + '</div>' +
-          '<div class="talent-grid">' + talents.map(function(t){ return cardHtml(cls, t); }).join('') + '</div></section>';
-      }).join('');
-      if (!tiers) return '';
-      return '<section class="talent-class"><div class="talent-class-head">' +
-        '<h3 class="talent-class-name">' + escapeHtml(cls) + '</h3>' +
-        '<span class="talent-class-desc">' + escapeHtml(desc) + '</span>' +
-        '<span class="talent-class-points">' + escapeHtml(fmt(tr('talents.classPoints'), { n: spent })) + '</span></div>' +
-        tiers + '</section>';
+  // One class at a time (picked in the sticky class menu). Search/filter apply
+  // to the displayed class; matches in the other classes are offered as
+  // switch buttons so nothing looks lost.
+  function otherMatchesHtml(){
+    if (!query && !activeTag) return '';
+    var chips = CLASSES.filter(function(cls){ return cls !== activeClass; }).map(function(cls){
+      var n = (DATA.classes[cls] || []).filter(matches).length;
+      if (!n) return '';
+      return '<button type="button" class="talent-other-chip" data-cls="' + escapeHtml(cls) + '">' +
+        escapeHtml(cls) + ' · ' + n + '</button>';
     }).join('');
-    if (!anyVisible) html = '<p class="talent-empty">' + escapeHtml(tr('talents.noResults')) + '</p>';
-    return html;
+    if (!chips) return '';
+    return '<p class="talent-other">' + escapeHtml(tr('talents.alsoIn')) + ' ' + chips + '</p>';
+  }
+
+  function classesHtml(){
+    var cls = activeClass;
+    var spent = classPoints(state, cls);
+    var desc = (DATA.meta.classes || {})[cls] || '';
+    var tiers = TIERS.map(function(p){
+      var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p && matches(t); });
+      if (!talents.length) return '';
+      var locked = spent < p;
+      var note = locked
+        ? '<span class="talent-tier-lock">' + escapeHtml(fmt(tr('talents.tierLocked'), { p: p, cls: cls })) + '</span>'
+        : '';
+      return '<section class="talent-tier' + (locked ? ' locked' : '') + '">' +
+        '<div class="talent-tier-head"><span class="talent-tier-label">' + escapeHtml(fmt(tr('talents.tier'), { p: p })) + '</span>' + note + '</div>' +
+        '<div class="talent-grid">' + talents.map(function(t){ return cardHtml(cls, t); }).join('') + '</div></section>';
+    }).join('');
+    var body = tiers || '<p class="talent-empty">' + escapeHtml(tr('talents.noResults')) + '</p>';
+    return '<section class="talent-class"><div class="talent-class-head">' +
+      '<h3 class="talent-class-name">' + escapeHtml(cls) + '</h3>' +
+      '<span class="talent-class-desc">' + escapeHtml(desc) + '</span>' +
+      '<span class="talent-class-points">' + escapeHtml(fmt(tr('talents.classPoints'), { n: spent })) + '</span></div>' +
+      otherMatchesHtml() + body + '</section>';
   }
 
   function summaryHtml(){
     var total = totalPoints(state);
-    var chips = CLASSES.map(function(cls){
-      return '<span class="talent-sum-chip"><strong>' + escapeHtml(cls) + '</strong> ' +
-        escapeHtml(fmt(tr('talents.classPoints'), { n: classPoints(state, cls) })) + '</span>';
+    var tabs = CLASSES.map(function(cls){
+      var active = cls === activeClass;
+      return '<button type="button" class="talent-class-tab' + (active ? ' active' : '') + '" data-cls="' + escapeHtml(cls) + '"' +
+        ' role="tab" aria-selected="' + active + '">' +
+        '<span class="talent-class-tab-name">' + escapeHtml(cls) + '</span>' +
+        '<span class="talent-class-tab-pts">' + escapeHtml(fmt(tr('talents.classPoints'), { n: classPoints(state, cls) })) + '</span></button>';
     }).join('');
     var pct = Math.round(total / MAX_POINTS * 100);
     return '<div class="talent-summary">' +
+      '<div class="talent-class-tabs" role="tablist" aria-label="' + escapeHtml(tr('talents.classMenu')) + '">' + tabs + '</div>' +
+      '<div class="talent-sum-row">' +
       '<span class="talent-sum-total">' + escapeHtml(tr('talents.spent')) + ' : <strong>' + total + ' / ' + MAX_POINTS + '</strong>' +
       ' <span class="talent-sum-left">(' + escapeHtml(fmt(tr('talents.remaining'), { n: MAX_POINTS - total })) + ')</span></span>' +
       '<span class="talent-sum-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
-      chips + '</div>' +
+      '</div></div>' +
       (message ? '<p class="talent-message" role="status">' + escapeHtml(message) + '</p>' : '');
   }
 
@@ -359,6 +391,8 @@
   var inner = document.getElementById('talents-inner');
   if (inner){
     inner.addEventListener('click', function(ev){
+      var clsBtn = ev.target.closest('[data-cls]');
+      if (clsBtn){ setClass(clsBtn.getAttribute('data-cls')); return; }
       var inc = ev.target.closest('[data-inc]');
       var dec = ev.target.closest('[data-dec]');
       var btn = inc || dec;

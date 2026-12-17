@@ -140,6 +140,8 @@ window.__I18N_STRINGS__.de = {
     requires: '{skill} {level}',
     inc: 'Einen Punkt zu {name} hinzufügen',
     dec: 'Einen Punkt von {name} entfernen',
-    noResults: 'Kein Talent entspricht deiner Suche.'
+    noResults: 'Kein Talent entspricht deiner Suche.',
+    alsoIn: 'Auch gefunden in:',
+    classMenu: 'Klasse wählen',
   }
 };

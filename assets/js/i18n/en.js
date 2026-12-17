@@ -140,6 +140,8 @@ window.__I18N_STRINGS__.en = {
     requires: '{skill} {level}',
     inc: 'Add a point to {name}',
     dec: 'Remove a point from {name}',
-    noResults: 'No talent matches your search.'
+    noResults: 'No talent matches your search.',
+    alsoIn: 'Also found in:',
+    classMenu: 'Choose a class',
   }
 };

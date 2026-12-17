@@ -379,6 +379,28 @@
   letter-spacing:-0.01em;
 }
 .card-types{ display:inline-flex; gap:5px; }
+.new-badge{
+  font-family: var(--font-mono);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border:1px solid var(--accent-line);
+  border-radius:999px;
+  padding:2px 8px;
+}
+.section-note{
+  background: var(--panel);
+  border:1px solid var(--accent-line);
+  border-radius: var(--radius);
+  padding:13px 16px;
+  font-size:13.5px;
+  line-height:1.6;
+  color: var(--text-dim);
+}
+.section-note a{ color: var(--accent-text); }
 .card-section{
   font-family: var(--font-mono);
   font-size:10.5px;

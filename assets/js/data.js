@@ -255,7 +255,13 @@ window.__MINEWIND_DATA__ = {
     {"name": "Increased Dark Recharge", "aliases": ["inc dark recharge", "incr dark recharge", "inc dark charge", "incr dark charge"], "type": "armor,weapon", "levelsRange": "", "description": "Increases the rate at which undead, shadow and blood souls are rejuvenated", "section": "Chaos Key Essences", "cap": "1", "prices": ["CC", "", "", "", ""], "soul": ""},
     {"name": "Increased Dragon Recharge", "aliases": ["inc dragon recharge", "incr dragon recharge", "inc dragon charge", "incr dragon charge"], "type": "armor,weapon", "levelsRange": "", "description": "Increases the rate at which Dragon souls are rejuvenated", "section": "Chaos Key Essences", "cap": "1", "prices": ["CC", "", "", "", ""], "soul": ""},
     {"name": "Beast Soul", "aliases": [], "type": "armor", "levelsRange": "1-3", "description": "Obtain an extra Beast soul", "section": "Chaos Key Essences", "cap": "3", "prices": ["", "CCC", "BB", "", ""], "soul": ""},
-    {"name": "Dimension Soul", "aliases": ["dim soul"], "type": "armor", "levelsRange": "1-3", "description": "Obtain an extra Dimensional soul", "section": "Chaos Key Essences", "cap": "3", "prices": ["", "CCC", "BB", "", ""], "soul": ""}
+    {"name": "Dimension Soul", "aliases": ["dim soul"], "type": "armor", "levelsRange": "1-3", "description": "Obtain an extra Dimensional soul", "section": "Chaos Key Essences", "cap": "3", "prices": ["", "CCC", "BB", "", ""], "soul": ""},
+    {"name": "Ice Cube", "aliases": [], "type": "armor", "levelsRange": "", "description": "Sneak to bunker inside an ice cube. Whoever breaks the ice gets trapped in it; un-sneaking shatters the cube forward into a barrage of ice prisons.", "section": "Origin Key Essences", "cap": "", "prices": ["TBD", "", "", "", ""], "soul": "", "isNew": true},
+    {"name": "Puppet Strike", "aliases": [], "type": "weapon", "levelsRange": "", "description": "A full-strength hit on a summoned creature turns it to your side, against its summoner.", "section": "Origin Key Essences", "cap": "", "prices": ["TBD", "", "", "", ""], "soul": "", "isNew": true},
+    {"name": "Backtrack", "aliases": [], "type": "armor", "levelsRange": "", "description": "Jump-sneak to return to where you stood moments ago, with the health and food you had then. Holds extra Dimension Souls while worn.", "section": "Origin Key Essences", "cap": "", "prices": ["TBD", "", "", "", ""], "soul": "Dim 1", "isNew": true},
+    {"name": "Eye of Zeus", "aliases": [], "type": "weapon", "levelsRange": "", "description": "Lightning weapon that curses foes to be struck by Zeus himself if they are not touching the ground.", "section": "Origin Key Essences", "cap": "", "prices": ["TBD", "", "", "", ""], "soul": "", "isNew": true},
+    {"name": "Dimension Lock", "aliases": [], "type": "armor", "levelsRange": "", "description": "Emits an aura that teleports cannot enter or leave.", "section": "Origin Key Essences", "cap": "", "prices": ["TBD", "", "", "", ""], "soul": "", "isNew": true},
+    {"name": "Bush Critical", "aliases": [], "type": "weapon", "levelsRange": "", "description": "Critical strikes grow berries from enemy blood. Picked quickly, Blood Berries restore Blood Souls and health.", "section": "Origin Key Essences", "cap": "", "prices": ["TBD", "", "", "", ""], "soul": "", "isNew": true}
   ],
   "tierLegend": [
     {"tier": "Z", "value": "Bidding wars"},
@@ -274,5 +280,5 @@ window.__MINEWIND_DATA__ = {
     {"tier": "C", "value": "16d ou moins"},
     {"tier": "TBD", "value": "Pas encore échangé"}
   ],
-  "meta": {"updated": "02.10.2025", "totalEssences": 256, "discord": "https://discord.gg/3DUq5q3ekJ"}
+  "meta": {"updated": "02.10.2025", "totalEssences": 262, "discord": "https://discord.gg/3DUq5q3ekJ"}
 };

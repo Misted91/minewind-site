@@ -115,8 +115,12 @@
   function saveFav(){ try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch(e){} }
 
   // ---- browse filters (type / key section / favorites) ----
-  const SECTIONS = [...new Set(essences.map(e => e.section).filter(Boolean))];
   const sectionLabel = s => s.replace(/\s*Key Essences$/i, '').trim(); // "Tempest Key Essences" -> "Tempest"
+  // newest key first, whatever the data order (essences stay append-only:
+  // build share links encode them by index, so never reorder data.js)
+  const SECTION_ORDER = ['Origin','Tempest','Paradox','Dimensional','Inferno','Chaos'];
+  const SECTIONS = [...new Set(essences.map(e => e.section).filter(Boolean))]
+    .sort((a,b) => SECTION_ORDER.indexOf(sectionLabel(a)) - SECTION_ORDER.indexOf(sectionLabel(b)));
   const filterType = new Set();
   const filterSection = new Set();
   let favView = false;
@@ -217,6 +221,7 @@
           <div>
             <div class="card-heading">
               <h3 class="card-name">${escapeHtml(e.name)}</h3>
+              ${e.isNew ? `<span class="new-badge">${escapeHtml(tr('newBadge'))}</span>` : ''}
               <span class="card-types">${typeBadges}</span>
             </div>
             ${e.section ? `<div class="card-section">${escapeHtml(e.section)}</div>` : ''}
@@ -316,7 +321,10 @@
 
     const capped = matches.slice(0, 120);
     const bar = lastRandom ? rerollBar() : '';
-    resultsEl.innerHTML = bar + capped.map(renderCard).join('');
+    const originNote = filterSection.has('Origin Key Essences')
+      ? `<div class="section-note">${escapeHtml(tr('originNote'))} <a href="https://minewind.com/origin/" target="_blank" rel="noopener">${escapeHtml(tr('originSource'))}</a></div>`
+      : '';
+    resultsEl.innerHTML = bar + originNote + capped.map(renderCard).join('');
   }
 
   filterBar.addEventListener('click', (ev) => {

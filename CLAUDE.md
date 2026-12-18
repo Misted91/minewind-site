@@ -36,7 +36,9 @@ sert le dossier. Pas d'étape de compilation.
   - `inventory.js` : onglet Inventaire (essences possédées en jeu, quantités,
     valeur estimée). Persiste `minewind-inventory` et émet `invchange`, que
     `build.js` écoute pour le badge « dans ton inventaire » de la liste d'achat.
-  - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard),
+  - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard) ;
+  `talents-effects.js` : effets quantifiés curés par talent pour le résumé des stats
+  (les talents absents ou flagués `special` sont listés en effets spéciaux),
     transcrites de captures en jeu (Origin, déc. 2026). **Ordre append-only** :
     les liens de partage `#t=` encodent les niveaux par index dans chaque classe.
   - `talents.js` : planificateur de talents (paliers 0–30 points par classe,

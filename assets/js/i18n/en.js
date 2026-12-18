@@ -143,5 +143,11 @@ window.__I18N_STRINGS__.en = {
     noResults: 'No talent matches your search.',
     alsoIn: 'Also found in:',
     classMenu: 'Choose a class',
+    tapHint: 'Click a talent to see its description and allocate it.',
+    summaryTitle: 'Allocation summary',
+    statsTitle: 'Combined stats',
+    specialTitle: 'Special effects',
+    noStats: 'Allocate points to see the stats and effects summary.',
+    detailClose: 'Close details',
   }
 };

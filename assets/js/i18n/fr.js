@@ -143,5 +143,11 @@ window.__I18N_STRINGS__.fr = {
     noResults: 'Aucun talent ne correspond à ta recherche.',
     alsoIn: 'Résultats aussi dans :',
     classMenu: 'Choisir une classe',
+    tapHint: 'Clique un talent pour voir sa description et l’allouer.',
+    summaryTitle: 'Résumé de l’allocation',
+    statsTitle: 'Stats cumulées',
+    specialTitle: 'Effets spéciaux',
+    noStats: 'Alloue des points pour voir le résumé des stats et des effets.',
+    detailClose: 'Fermer le détail',
   }
 };

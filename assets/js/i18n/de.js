@@ -143,5 +143,11 @@ window.__I18N_STRINGS__.de = {
     noResults: 'Kein Talent entspricht deiner Suche.',
     alsoIn: 'Auch gefunden in:',
     classMenu: 'Klasse wählen',
+    tapHint: 'Klicke ein Talent, um Beschreibung zu sehen und Punkte zu vergeben.',
+    summaryTitle: 'Zusammenfassung der Verteilung',
+    statsTitle: 'Kombinierte Werte',
+    specialTitle: 'Spezialeffekte',
+    noStats: 'Vergib Punkte, um die Zusammenfassung zu sehen.',
+    detailClose: 'Details schließen',
   }
 };

@@ -143,5 +143,11 @@ window.__I18N_STRINGS__.it = {
     noResults: 'Nessun talento corrisponde alla ricerca.',
     alsoIn: 'Anche in:',
     classMenu: 'Scegli una classe',
+    tapHint: 'Clicca un talento per vedere la descrizione e assegnarlo.',
+    summaryTitle: 'Riepilogo dell’assegnazione',
+    statsTitle: 'Statistiche combinate',
+    specialTitle: 'Effetti speciali',
+    noStats: 'Assegna punti per vedere il riepilogo di statistiche ed effetti.',
+    detailClose: 'Chiudi dettaglio',
   }
 };

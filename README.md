@@ -28,6 +28,7 @@ minewind-site/
 │     ├─ selectpick.js      dropdown stylé partagé pour les <select>
 │     ├─ inventory.js       onglet Inventaire : essences possédées en jeu (localStorage)
 │     ├─ talents-data.js    données des 142 talents (captures en jeu, Origin)
+│     ├─ talents-effects.js effets quantifiés curés (résumé des stats)
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
 └─ csv/                     sources brutes (prix, alias, descriptions) ayant servi à data.js
 ```

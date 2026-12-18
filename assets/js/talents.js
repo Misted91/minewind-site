@@ -138,12 +138,42 @@
     return (talent.category || '').split(/-->|<--|[;,+]/).map(function(x){ return x.trim(); }).filter(Boolean);
   }
 
+  // ---- stats aggregation (curated effects in talents-effects.js) ----
+  var EFFECTS = (typeof window !== 'undefined' && window.__MINEWIND_TALENT_EFFECTS__) || { stats: {}, talents: {} };
+  // Sum quantified effects at the allocated level, grouped by stat.
+  // Talents with no quantified effect (or flagged special) are listed as
+  // special effects instead of being given an invented total.
+  function aggregateStats(state){
+    var byStat = {}, special = [];
+    CLASSES.forEach(function(cls){
+      (DATA.classes[cls] || []).forEach(function(t){
+        var lvl = levelOf(state, cls, t.name);
+        if (!lvl) return;
+        var entry = EFFECTS.talents[cls + '|' + t.name];
+        if (entry && entry.effects && entry.effects.length){
+          entry.effects.forEach(function(f){
+            var value = f.values[Math.min(lvl, f.values.length) - 1];
+            if (!byStat[f.stat]) byStat[f.stat] = { stat: f.stat, total: 0, sources: [] };
+            byStat[f.stat].total += value;
+            byStat[f.stat].sources.push({ cls: cls, name: t.name, level: lvl, value: value });
+          });
+          if (!entry.special) return;
+        }
+        special.push({ cls: cls, name: t.name, level: lvl, maxLevel: t.maxLevel });
+      });
+    });
+    var order = Object.keys(EFFECTS.stats);
+    var stats = Object.keys(byStat).map(function(k){ return byStat[k]; })
+      .sort(function(a, b){ return order.indexOf(a.stat) - order.indexOf(b.stat); });
+    return { stats: stats, special: special };
+  }
+
   var LOGIC = {
     CLASSES: CLASSES, TIERS: TIERS, MAX_POINTS: MAX_POINTS,
     emptyState: emptyState, levelOf: levelOf, classPoints: classPoints,
     totalPoints: totalPoints, validate: validate, canAdd: canAdd,
     addPoint: addPoint, removePoint: removePoint, sanitize: sanitize,
-    encode: encode, decode: decode, tagsOf: tagsOf
+    encode: encode, decode: decode, tagsOf: tagsOf, aggregateStats: aggregateStats
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LOGIC;
   if (typeof document === 'undefined') return;
@@ -200,6 +230,7 @@
   var activeTag = '';
   var message = '';
   var built = false;
+  var selected = null; // {cls, name} — detail panel, click never allocates
   var CLASS_KEY = 'minewind-talents-class';
   var activeClass = 'Warrior';
   try {
@@ -211,11 +242,6 @@
     activeClass = cls;
     try { localStorage.setItem(CLASS_KEY, cls); } catch (e) {}
     renderDynamic();
-    // Bring the top of the planner back into view when switching from deep in a class.
-    var anchor = document.getElementById('talent-summary');
-    if (anchor && window.scrollY > anchor.offsetTop + 40){
-      window.scrollTo({ top: Math.max(0, anchor.offsetTop - 12), behavior: 'smooth' });
-    }
   }
 
   function allTags(){
@@ -233,36 +259,32 @@
     var hay = norm(t.name + ' ' + t.description + ' ' + (t.category || ''));
     return norm(query).split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
   }
+  function filtering(){ return !!(query || activeTag); }
 
-  function cardHtml(cls, t){
+  function pipsHtml(lvl, max){
+    var pips = '';
+    for (var i = 0; i < max; i++) pips += '<span class="talent-pip' + (i < lvl ? ' on' : '') + '"></span>';
+    return '<span class="talent-pips" aria-hidden="true">' + pips + '</span>';
+  }
+
+  // Compact tile: name + level only. Description lives in the detail panel.
+  function tileHtml(cls, t){
     var lvl = levelOf(state, cls, t.name);
     var spent = classPoints(state, cls);
     var locked = spent < t.requiresPoints && lvl === 0;
-    var pips = '';
-    for (var i = 0; i < t.maxLevel; i++) pips += '<span class="talent-pip' + (i < lvl ? ' on' : '') + '"></span>';
-    var skill = t.requiresSkill
-      ? '<span class="talent-skill">' + escapeHtml(fmt(tr('talents.requires'), { skill: t.requiresSkill.skill, level: t.requiresSkill.level })) + '</span>'
-      : '';
-    var cat = t.category ? '<div class="talent-cat">' + escapeHtml(t.category) + '</div>' : '';
-    return '<article class="talent-card' + (lvl ? ' allocated' : '') + (locked ? ' locked' : '') + (lvl >= t.maxLevel ? ' maxed' : '') + '">' +
-      '<div class="talent-card-head"><h4 class="talent-name">' + escapeHtml(t.name) + '</h4>' +
-      '<span class="talent-lvl" title="' + escapeHtml(fmt(tr('talents.levelOf'), { n: lvl, max: t.maxLevel })) + '">' + lvl + '/' + t.maxLevel + '</span></div>' +
-      cat +
-      '<p class="talent-desc">' + escapeHtml(t.description) + '</p>' +
-      '<div class="talent-card-foot">' + skill + '<span class="talent-pips" aria-hidden="true">' + pips + '</span>' +
-      '<span class="talent-stepper">' +
-      '<button type="button" class="talent-step" data-dec="' + escapeHtml(cls) + '|' + escapeHtml(t.name) + '"' + (lvl === 0 ? ' disabled' : '') +
-        ' aria-label="' + escapeHtml(fmt(tr('talents.dec'), { name: t.name })) + '">−</button>' +
-      '<button type="button" class="talent-step" data-inc="' + escapeHtml(cls) + '|' + escapeHtml(t.name) + '"' +
-        ' aria-label="' + escapeHtml(fmt(tr('talents.inc'), { name: t.name })) + '">+</button>' +
-      '</span></div></article>';
+    var isSel = selected && selected.cls === cls && selected.name === t.name;
+    var dim = filtering() && !matches(t);
+    return '<button type="button" class="talent-tile' + (lvl ? ' allocated' : '') + (locked ? ' locked' : '') +
+      (lvl >= t.maxLevel ? ' maxed' : '') + (isSel ? ' selected' : '') + (dim ? ' dimmed' : '') + '"' +
+      ' data-tile="' + escapeHtml(cls) + '|' + escapeHtml(t.name) + '" aria-pressed="' + !!isSel + '"' +
+      ' title="' + escapeHtml(t.name + ' — ' + fmt(tr('talents.levelOf'), { n: lvl, max: t.maxLevel })) + '">' +
+      '<span class="talent-tile-name">' + escapeHtml(t.name) + '</span>' +
+      '<span class="talent-tile-foot">' + pipsHtml(lvl, t.maxLevel) +
+      '<span class="talent-lvl">' + lvl + '/' + t.maxLevel + '</span></span></button>';
   }
 
-  // One class at a time (picked in the sticky class menu). Search/filter apply
-  // to the displayed class; matches in the other classes are offered as
-  // switch buttons so nothing looks lost.
   function otherMatchesHtml(){
-    if (!query && !activeTag) return '';
+    if (!filtering()) return '';
     var chips = CLASSES.filter(function(cls){ return cls !== activeClass; }).map(function(cls){
       var n = (DATA.classes[cls] || []).filter(matches).length;
       if (!n) return '';
@@ -273,30 +295,23 @@
     return '<p class="talent-other">' + escapeHtml(tr('talents.alsoIn')) + ' ' + chips + '</p>';
   }
 
+  // One class, all 7 tiers as compact rows — sized to fit one screen.
   function classesHtml(){
     var cls = activeClass;
     var spent = classPoints(state, cls);
-    var desc = (DATA.meta.classes || {})[cls] || '';
-    var tiers = TIERS.map(function(p){
-      var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p && matches(t); });
-      if (!talents.length) return '';
+    var rows = TIERS.map(function(p){
+      var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p; });
       var locked = spent < p;
-      var note = locked
-        ? '<span class="talent-tier-lock">' + escapeHtml(fmt(tr('talents.tierLocked'), { p: p, cls: cls })) + '</span>'
-        : '';
-      return '<section class="talent-tier' + (locked ? ' locked' : '') + '">' +
-        '<div class="talent-tier-head"><span class="talent-tier-label">' + escapeHtml(fmt(tr('talents.tier'), { p: p })) + '</span>' + note + '</div>' +
-        '<div class="talent-grid">' + talents.map(function(t){ return cardHtml(cls, t); }).join('') + '</div></section>';
+      var label = '<div class="talent-tier-label' + (locked ? ' locked' : '') + '"' +
+        (locked ? ' title="' + escapeHtml(fmt(tr('talents.tierLocked'), { p: p, cls: cls })) + '"' : '') + '>' +
+        '<span class="talent-tier-pts">' + p + '</span><span class="talent-tier-unit">pts</span></div>';
+      return '<div class="talent-tier-row">' + label +
+        talents.map(function(t){ return tileHtml(cls, t); }).join('') + '</div>';
     }).join('');
-    var body = tiers || '<p class="talent-empty">' + escapeHtml(tr('talents.noResults')) + '</p>';
-    return '<section class="talent-class"><div class="talent-class-head">' +
-      '<h3 class="talent-class-name">' + escapeHtml(cls) + '</h3>' +
-      '<span class="talent-class-desc">' + escapeHtml(desc) + '</span>' +
-      '<span class="talent-class-points">' + escapeHtml(fmt(tr('talents.classPoints'), { n: spent })) + '</span></div>' +
-      otherMatchesHtml() + body + '</section>';
+    return otherMatchesHtml() + '<div class="talent-board" role="group" aria-label="' + escapeHtml(cls) + '">' + rows + '</div>';
   }
 
-  function summaryHtml(){
+  function summaryBarHtml(){
     var total = totalPoints(state);
     var tabs = CLASSES.map(function(cls){
       var active = cls === activeClass;
@@ -309,18 +324,95 @@
     return '<div class="talent-summary">' +
       '<div class="talent-class-tabs" role="tablist" aria-label="' + escapeHtml(tr('talents.classMenu')) + '">' + tabs + '</div>' +
       '<div class="talent-sum-row">' +
-      '<span class="talent-sum-total">' + escapeHtml(tr('talents.spent')) + ' : <strong>' + total + ' / ' + MAX_POINTS + '</strong>' +
+      '<span class="talent-sum-total"><strong>' + total + ' / ' + MAX_POINTS + '</strong>' +
       ' <span class="talent-sum-left">(' + escapeHtml(fmt(tr('talents.remaining'), { n: MAX_POINTS - total })) + ')</span></span>' +
       '<span class="talent-sum-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
       '</div></div>' +
       (message ? '<p class="talent-message" role="status">' + escapeHtml(message) + '</p>' : '');
   }
 
+  function statLabel(stat){
+    var meta = EFFECTS.stats[stat] || {};
+    var labels = meta.labels || {};
+    return labels[lang] || labels.en || stat;
+  }
+  function formatValue(stat, value){
+    var meta = EFFECTS.stats[stat] || {};
+    var unit = meta.unit || '';
+    var noPlus = /Cooldown$/.test(stat);
+    var sign = value > 0 ? (noPlus ? '' : '+') : (value < 0 ? '−' : '');
+    return sign + Math.abs(value) + unit;
+  }
+
+  // Full allocation recap under the board: points per class, aggregated
+  // quantified stats, and special (conditional/mechanical) effects.
+  function statsSummaryHtml(){
+    var agg = aggregateStats(state);
+    var total = totalPoints(state);
+    var perClass = CLASSES.map(function(cls){
+      return '<span class="talent-recap-class">' + escapeHtml(cls) + ' <strong>' + classPoints(state, cls) + '</strong></span>';
+    }).join('');
+    var head = '<summary class="talent-recap-head"><span class="talent-recap-title">' + escapeHtml(tr('talents.summaryTitle')) + '</span>' +
+      '<span class="talent-recap-classes">' + perClass +
+      '<span class="talent-recap-class total">' + escapeHtml(tr('talents.spent')) + ' <strong>' + total + ' / ' + MAX_POINTS + '</strong></span></span></summary>';
+    if (!total) return '<details class="talent-recap" open>' + head +
+      '<p class="talent-recap-empty">' + escapeHtml(tr('talents.noStats')) + '</p></details>';
+    var stats = agg.stats.map(function(s){
+      var sources = s.sources.map(function(src){ return src.name + ' ' + src.level; }).join(', ');
+      return '<li class="talent-stat"><span class="talent-stat-label">' + escapeHtml(statLabel(s.stat)) + '</span>' +
+        '<span class="talent-stat-value">' + escapeHtml(formatValue(s.stat, s.total)) + '</span>' +
+        '<span class="talent-stat-sources">' + escapeHtml(sources) + '</span></li>';
+    }).join('');
+    var special = agg.special.map(function(sp){
+      return '<li><button type="button" class="talent-special-chip" data-tile="' + escapeHtml(sp.cls) + '|' + escapeHtml(sp.name) + '">' +
+        escapeHtml(sp.name) + ' <span class="talent-special-lvl">' + sp.level + '/' + sp.maxLevel + '</span></button></li>';
+    }).join('');
+    return '<details class="talent-recap" open>' + head + '<div class="talent-recap-body">' +
+      '<section class="talent-recap-col"><h3>' + escapeHtml(tr('talents.statsTitle')) + '</h3>' +
+      (stats ? '<ul class="talent-stats">' + stats + '</ul>' : '<p class="talent-recap-empty">—</p>') + '</section>' +
+      '<section class="talent-recap-col"><h3>' + escapeHtml(tr('talents.specialTitle')) + '</h3>' +
+      (special ? '<ul class="talent-specials">' + special + '</ul>' : '<p class="talent-recap-empty">—</p>') + '</section>' +
+      '</div></details>';
+  }
+
+  function detailHtml(){
+    if (!selected) return '';
+    var t = talentOf(selected.cls, selected.name);
+    if (!t) return '';
+    var lvl = levelOf(state, selected.cls, t.name);
+    var spent = classPoints(state, selected.cls);
+    var locked = spent < t.requiresPoints && lvl === 0;
+    var skill = t.requiresSkill
+      ? '<span class="talent-skill">' + escapeHtml(fmt(tr('talents.requires'), { skill: t.requiresSkill.skill, level: t.requiresSkill.level })) + '</span>'
+      : '';
+    var cat = t.category ? '<div class="talent-cat">' + escapeHtml(t.category) + '</div>' : '';
+    var lockNote = locked
+      ? '<p class="talent-detail-lock">' + escapeHtml(fmt(tr('talents.tierLocked'), { p: t.requiresPoints, cls: selected.cls })) + '</p>'
+      : '';
+    return '<aside class="talent-detail" role="dialog" aria-label="' + escapeHtml(t.name) + '">' +
+      '<button type="button" class="talent-detail-close" data-close aria-label="' + escapeHtml(tr('talents.detailClose')) + '">×</button>' +
+      '<div class="talent-detail-class">' + escapeHtml(selected.cls) + ' · ' + escapeHtml(fmt(tr('talents.tier'), { p: t.requiresPoints })) + '</div>' +
+      '<h3 class="talent-detail-name">' + escapeHtml(t.name) + '</h3>' + cat +
+      '<p class="talent-desc">' + escapeHtml(t.description) + '</p>' + lockNote +
+      '<div class="talent-detail-foot">' + skill + pipsHtml(lvl, t.maxLevel) +
+      '<span class="talent-stepper">' +
+      '<button type="button" class="talent-step" data-dec="' + escapeHtml(selected.cls) + '|' + escapeHtml(t.name) + '"' + (lvl === 0 ? ' disabled' : '') +
+        ' aria-label="' + escapeHtml(fmt(tr('talents.dec'), { name: t.name })) + '">−</button>' +
+      '<span class="talent-detail-lvl">' + lvl + '/' + t.maxLevel + '</span>' +
+      '<button type="button" class="talent-step" data-inc="' + escapeHtml(selected.cls) + '|' + escapeHtml(t.name) + '"' +
+        ' aria-label="' + escapeHtml(fmt(tr('talents.inc'), { name: t.name })) + '">+</button>' +
+      '</span></div></aside>';
+  }
+
   function renderDynamic(){
     var sum = document.getElementById('talent-summary');
     var box = document.getElementById('talent-classes');
-    if (sum) sum.innerHTML = summaryHtml();
+    var recap = document.getElementById('talent-recap');
+    var detail = document.getElementById('talent-detail');
+    if (sum) sum.innerHTML = summaryBarHtml();
     if (box) box.innerHTML = classesHtml();
+    if (recap) recap.innerHTML = statsSummaryHtml();
+    if (detail) detail.innerHTML = detailHtml();
   }
 
   function render(){
@@ -331,21 +423,23 @@
         return '<option value="' + escapeHtml(tag) + '"' + (tag === activeTag ? ' selected' : '') + '>' + escapeHtml(tag) + '</option>';
       }).join('');
     inner.innerHTML =
-      '<div class="view-head"><div class="view-head-main">' +
+      '<div class="view-head talent-head"><div class="view-head-main">' +
       '<h2 class="view-title">' + escapeHtml(tr('talents.heading')) + '</h2>' +
-      '<p class="view-intro">' + escapeHtml(tr('talents.intro')) + '</p></div>' +
+      '<p class="view-intro">' + escapeHtml(tr('talents.tapHint')) + '</p></div>' +
       '<div class="view-head-aside">' +
       '<button class="build-reset accent" type="button" id="talent-share">' + escapeHtml(tr('talents.share')) + '</button>' +
       '<button class="build-reset danger" type="button" id="talent-reset">' + escapeHtml(tr('talents.reset')) + '</button>' +
       '</div></div>' +
       '<div id="talent-summary"></div>' +
       '<div class="talent-controls">' +
-      '<input type="text" id="talent-search" class="talent-search" placeholder="' + escapeHtml(tr('talents.search')) + '"' +
-      ' aria-label="' + escapeHtml(tr('talents.search')) + '" autocomplete="off" spellcheck="false" value="' + escapeHtml(query) + '">' +
+      '<input type="search" id="talent-search" class="talent-search" placeholder="' + escapeHtml(tr('talents.search')) + '"' +
+      ' aria-label="' + escapeHtml(tr('talents.search')) + '" autocomplete="off" spellcheck="false" enterkeyhint="search" value="' + escapeHtml(query) + '">' +
       '<select id="talent-tag" class="talent-tag-select" aria-label="' + escapeHtml(tr('talents.allTags')) + '">' + tagOptions + '</select>' +
       '</div>' +
       '<div id="talent-classes"></div>' +
-      '<p class="talent-source">' + escapeHtml(tr('talents.source')) + '<br>' + escapeHtml(tr('talents.resetInfo')) + '</p>';
+      '<div id="talent-recap"></div>' +
+      '<p class="talent-source">' + escapeHtml(tr('talents.source')) + '<br>' + escapeHtml(tr('talents.resetInfo')) + '</p>' +
+      '<div id="talent-detail"></div>';
     built = true;
     renderDynamic();
 
@@ -391,22 +485,43 @@
   var inner = document.getElementById('talents-inner');
   if (inner){
     inner.addEventListener('click', function(ev){
+      if (ev.target.closest('[data-close]')){ selected = null; renderDynamic(); return; }
       var clsBtn = ev.target.closest('[data-cls]');
       if (clsBtn){ setClass(clsBtn.getAttribute('data-cls')); return; }
       var inc = ev.target.closest('[data-inc]');
       var dec = ev.target.closest('[data-dec]');
       var btn = inc || dec;
-      if (!btn || btn.disabled) return;
-      var parts = (inc ? inc.getAttribute('data-inc') : dec.getAttribute('data-dec')).split('|');
-      var result = inc ? addPoint(state, parts[0], parts[1]) : removePoint(state, parts[0], parts[1]);
-      if (result.ok){
-        state = result.state;
-        message = '';
-        save();
-      } else {
-        message = explain(result);
+      if (btn){
+        if (btn.disabled) return;
+        var parts = (inc ? inc.getAttribute('data-inc') : dec.getAttribute('data-dec')).split('|');
+        var result = inc ? addPoint(state, parts[0], parts[1]) : removePoint(state, parts[0], parts[1]);
+        if (result.ok){
+          state = result.state;
+          message = '';
+          save();
+        } else {
+          message = explain(result);
+        }
+        renderDynamic();
+        // Keep keyboard focus on the stepper after the re-render.
+        var again = inner.querySelector('[' + (inc ? 'data-inc' : 'data-dec') + '="' + parts[0] + '|' + parts[1] + '"]');
+        if (again && !again.disabled) again.focus();
+        return;
       }
-      renderDynamic();
+      var tile = ev.target.closest('[data-tile]');
+      if (tile){
+        var tp = tile.getAttribute('data-tile').split('|');
+        if (selected && selected.cls === tp[0] && selected.name === tp[1]){
+          selected = null;
+        } else {
+          selected = { cls: tp[0], name: tp[1] };
+          if (tp[0] !== activeClass) setClass(tp[0]);
+        }
+        renderDynamic();
+      }
+    });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape' && selected){ selected = null; renderDynamic(); }
     });
   }
 

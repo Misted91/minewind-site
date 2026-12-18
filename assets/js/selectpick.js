@@ -8,15 +8,16 @@
    `input` + `change` events, so existing build.js / inventory.js
    handlers keep working unchanged.
 
-   Touch devices keep the native picker (it's a better experience there).
+   Used on touch devices too: the native option popup ignores the site
+   theme (raw list, system-blue highlight), while this menu matches it and
+   its options are full 44px targets.
 
    Vanilla IIFE, no modules. Delegated events, so it survives re-renders.
    ========================================================================== */
 (function(){
   'use strict';
 
-  var SEL = 'select.form-select, select.lvl-select, select.soul-count';
-  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  var SEL = 'select.form-select, select.lvl-select, select.soul-count, select.talent-tag-select';
 
   var menu = null, curSel = null, opts = [], active = -1;
 
@@ -34,6 +35,7 @@
     menu = document.createElement('div');
     menu.className = 'selpick-menu';
     menu.setAttribute('role', 'listbox');
+    menu.id = 'selpick-menu';
     menu.hidden = true;
     document.body.appendChild(menu);
     // choose on mousedown so it fires before the document-level close handler
@@ -55,8 +57,9 @@
     var r = curSel.getBoundingClientRect();
     var mh = menu.offsetHeight;
     var below = window.innerHeight - r.bottom;
-    menu.style.left = r.left + 'px';
     menu.style.minWidth = r.width + 'px';
+    var mw = menu.offsetWidth;
+    menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8)) + 'px';
     // flip above the field if there isn't room below
     if (below < mh + 8 && r.top > below){
       menu.style.top = (r.top - mh - 4) + 'px';
@@ -73,7 +76,7 @@
     active = sel.selectedIndex < 0 ? 0 : sel.selectedIndex;
     menu.innerHTML = opts.map(function(o, i){
       return '<div class="selpick-opt' + (i === active ? ' active' : '') + (i === sel.selectedIndex ? ' selected' : '') +
-             '" role="option" data-i="' + i + '">' +
+             '" role="option" id="selpick-opt-' + i + '" aria-selected="' + (i === sel.selectedIndex) + '" data-i="' + i + '">' +
                '<span class="selpick-txt">' + escapeHtml(o.text) + '</span>' +
                '<span class="selpick-check" aria-hidden="true">✓</span>' +
              '</div>';
@@ -82,18 +85,26 @@
     position();
     paintActive();
     sel.classList.add('selpick-active');
+    sel.setAttribute('aria-haspopup', 'listbox');
+    sel.setAttribute('aria-controls', 'selpick-menu');
+    sel.setAttribute('aria-expanded', 'true');
   }
 
   function paintActive(){
     var o = menu.querySelectorAll('.selpick-opt');
     for (var i=0; i<o.length; i++) o[i].classList.toggle('active', i === active);
     if (o[active]) o[active].scrollIntoView({ block:'nearest' });
+    if (curSel) curSel.setAttribute('aria-activedescendant', 'selpick-opt-' + active);
   }
   function setActive(i){ if (i !== active){ active = i; paintActive(); } }
 
   function close(){
     if (menu) menu.hidden = true;
-    if (curSel) curSel.classList.remove('selpick-active');
+    if (curSel){
+      curSel.classList.remove('selpick-active');
+      curSel.setAttribute('aria-expanded', 'false');
+      curSel.removeAttribute('aria-activedescendant');
+    }
     curSel = null; opts = []; active = -1;
   }
 
@@ -117,7 +128,7 @@
       if (menu && !menu.hidden && !ev.target.closest('.selpick-menu')) close();
       return;
     }
-    if (coarse || sel.disabled) return; // touch devices keep the native picker; disabled stays shut
+    if (sel.disabled) return; // disabled stays shut
     ev.preventDefault();                // suppress the native option popup + focus jump
     if (curSel === sel){ close(); return; }
     if (curSel) close();
@@ -127,7 +138,7 @@
 
   document.addEventListener('keydown', function(ev){
     var sel = matchSel(ev.target);
-    if (!sel || coarse || sel.disabled) return;
+    if (!sel || sel.disabled) return;
     var isOpen = menu && !menu.hidden && curSel === sel;
     if (!isOpen){
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === 'Enter' || ev.key === ' '){

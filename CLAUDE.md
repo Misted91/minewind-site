@@ -73,7 +73,7 @@ sert le dossier. Pas d'étape de compilation.
   `minewind-builds`, `minewind-inventory`, `minewind-talents`). `build.js` migre l'ancien format
   `minewind-build` → `minewind-builds`.
 - **Compte + sauvegarde cloud** (`cloud.js`, Supabase projet `minewind-site`,
-  Paris) : connexion Google/Discord optionnelle ; sans compte, localStorage
+  Paris) : connexion Discord optionnelle ; sans compte, localStorage
   seul comme avant. Connecté, loadout/inventaire/talents/favoris/préférences
   sont mirroités en un document JSON dans `public.user_data` (RLS par
   utilisateur). Seule la clé publishable (publique) est dans le code ; jamais

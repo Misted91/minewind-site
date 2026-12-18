@@ -1,5 +1,5 @@
 /* ==========================================================================
-   cloud.js — optional account sign-in (Google / Discord via Supabase) and
+   cloud.js — optional account sign-in (Discord via Supabase) and
    cloud save of loadout, inventory, talents, favorites and preferences.
 
    Without an account the site behaves exactly as before (localStorage).
@@ -238,7 +238,7 @@
   function providerErrorText(err) {
     var msg = (err && (err.message || err.error_description || err.msg)) || '';
     if (/provider.*not.*enabled|unsupported provider|validation_failed/i.test(msg)) {
-      return 'This sign-in method is not enabled yet. Try the other one, or come back soon — your data stays saved on this device meanwhile.';
+      return 'Discord sign-in is not available right now. Come back soon — your data stays saved on this device meanwhile.';
     }
     return 'Sign-in failed' + (msg ? ': ' + msg : '') + '. Your data stays saved on this device.';
   }
@@ -252,7 +252,7 @@
       errBox.setAttribute('role', 'alert');
       errBox.hidden = true;
       modal.appendChild(errBox);
-      [['google', 'Continue with Google'], ['discord', 'Continue with Discord']].forEach(function (p) {
+      [['discord', 'Continue with Discord']].forEach(function (p) {
         var btn = el('button', 'cloud-provider', p[1]);
         btn.type = 'button';
         btn.addEventListener('click', function () {

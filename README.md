@@ -31,7 +31,7 @@ minewind-site/
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
 │     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
 │     ├─ changelog.js       onglet Changelog (liste + recherche)
-│     └─ cloud.js           connexion Google/Discord (Supabase) + sauvegarde cloud
+│     └─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
 └─ csv/                     sources brutes (prix, alias, descriptions) ayant servi à data.js
 ```
 

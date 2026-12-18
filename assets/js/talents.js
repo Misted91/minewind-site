@@ -322,7 +322,9 @@
       ' <span class="talent-sum-left">(' + escapeHtml(fmt(tr('talents.remaining'), { n: MAX_POINTS - total })) + ')</span></span>' +
       '<span class="talent-sum-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
       '</div></div>' +
-      (message ? '<p class="talent-message" role="alert">' + escapeHtml(message) + '</p>' : '');
+      // While the popup is open the error lives inside it (see updateDetail);
+      // this banner is only the fallback for an error with the popup closed.
+      (message && !selected ? '<p class="talent-message" role="alert">' + escapeHtml(message) + '</p>' : '');
   }
 
   function statLabel(stat){
@@ -384,6 +386,11 @@
       '<div class="talent-cat" id="talent-detail-cat"></div>' +
       '<p class="talent-desc" id="talent-detail-desc"></p>' +
       '<p class="talent-detail-lock" id="talent-detail-lock"></p>' +
+      // Blocked upgrade/removal error, right above the +/− buttons where the
+      // eye already is — the summary banner sits behind the backdrop, unseen.
+      '<div class="talent-detail-alert" id="talent-detail-alert" role="alert" hidden>' +
+      '<span class="talent-detail-alert-icon" aria-hidden="true">⚠</span>' +
+      '<span id="talent-detail-alert-text"></span></div>' +
       '<div class="talent-detail-foot"><span class="talent-skill" id="talent-detail-skill"></span>' +
       '<span id="talent-detail-pips"></span>' +
       '<span class="talent-stepper">' +
@@ -437,6 +444,9 @@
     dec.setAttribute('aria-label', fmt(tr('talents.dec'), { name: t.name }));
     inc.setAttribute('aria-label', fmt(tr('talents.inc'), { name: t.name }));
     dec.disabled = lvl === 0;
+    var alertBox = document.getElementById('talent-detail-alert');
+    document.getElementById('talent-detail-alert-text').textContent = message;
+    alertBox.hidden = !message;
     wrap.hidden = false;
     document.documentElement.classList.add('talent-popup-open');
     if (isNew){
@@ -529,7 +539,7 @@
     inner.addEventListener('click', function(ev){
       if (ev.target.closest('[data-close]')){
         ev.stopPropagation();
-        selected = null; renderDynamic(); return;
+        selected = null; message = ''; renderDynamic(); return;
       }
       // Clicks inside the popup never reach any outside-close logic.
       if (ev.target.closest('.talent-detail') && !ev.target.closest('[data-inc],[data-dec]')){
@@ -553,6 +563,20 @@
           message = explain(result);
         }
         renderDynamic();
+        if (!result.ok && message){
+          // Draw the eye to the in-popup alert: brief shake + ring on the
+          // button that was refused. Animation is disabled site-wide under
+          // prefers-reduced-motion (responsive.css); the ring still shows.
+          var alertBox = document.getElementById('talent-detail-alert');
+          if (alertBox){
+            alertBox.classList.remove('shake');
+            void alertBox.offsetWidth; // restart the animation on repeat errors
+            alertBox.classList.add('shake');
+            if (alertBox.scrollIntoView) alertBox.scrollIntoView({ block: 'nearest' });
+          }
+          btn.classList.add('talent-step-error');
+          setTimeout(function(){ btn.classList.remove('talent-step-error'); }, 600);
+        }
         // The stepper node is persistent, so focus normally stays put;
         // restore it only if the re-render dropped it (e.g. dec disabled).
         if (document.activeElement === document.body){
@@ -565,6 +589,7 @@
       if (tile){
         ev.stopPropagation();
         var tp = tile.getAttribute('data-tile').split('|');
+        message = ''; // no stale error carried to another talent
         if (selected && selected.cls === tp[0] && selected.name === tp[1]){
           selected = null;
         } else {
@@ -575,7 +600,7 @@
       }
     });
     document.addEventListener('keydown', function(ev){
-      if (ev.key === 'Escape' && selected){ selected = null; renderDynamic(); }
+      if (ev.key === 'Escape' && selected){ selected = null; message = ''; renderDynamic(); }
     });
   }
 

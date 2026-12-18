@@ -205,6 +205,32 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
 .talent-cat{ font-family:var(--font-mono); font-size:var(--text-xs); line-height:1.5; color:var(--text-dim); margin-bottom:8px; }
 .talent-desc{ margin:0; font-size:14px; line-height:1.6; color:var(--text-dim); }
 .talent-detail-lock{ margin:10px 0 0; font-size:13px; line-height:1.5; color:var(--danger); }
+/* Erreur d'allocation DANS la popup, juste au-dessus des boutons +/− :
+   le bandeau sous le résumé est derrière le backdrop, donc invisible ici.
+   Texte danger sur fond teinté 14 % : 4,98:1 en sombre, 5,27:1 en clair. */
+.talent-detail-alert{
+  display:flex; gap:10px; align-items:flex-start;
+  margin-top:14px; padding:12px 14px;
+  font-size:15px; font-weight:600; line-height:1.45; color:var(--danger);
+  background:color-mix(in srgb, var(--danger) 14%, var(--panel));
+  border:1px solid color-mix(in srgb, var(--danger) 55%, transparent);
+  border-left:4px solid var(--danger);
+  border-radius:10px;
+}
+.talent-detail-alert[hidden]{ display:none; }
+.talent-detail-alert-icon{ flex:none; font-size:18px; line-height:1.25; }
+@keyframes talentAlertShake{
+  10%, 90%{ transform:translateX(-1px); }
+  20%, 80%{ transform:translateX(2px); }
+  30%, 50%, 70%{ transform:translateX(-4px); }
+  40%, 60%{ transform:translateX(4px); }
+}
+/* Coupée par le bloc global prefers-reduced-motion de responsive.css. */
+.talent-detail-alert.shake{ animation:talentAlertShake .4s ease; }
+.talent-step-error{
+  border-color:var(--danger) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--danger) 35%, transparent);
+}
 .talent-detail-foot{ display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap; }
 .talent-skill{
   font-size:var(--text-xs); font-weight:600; color:var(--accent-text);

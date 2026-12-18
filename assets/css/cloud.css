@@ -1,0 +1,150 @@
+/* ==========================================================================
+   cloud.css — account sign-in + cloud save indicator (Supabase)
+   ========================================================================== */
+
+.cloud-bar{
+  position:absolute;
+  top:22px;
+  right:24px;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+}
+.cloud-status{
+  font-family:var(--font-mono);
+  font-size:var(--text-xs);
+  color:var(--text-dim);
+  white-space:nowrap;
+}
+.cloud-status[data-state="error"]{ color:var(--danger); }
+.cloud-status[data-state="saved"]{ color:var(--success); }
+.cloud-btn{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  min-height:var(--target);
+  padding:0 var(--space-3);
+  font-family:var(--font-sans);
+  font-size:var(--text-sm);
+  font-weight:600;
+  color:var(--text);
+  background:color-mix(in srgb, var(--panel) 78%, transparent);
+  border:1px solid var(--border-strong);
+  border-radius:12px;
+  cursor:pointer;
+  transition:color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.cloud-btn:hover{ color:var(--accent-text); border-color:var(--accent-line); }
+.cloud-btn:focus-visible, .cloud-provider:focus-visible, .cloud-choice:focus-visible{
+  outline:3px solid var(--accent-line);
+  outline-offset:2px;
+}
+.cloud-avatar{
+  width:26px; height:26px;
+  border-radius:50%;
+  object-fit:cover;
+  border:1px solid var(--border-strong);
+}
+.cloud-name{
+  max-width:120px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* ---------- Modal (sign-in choice / conflict) ---------- */
+.cloud-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:var(--space-4);
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(3px);
+}
+.cloud-modal{
+  width:min(380px, 100vw - 32px);
+  max-height:min(100dvh - 48px, 640px);
+  overflow-y:auto;
+  scrollbar-gutter:stable;
+  background:var(--panel);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);
+  padding:var(--space-5);
+  color:var(--text);
+}
+.cloud-modal h2{
+  margin:0 0 var(--space-2);
+  font-size:var(--text-lg);
+  font-weight:700;
+}
+.cloud-modal p{
+  margin:0 0 var(--space-4);
+  font-size:var(--text-sm);
+  line-height:1.6;
+  color:var(--text-dim);
+}
+.cloud-provider, .cloud-choice{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--space-2);
+  width:100%;
+  min-height:var(--target);
+  margin-bottom:var(--space-2);
+  padding:0 var(--space-4);
+  font-family:var(--font-sans);
+  font-size:var(--text-base);
+  font-weight:600;
+  color:var(--text);
+  background:var(--panel-2);
+  border:1px solid var(--control-border);
+  border-radius:var(--radius);
+  cursor:pointer;
+  transition:border-color 0.15s ease, background 0.15s ease;
+}
+.cloud-provider:hover, .cloud-choice:hover{ border-color:var(--accent-line); background:var(--accent-soft); }
+.cloud-choice-primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--on-accent);
+}
+.cloud-choice-primary:hover{ background:var(--accent); filter:brightness(1.06); }
+.cloud-cancel{
+  display:block;
+  width:100%;
+  min-height:var(--target);
+  margin-top:var(--space-1);
+  font-family:var(--font-sans);
+  font-size:var(--text-sm);
+  color:var(--text-dim);
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+.cloud-cancel:hover{ color:var(--text); }
+.cloud-error{
+  margin:0 0 var(--space-3);
+  padding:var(--space-3);
+  font-size:var(--text-sm);
+  font-weight:600;
+  line-height:1.5;
+  color:var(--danger);
+  background:color-mix(in srgb, var(--danger) 14%, transparent);
+  border-left:4px solid var(--danger);
+  border-radius:var(--radius-sm);
+}
+.cloud-error[hidden]{ display:none; }
+
+@media (max-width:560px){
+  .cloud-bar{ top:14px; right:14px; }
+  .cloud-status{ display:none; }
+  .cloud-status[data-state="error"], .cloud-status[data-state="syncing"]{ display:inline; }
+  .cloud-name{ max-width:72px; }
+  .cloud-backdrop{ align-items:flex-end; padding:var(--space-3); }
+  .cloud-modal{ width:100%; max-height:min(72dvh, 640px); }
+}

@@ -64,12 +64,19 @@ sert le dossier. Pas d'étape de compilation.
 - **Persistance** : `localStorage` (`minewind-theme`, `minewind-tab`,
   `minewind-builds`, `minewind-inventory`, `minewind-talents`). `build.js` migre l'ancien format
   `minewind-build` → `minewind-builds`.
+- **Compte + sauvegarde cloud** (`cloud.js`, Supabase projet `minewind-site`,
+  Paris) : connexion Google/Discord optionnelle ; sans compte, localStorage
+  seul comme avant. Connecté, loadout/inventaire/talents/favoris/préférences
+  sont mirroités en un document JSON dans `public.user_data` (RLS par
+  utilisateur). Seule la clé publishable (publique) est dans le code ; jamais
+  de clé secrète. Conflit local/cloud à la première connexion = choix
+  explicite de l'utilisateur, jamais d'écrasement silencieux.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → inventory → talents → responsive`.
+- CSS : `base → chrome → codex → build → inventory → talents → responsive → cloud`.
 - JS : `data → strings → esspicker → selectpick → codex →
-  build → inventory → talents-data → talents`. `esspicker.js` **doit** venir avant `build.js` (qui
+  build → inventory → talents-data → talents → client Supabase (CDN épinglé) → cloud`. `esspicker.js` **doit** venir avant `build.js` (qui
   enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI

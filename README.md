@@ -28,6 +28,7 @@ minewind-site/
 │     ├─ talents-data.js    données des 142 talents (captures en jeu, Origin)
 │     ├─ talents-effects.js effets quantifiés curés (résumé des stats)
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
+│     └─ cloud.js           connexion Google/Discord (Supabase) + sauvegarde cloud
 └─ csv/                     sources brutes (prix, alias, descriptions) ayant servi à data.js
 ```
 
@@ -36,9 +37,11 @@ minewind-site/
 Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
-- **CSS** : `base → chrome → codex → build → inventory → talents → responsive` (cascade).
+- **CSS** : `base → chrome → codex → build → inventory → talents → responsive → cloud` (cascade).
 - **JS** : `data` puis `strings` puis `esspicker`,
-  `selectpick`, `codex`, `build`, `inventory`, `talents-data` et `talents`.
+  `selectpick`, `codex`, `build`, `inventory`, `talents-data`, `talents`,
+  puis le client Supabase (CDN épinglé) et `cloud` (compte + sauvegarde cloud,
+  clé publishable publique uniquement, RLS côté Supabase).
 
 ## Cache busting
 

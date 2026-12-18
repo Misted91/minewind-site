@@ -1,0 +1,195 @@
+/* changelog-data.js — Minewind patch notes, summarized from the official
+   changelog (https://minewind.com/changelog/). Newest first.
+   Each entry has a stable id (date + slug) so automated updates can detect
+   new entries without duplicates. See README.md "Changelog updates". */
+window.__CHANGELOG__ = {
+  source: 'https://minewind.com/changelog/',
+  updated: '2026-12-18',
+  entries: [
+    {
+      id: '2026-12-15-balance-and-fixes',
+      date: '2026-12-15',
+      title: 'Balance & fixes',
+      summary: 'First balance pass after Origin: Eye of Zeus nerfed, talent effects now stack with gear, plus a long list of fixes.',
+      points: [
+        'Eye of Zeus damage reduced by 30%.',
+        'Speed, Haste and Strength from talents now stack on top of the same effect from gear/essences, up to the effect cap.',
+        'Bunny Hop: each sprint jump grants +1 Speed for 6 seconds.',
+        'Burning Legion is now a one-level capstone with its old level 2 power.',
+        'Thrown potions with lore are no longer consumed; 30s cooldown instead (shorter with Bottomless Bandolier).',
+        'Dimensional Theft now fills gold hearts up to 4.',
+        'Increased Lightning Damage also boosts Lightning Strike, Chaos Curse and Condensed Lightning.',
+        'Events rotate fairly (each event runs once before repeating; restarts no longer reset the rotation); AFK in the fishing event no longer costs your fish.',
+        'Lag: ten causes of lag spikes fixed, more coming.',
+        'Fixes: Exp Gain Boost V (+20% exp per level), Dragon Leap hover kick, Wind Step on carpets, Concentrated Bear Mace blind, splash potions pushing Resistance past its cap, Iron Will vs Proximity Blind, Falken Blitz potion/arrow issues, Limp String / Fall Damage Amplifier / Eye of Zeus persisting after death or logout, duplicating shopkeepers, a rare rejoin kick.'
+      ]
+    },
+    {
+      id: '2026-12-14-exp-and-fixes',
+      date: '2026-12-14',
+      title: 'Exp rework & fixes',
+      summary: 'Exp gain capped and Training Sword toned down, the day after Origin launched.',
+      points: [
+        'Exp gain from gear now caps at +100%, down from +250%.',
+        'Training Sword: from +60% on all exp while held to +30% exp from its own hits.',
+        'Fixed the exp gain essence doing nothing since the update.',
+        'Fixes: talent bonuses (attack speed, health, speed, absorption) persisting on other servers, Hunter Sight night vision, Knockback Immunity / Immovable vs spell explosions, beds and respawn anchors, Feather Step glide vs pulls, Bow of Aion volley turning into giant snowballs, Death Claw and Railgun bypassing one-shot protection, Death Claw crit ~50% stronger than intended, Backstab showing as Backstab I, event scoreboards, Black Hole pull stalling.'
+      ]
+    },
+    {
+      id: '2026-12-13-tempest-part-iii-origin',
+      date: '2026-12-13',
+      title: 'Tempest Part III – Origin',
+      summary: 'Major update. Full details on the official Origin page.',
+      points: [],
+      url: 'https://minewind.com/origin/'
+    },
+    {
+      id: '2026-09-05-fixes',
+      date: '2026-09-05',
+      title: 'Fixes',
+      summary: 'Teleport, cooldown and replication fixes.',
+      points: [
+        'Ice Wall removed from Ice Prison.',
+        'Fixes: tutorial teleport missing its PvP delay, Ender Pearl Dispenser triggering teleport effects when bound, item cooldown inconsistencies across re-equips/respawns/joins, guests interacting with Respawn Anchors in claims, Shoot Web / Ice Prison / Bone Spirit / Rabid Rabbits not fully replicating on Falken and Chain Shot.'
+      ]
+    },
+    {
+      id: '2026-07-12-throwing-dagger',
+      date: '2026-07-12',
+      title: 'Throwing Dagger',
+      summary: 'Small balance tweak.',
+      points: ['Throwing Dagger can no longer be silenced.']
+    },
+    {
+      id: '2026-06-18-fixes',
+      date: '2026-06-18',
+      title: 'Fixes',
+      summary: 'Health display and a few essence fixes.',
+      points: [
+        'Elder Branch now only activates on a full swing.',
+        'Fixes: Vampire Strike draining floating text, Ghost Block unaffected by Bind, healthbar desync with some healing effects.'
+      ]
+    },
+    {
+      id: '2026-05-11-health-bar',
+      date: '2026-05-11',
+      title: 'Health bar rework',
+      summary: 'Overhead health bar reworked with new options.',
+      points: [
+        'New /compass options: toggle health bar visibility, adjust damage number size and duration, or disable it entirely.',
+        'Fixed health showing in the wrong places on newer Minecraft versions.'
+      ]
+    },
+    {
+      id: '2026-03-18-blood-drain',
+      date: '2026-03-18',
+      title: 'Blood Drain buff',
+      summary: 'Blood Drain strengthened across the board.',
+      points: [
+        'Blood Drain: increased range, damage and cooldown; slightly reduced life cost; slight pure damage added to its health-fraction damage.',
+        'Fixed the main-hand spell casting when placing blocks from the offhand.'
+      ]
+    },
+    {
+      id: '2026-03-17-balance-and-fixes',
+      date: '2026-03-17',
+      title: 'Balance & fixes',
+      summary: 'Cooldown tweaks on several spells and essences.',
+      points: [
+        'Deep Freeze now freezes each target only once per cast; its cooldown is lower.',
+        'Lowered cooldowns: Rage of Zeus, Condensed Lightning. Bite Back: lower activation damage threshold, slightly higher cooldown.',
+        'Blood Drain now requires an unobstructed line of sight.',
+        'Raising a shield now dispels full invisibility.',
+        'Fixes: knockback immunity vs Punch bows, Levitation in claims, Ignoble Steed Egg lore, Increased Velocity and Safe Teleport missing from the Chaos Key, Rage of Zeus not accumulating 2 Nature souls, held spell casting at the Stonecutter.'
+      ]
+    },
+    {
+      id: '2026-02-18-fire-soul',
+      date: '2026-02-18',
+      title: 'Fire Soul',
+      summary: 'Small quality-of-life change.',
+      points: ['Using Fire Soul now grants temporary Fire Resistance.']
+    },
+    {
+      id: '2026-02-13-jump-rod-fire-spiral',
+      date: '2026-02-13',
+      title: 'Jump Rod & Fire Spiral',
+      summary: 'Two essence tweaks.',
+      points: [
+        'Jump Rod now prevents fall damage on landing.',
+        'Fire Spiral no longer damages the caster and deals slightly increased damage.'
+      ]
+    },
+    {
+      id: '2026-02-06-fixes',
+      date: '2026-02-06',
+      title: 'Fixes',
+      summary: 'Two small fixes.',
+      points: ['Fixed Bind not working on Quickstep; frogs no longer lay frogspawn in claims.']
+    },
+    {
+      id: '2025-10-02-lab-fixes',
+      date: '2025-10-02',
+      title: 'Lab fixes',
+      summary: 'Pressure plate fixes in the Lab.',
+      points: [
+        'Fixed Infinity Honey not placing up close.',
+        'Fixed some Lab pressure plates not working; improved their jump consistency.'
+      ]
+    },
+    {
+      id: '2025-07-11-balance-and-fixes',
+      date: '2025-07-11',
+      title: 'Balance & fixes',
+      summary: 'Anti-cheat false positives and a few balance changes.',
+      points: [
+        'Curse of Fangs: reduced duration and damage.',
+        'Entangling Roots now only entangles once per root.',
+        '/itemguard is always ON when joining or switching servers.',
+        'Fixes: anti-cheat false positives from dense monster groups, flying mounts not poofing when hopping to another mount mid-flight, "Edit by Magic" notification spam.'
+      ]
+    },
+    {
+      id: '2025-06-20-commands',
+      date: '2025-06-20',
+      title: 'Commands',
+      summary: 'Chat command fixes.',
+      points: ['Fixed /unmute completions; /chatlevel command re-added.']
+    },
+    {
+      id: '2025-06-11-edit-by-magic',
+      date: '2025-06-11',
+      title: 'Edit by Magic',
+      summary: 'New flag option.',
+      points: ['Added a third "edit by magic" flag option: allow infinity blocks only.']
+    },
+    {
+      id: '2025-06-09-claims',
+      date: '2025-06-09',
+      title: 'Claims',
+      summary: 'Claim setting for spell block editing.',
+      points: [
+        'Claims can now allow/disallow block editing by spells and magic.',
+        'Fixed bad potion effects applying to animals under claim protection.'
+      ]
+    },
+    {
+      id: '2025-05-04-sharpening-and-fixes',
+      date: '2025-05-04',
+      title: 'Sharpening & fixes',
+      summary: 'Anvil costs rebalanced.',
+      points: [
+        'Sharpening anvil costs slightly rebalanced.',
+        'Fixes: unbreakable items placeable on chill spawn, lag from Snow infinity block combos, items not stacking or not accepted by traders.'
+      ]
+    },
+    {
+      id: '2025-03-28-rage-of-zeus',
+      date: '2025-03-28',
+      title: 'Rage of Zeus',
+      summary: 'Cooldown nerf.',
+      points: ['Increased Rage of Zeus cooldown.']
+    }
+  ]
+};

@@ -16,6 +16,7 @@ minewind-site/
 │  │  ├─ build.css           onglet Équipement : sets, slots, âmes, liste d'achat
 │  │  ├─ inventory.css       onglet Inventaire : essences possédées en jeu
 │  │  ├─ talents.css         onglet Talents : planificateur Warrior/Rogue/Wizard
+│  │  ├─ changelog.css       onglet Changelog : patch notes résumés
 │  │  └─ responsive.css      media queries + préférences de mouvement (chargé en dernier)
 │  └─ js/
 │     ├─ data.js            données des essences (généré — ne pas éditer à la main)
@@ -28,6 +29,8 @@ minewind-site/
 │     ├─ talents-data.js    données des 142 talents (captures en jeu, Origin)
 │     ├─ talents-effects.js effets quantifiés curés (résumé des stats)
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
+│     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
+│     ├─ changelog.js       onglet Changelog (liste + recherche)
 │     └─ cloud.js           connexion Google/Discord (Supabase) + sauvegarde cloud
 └─ csv/                     sources brutes (prix, alias, descriptions) ayant servi à data.js
 ```
@@ -37,9 +40,10 @@ minewind-site/
 Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
-- **CSS** : `base → chrome → codex → build → inventory → talents → responsive → cloud` (cascade).
+- **CSS** : `base → chrome → codex → build → inventory → talents → changelog → responsive → cloud` (cascade).
 - **JS** : `data` puis `strings` puis `esspicker`,
   `selectpick`, `codex`, `build`, `inventory`, `talents-data`, `talents`,
+  `changelog-data`, `changelog`,
   puis le client Supabase (CDN épinglé) et `cloud` (compte + sauvegarde cloud,
   clé publishable publique uniquement, RLS côté Supabase).
 
@@ -47,3 +51,19 @@ fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
 Les URLs des assets portent un suffixe `?v=AAAAMMJJx`. Incrémente-le quand tu
 modifies un fichier pour forcer le rechargement côté navigateur.
+
+## Changelog updates (automated check)
+
+Source: https://minewind.com/changelog/ (official). Data lives in
+`assets/js/changelog-data.js`: `window.__CHANGELOG__.entries`, newest first.
+Each entry: `{ id, date: 'YYYY-MM-DD', title, summary, points: [...], url? }`
+where `id` is a stable `date + slug` (e.g. `2026-12-15-balance-and-fixes`).
+
+Update procedure:
+1. Fetch the official page and list its dated headings.
+2. An entry is new when its date is newer than the newest local entry, or its
+   `id` is absent from `changelog-data.js` (same-date additions).
+3. Summarize each new entry in English (do not copy long text verbatim; keep
+   balance numbers exact), prepend it, bump `updated` and the
+   `changelog-data.js?v=` cache-busting suffix in `index.html`.
+4. Republish (push to `main`); if nothing is new, change nothing.

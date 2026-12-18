@@ -18,6 +18,7 @@ sert le dossier. Pas d'étape de compilation.
   - `build.css` : onglet Équipement (sets, slots, âmes, liste d'achat)
   - `inventory.css` : onglet Inventaire (essences possédées en jeu)
   - `talents.css` : onglet Talents (planificateur Warrior/Rogue/Wizard)
+  - `changelog.css` : onglet Changelog (patch notes)
   - `responsive.css` : media queries + reduced-motion — **chargé en dernier**
 - `assets/js/`
   - `data.js` : données des essences. **Généré** — ne pas éditer à la main.
@@ -43,6 +44,13 @@ sert le dossier. Pas d'étape de compilation.
   - `talents.js` : planificateur de talents (paliers 0–30 points par classe,
     plafond 31 points, retrait bloqué si un palier deviendrait orphelin,
     partage `#t=`, persistance `minewind-talents`).
+  - `changelog-data.js` / `changelog.js` : onglet Changelog. Entrées résumées
+    (anglais, chiffres d'équilibrage exacts, pas de copie mot pour mot) depuis
+    https://minewind.com/changelog/, plus récente en tête, `id` stable
+    `date + slug` pour détecter les nouveautés sans doublon. Procédure de
+    mise à jour automatique dans README.md (« Changelog updates ») : comparer
+    les dates/`id`, prépendre les nouvelles entrées, bumper `updated` et le
+    cache-busting, republier ; rien de nouveau = rien changer.
 - `csv/` : sources brutes (`prices`, `aliases`, `explanations`) ayant servi à
   produire `data.js`.
 - `README.md` : doc utilisateur de la structure.
@@ -74,9 +82,9 @@ sert le dossier. Pas d'étape de compilation.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → inventory → talents → responsive → cloud`.
+- CSS : `base → chrome → codex → build → inventory → talents → changelog → responsive → cloud`.
 - JS : `data → strings → esspicker → selectpick → codex →
-  build → inventory → talents-data → talents → client Supabase (CDN épinglé) → cloud`. `esspicker.js` **doit** venir avant `build.js` (qui
+  build → inventory → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud`. `esspicker.js` **doit** venir avant `build.js` (qui
   enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI

@@ -4,703 +4,283 @@
 window.__MINEWIND_TALENT_EFFECTS__ = {
  "stats": {
   "maxHealth": {
-   "labels": {
-    "fr": "Santé max",
-    "en": "Max health",
-    "de": "Max. Leben",
-    "es": "Salud máxima",
-    "it": "Salute massima"
-   },
+   "label": "Max health",
    "unit": " ♥"
   },
   "swordAxeDamage": {
-   "labels": {
-    "fr": "Dégâts épée/hache",
-    "en": "Sword/axe damage",
-    "de": "Schwert-/Axtschaden",
-    "es": "Daño espada/hacha",
-    "it": "Danno spada/ascia"
-   },
+   "label": "Sword/axe damage",
    "unit": "%"
   },
   "meleeDamage": {
-   "labels": {
-    "fr": "Dégâts de mêlée",
-    "en": "Melee damage",
-    "de": "Nahkampfschaden",
-    "es": "Daño cuerpo a cuerpo",
-    "it": "Danno in mischia"
-   },
+   "label": "Melee damage",
    "unit": "%"
   },
   "meleeDamageBehind": {
-   "labels": {
-    "fr": "Dégâts de mêlée de dos",
-    "en": "Melee damage from behind",
-    "de": "Nahkampfschaden von hinten",
-    "es": "Daño cuerpo a cuerpo por detrás",
-    "it": "Danno in mischia alle spalle"
-   },
+   "label": "Melee damage from behind",
    "unit": "%"
   },
   "meleeDamageMounted": {
-   "labels": {
-    "fr": "Dégâts de mêlée à monture",
-    "en": "Melee damage while mounted",
-    "de": "Nahkampfschaden beritten",
-    "es": "Daño cuerpo a cuerpo montado",
-    "it": "Danno in mischia a cavallo"
-   },
+   "label": "Melee damage while mounted",
    "unit": "%"
   },
   "meleeDamageDarkness": {
-   "labels": {
-    "fr": "Dégâts de mêlée dans l'obscurité",
-    "en": "Melee damage in darkness",
-    "de": "Nahkampfschaden in Dunkelheit",
-    "es": "Daño cuerpo a cuerpo en oscuridad",
-    "it": "Danno in mischia al buio"
-   },
+   "label": "Melee damage in darkness",
    "unit": "%"
   },
   "meleeDamageMarked": {
-   "labels": {
-    "fr": "Dégâts de mêlée sur cible marquée",
-    "en": "Melee damage vs marked",
-    "de": "Nahkampfschaden gegen Markierte",
-    "es": "Daño cuerpo a cuerpo a marcados",
-    "it": "Danno in mischia ai marchiati"
-   },
+   "label": "Melee damage vs marked",
    "unit": "%"
   },
   "meleeDamageAfterTeleport": {
-   "labels": {
-    "fr": "Dégâts de mêlée après téléportation",
-    "en": "Melee damage after teleport",
-    "de": "Nahkampfschaden nach Teleport",
-    "es": "Daño cuerpo a cuerpo tras teletransporte",
-    "it": "Danno in mischia dopo teletrasporto"
-   },
+   "label": "Melee damage after teleport",
    "unit": "%"
   },
   "meleeDamagePerArrow": {
-   "labels": {
-    "fr": "Dégâts de mêlée par flèche plantée",
-    "en": "Melee damage per stuck arrow",
-    "de": "Nahkampfschaden pro Pfeil",
-    "es": "Daño cuerpo a cuerpo por flecha",
-    "it": "Danno in mischia per freccia"
-   },
+   "label": "Melee damage per stuck arrow",
    "unit": "%"
   },
   "critChainPerStep": {
-   "labels": {
-    "fr": "Dégâts critiques par palier de chaîne",
-    "en": "Crit damage per chain step",
-    "de": "Kritschaden pro Kettenstufe",
-    "es": "Daño crítico por paso de cadena",
-    "it": "Danno critico per passo"
-   },
+   "label": "Crit damage per chain step",
    "unit": "%"
   },
   "arrowDamagePer8": {
-   "labels": {
-    "fr": "Dégâts de flèche par 8 blocs",
-    "en": "Arrow damage per 8 blocks",
-    "de": "Pfeilschaden pro 8 Blöcke",
-    "es": "Daño de flecha por 8 bloques",
-    "it": "Danno freccia ogni 8 blocchi"
-   },
+   "label": "Arrow damage per 8 blocks",
    "unit": "%"
   },
   "movementSpeed": {
-   "labels": {
-    "fr": "Vitesse de déplacement",
-    "en": "Movement speed",
-    "de": "Bewegungstempo",
-    "es": "Velocidad de movimiento",
-    "it": "Velocità di movimento"
-   },
+   "label": "Movement speed",
    "unit": "%"
   },
   "attackSpeed": {
-   "labels": {
-    "fr": "Vitesse d'attaque",
-    "en": "Attack speed",
-    "de": "Angriffstempo",
-    "es": "Velocidad de ataque",
-    "it": "Velocità d'attacco"
-   },
+   "label": "Attack speed",
    "unit": "%"
   },
   "critDamage": {
-   "labels": {
-    "fr": "Dégâts critiques",
-    "en": "Critical hit damage",
-    "de": "Kritischer Schaden",
-    "es": "Daño crítico",
-    "it": "Danno critico"
-   },
+   "label": "Critical hit damage",
    "unit": "%"
   },
   "arrowDamageAbove": {
-   "labels": {
-    "fr": "Dégâts de flèche en hauteur",
-    "en": "Arrow damage from above",
-    "de": "Pfeilschaden von oben",
-    "es": "Daño de flecha desde arriba",
-    "it": "Danno freccia dall'alto"
-   },
+   "label": "Arrow damage from above",
    "unit": "%"
   },
   "arrowDamageGlowing": {
-   "labels": {
-    "fr": "Dégâts de flèche sur cible lumineuse",
-    "en": "Arrow damage vs glowing",
-    "de": "Pfeilschaden gegen Leuchtende",
-    "es": "Daño de flecha a brillantes",
-    "it": "Danno freccia ai luminosi"
-   },
+   "label": "Arrow damage vs glowing",
    "unit": "%"
   },
   "damageVsDebuffed": {
-   "labels": {
-    "fr": "Dégâts sur ennemi affaibli",
-    "en": "Damage vs debuffed enemies",
-    "de": "Schaden gegen geschwächte Feinde",
-    "es": "Daño a enemigos debilitados",
-    "it": "Danno a nemici indeboliti"
-   },
+   "label": "Damage vs debuffed enemies",
    "unit": "%"
   },
   "damageVsVendetta": {
-   "labels": {
-    "fr": "Dégâts sur la cible Vendetta",
-    "en": "Damage vs Vendetta target",
-    "de": "Schaden gegen Vendetta-Ziel",
-    "es": "Daño al objetivo Vendetta",
-    "it": "Danno al bersaglio Vendetta"
-   },
+   "label": "Damage vs Vendetta target",
    "unit": "%"
   },
   "damageVsSolo": {
-   "labels": {
-    "fr": "Dégâts (ennemi unique à proximité)",
-    "en": "Damage (single nearby foe)",
-    "de": "Schaden (einzelner Feind)",
-    "es": "Daño (enemigo único cercano)",
-    "it": "Danno (nemico singolo vicino)"
-   },
+   "label": "Damage (single nearby foe)",
    "unit": "%"
   },
   "damageTakenFromSolo": {
-   "labels": {
-    "fr": "Dégâts subis (ennemi unique)",
-    "en": "Damage taken (single foe)",
-    "de": "Erlittener Schaden (einzelner Feind)",
-    "es": "Daño recibido (enemigo único)",
-    "it": "Danno subito (nemico singolo)"
-   },
+   "label": "Damage taken (single foe)",
    "unit": "%"
   },
   "summonDamage": {
-   "labels": {
-    "fr": "Dégâts des invocations",
-    "en": "Summon damage",
-    "de": "Beschwörungsschaden",
-    "es": "Daño de invocaciones",
-    "it": "Danno evocazioni"
-   },
+   "label": "Summon damage",
    "unit": "%"
   },
   "summonDamageTaken": {
-   "labels": {
-    "fr": "Dégâts subis par les invocations",
-    "en": "Damage taken by summons",
-    "de": "Schaden an Beschwörungen",
-    "es": "Daño recibido por invocaciones",
-    "it": "Danno subito dalle evocazioni"
-   },
+   "label": "Damage taken by summons",
    "unit": "%"
   },
   "summonVsBurning": {
-   "labels": {
-    "fr": "Dégâts des invocations sur cible en feu",
-    "en": "Summon damage vs burning",
-    "de": "Beschwörungsschaden gegen Brennende",
-    "es": "Daño de invocaciones a objetivos en llamas",
-    "it": "Danno evocazioni a bersagli in fiamme"
-   },
+   "label": "Summon damage vs burning",
    "unit": "%"
   },
   "explosionDamage": {
-   "labels": {
-    "fr": "Dégâts d'explosion",
-    "en": "Explosion damage",
-    "de": "Explosionsschaden",
-    "es": "Daño de explosión",
-    "it": "Danno da esplosione"
-   },
+   "label": "Explosion damage",
    "unit": "%"
   },
   "explosionDamageTaken": {
-   "labels": {
-    "fr": "Dégâts d'explosion subis",
-    "en": "Explosion damage taken",
-    "de": "Erlittener Explosionsschaden",
-    "es": "Daño de explosión recibido",
-    "it": "Danno da esplosione subito"
-   },
+   "label": "Explosion damage taken",
    "unit": "%"
   },
   "spellDamageFullSouls": {
-   "labels": {
-    "fr": "Dégâts de sort (âmes pleines)",
-    "en": "Spell damage (souls full)",
-    "de": "Zauberschaden (Seelen voll)",
-    "es": "Daño de hechizo (almas llenas)",
-    "it": "Danno incantesimi (anime piene)"
-   },
+   "label": "Spell damage (souls full)",
    "unit": "%"
   },
   "fireSpellDamage": {
-   "labels": {
-    "fr": "Dégâts des sorts de feu",
-    "en": "Fire spell damage",
-    "de": "Feuerzauberschaden",
-    "es": "Daño de hechizos de fuego",
-    "it": "Danno incantesimi di fuoco"
-   },
+   "label": "Fire spell damage",
    "unit": "%"
   },
   "fireSpellVsFreezing": {
-   "labels": {
-    "fr": "Sorts de feu sur cible gelée",
-    "en": "Fire spells vs freezing",
-    "de": "Feuerzauber gegen Frierende",
-    "es": "Hechizos de fuego a congelados",
-    "it": "Incantesimi di fuoco a congelati"
-   },
+   "label": "Fire spells vs freezing",
    "unit": "%"
   },
   "spellLightningDamage": {
-   "labels": {
-    "fr": "Dégâts sorts/foudre",
-    "en": "Spell/lightning damage",
-    "de": "Zauber-/Blitzschaden",
-    "es": "Daño hechizos/rayos",
-    "it": "Danno incantesimi/fulmini"
-   },
+   "label": "Spell/lightning damage",
    "unit": "%"
   },
   "projectileSpellDamage": {
-   "labels": {
-    "fr": "Dégâts projectiles/sorts",
-    "en": "Projectile/spell damage",
-    "de": "Projektil-/Zauberschaden",
-    "es": "Daño proyectiles/hechizos",
-    "it": "Danno proiettili/incantesimi"
-   },
+   "label": "Projectile/spell damage",
    "unit": "%"
   },
   "meleeArrowDamage": {
-   "labels": {
-    "fr": "Dégâts mêlée/flèche",
-    "en": "Melee/arrow damage",
-    "de": "Nahkampf-/Pfeilschaden",
-    "es": "Daño cuerpo a cuerpo/flecha",
-    "it": "Danno mischia/freccia"
-   },
+   "label": "Melee/arrow damage",
    "unit": "%"
   },
   "stamina": {
-   "labels": {
-    "fr": "Endurance (stamina)",
-    "en": "Stamina",
-    "de": "Ausdauer",
-    "es": "Resistencia",
-    "it": "Resistenza"
-   },
+   "label": "Stamina",
    "unit": "%"
   },
   "staminaRegen": {
-   "labels": {
-    "fr": "Régénération d'endurance",
-    "en": "Stamina regeneration",
-    "de": "Ausdauerregeneration",
-    "es": "Regeneración de resistencia",
-    "it": "Rigenerazione resistenza"
-   },
+   "label": "Stamina regeneration",
    "unit": "%"
   },
   "debuffDuration": {
-   "labels": {
-    "fr": "Durée des effets négatifs sur toi",
-    "en": "Negative effect duration on you",
-    "de": "Dauer negativer Effekte auf dir",
-    "es": "Duración de efectos negativos en ti",
-    "it": "Durata effetti negativi su di te"
-   },
+   "label": "Negative effect duration on you",
    "unit": "%"
   },
   "pearlSaveChance": {
-   "labels": {
-    "fr": "Chance de ne pas consommer la perle",
-    "en": "Chance to not consume pearl",
-    "de": "Chance, Perle nicht zu verbrauchen",
-    "es": "Prob. de no consumir la perla",
-    "it": "Prob. di non consumare la perla"
-   },
+   "label": "Chance to not consume pearl",
    "unit": "%"
   },
   "shieldBreakHits": {
-   "labels": {
-    "fr": "Coups ignorés avant rupture du bouclier",
-    "en": "Shield-break hits shrugged off",
-    "de": "Ignorierte Schildbruch-Treffer",
-    "es": "Golpes ignorados antes de romper escudo",
-    "it": "Colpi ignorati prima rottura scudo"
-   },
+   "label": "Shield-break hits shrugged off",
    "unit": ""
   },
   "maxGoldHearts": {
-   "labels": {
-    "fr": "Cœurs dorés max",
-    "en": "Max gold hearts",
-    "de": "Max. Goldherzen",
-    "es": "Corazones dorados máx.",
-    "it": "Cuori dorati max"
-   },
+   "label": "Max gold hearts",
    "unit": " ♥"
   },
   "haste": {
-   "labels": {
-    "fr": "Hâte (Haste)",
-    "en": "Haste",
-    "de": "Eile (Haste)",
-    "es": "Prisa (Haste)",
-    "it": "Fretta (Haste)"
-   },
+   "label": "Haste",
    "unit": ""
   },
   "dodgeChance": {
-   "labels": {
-    "fr": "Chance d'esquive (mêlée/projectile)",
-    "en": "Dodge chance (melee/projectile)",
-    "de": "Ausweichchance (Nahkampf/Projektil)",
-    "es": "Prob. de esquiva (cuerpo a cuerpo/proyectil)",
-    "it": "Prob. schivata (mischia/proiettile)"
-   },
+   "label": "Dodge chance (melee/projectile)",
    "unit": "%"
   },
   "spellDodgeChance": {
-   "labels": {
-    "fr": "Chance d'esquive de sort",
-    "en": "Spell dodge chance",
-    "de": "Zauber-Ausweichchance",
-    "es": "Prob. de esquivar hechizos",
-    "it": "Prob. schivata incantesimi"
-   },
+   "label": "Spell dodge chance",
    "unit": "%"
   },
   "lifesteal": {
-   "labels": {
-    "fr": "Vol de vie en mêlée",
-    "en": "Melee lifesteal",
-    "de": "Lebensraub im Nahkampf",
-    "es": "Robo de vida cuerpo a cuerpo",
-    "it": "Furto di vita in mischia"
-   },
+   "label": "Melee lifesteal",
    "unit": "%"
   },
   "potionThrowDistance": {
-   "labels": {
-    "fr": "Distance de lancer de potion",
-    "en": "Potion throw distance",
-    "de": "Trankwurfweite",
-    "es": "Distancia de lanzamiento de poción",
-    "it": "Distanza lancio pozione"
-   },
+   "label": "Potion throw distance",
    "unit": "%"
   },
   "splashDuration": {
-   "labels": {
-    "fr": "Durée des potions splash lancées",
-    "en": "Thrown splash potion duration",
-    "de": "Dauer geworfener Splash-Tränke",
-    "es": "Duración de pociones arrojadizas",
-    "it": "Durata pozioni splash lanciate"
-   },
+   "label": "Thrown splash potion duration",
    "unit": "%"
   },
   "potionDrinkDuration": {
-   "labels": {
-    "fr": "Durée des potions bues",
-    "en": "Drunk potion duration",
-    "de": "Dauer getrunkener Tränke",
-    "es": "Duración de pociones bebidas",
-    "it": "Durata pozioni bevute"
-   },
+   "label": "Drunk potion duration",
    "unit": "%"
   },
   "cooldownRecoveryRain": {
-   "labels": {
-    "fr": "Récupération des cooldowns sous la pluie",
-    "en": "Cooldown recovery in rain",
-    "de": "Abklingzeit-Erholung im Regen",
-    "es": "Recuperación de reutilización bajo lluvia",
-    "it": "Recupero ricariche sotto pioggia"
-   },
+   "label": "Cooldown recovery in rain",
    "unit": "%"
   },
   "summonRegen": {
-   "labels": {
-    "fr": "Régénération des invocations (PV/3 s)",
-    "en": "Summon regeneration (HP/3s)",
-    "de": "Beschwörungsregeneration (LP/3s)",
-    "es": "Regeneración de invocaciones (PV/3s)",
-    "it": "Rigenerazione evocazioni (PV/3s)"
-   },
+   "label": "Summon regeneration (HP/3s)",
    "unit": ""
   },
   "summonHealShare": {
-   "labels": {
-    "fr": "Part de tes soins aux invocations",
-    "en": "Your healing shared to summons",
-    "de": "Heilung an Beschwörungen",
-    "es": "Curación compartida a invocaciones",
-    "it": "Cura condivisa alle evocazioni"
-   },
+   "label": "Your healing shared to summons",
    "unit": "%"
   },
   "harvestChance": {
-   "labels": {
-    "fr": "Chance de récolte bonus",
-    "en": "Bonus harvest chance",
-    "de": "Chance auf Bonusernte",
-    "es": "Prob. de cosecha extra",
-    "it": "Prob. raccolto extra"
-   },
+   "label": "Bonus harvest chance",
    "unit": "%"
   },
   "risenServantsMax": {
-   "labels": {
-    "fr": "Serviteurs relevés (max)",
-    "en": "Risen servants (max)",
-    "de": "Erweckte Diener (max.)",
-    "es": "Sirvientes resucitados (máx.)",
-    "it": "Servitori risorti (max)"
-   },
+   "label": "Risen servants (max)",
    "unit": ""
   },
   "extraCrossbows": {
-   "labels": {
-    "fr": "Arbalètes rechargées en plus",
-    "en": "Extra crossbows loaded",
-    "de": "Zusätzlich geladene Armbrüste",
-    "es": "Ballestas extra cargadas",
-    "it": "Balestre extra caricate"
-   },
+   "label": "Extra crossbows loaded",
    "unit": ""
   },
   "wolfSpirits": {
-   "labels": {
-    "fr": "Esprits loups en plus",
-    "en": "Extra wolf spirits",
-    "de": "Zusätzliche Wolfsgeister",
-    "es": "Espíritus lobo extra",
-    "it": "Spiriti lupo extra"
-   },
+   "label": "Extra wolf spirits",
    "unit": ""
   },
   "bounceChance": {
-   "labels": {
-    "fr": "Chance de rebond des potions splash",
-    "en": "Splash potion bounce chance",
-    "de": "Abprallchance Splash-Tränke",
-    "es": "Prob. de rebote de poción",
-    "it": "Prob. rimbalzo pozione splash"
-   },
+   "label": "Splash potion bounce chance",
    "unit": "%"
   },
   "unarmedDamage": {
-   "labels": {
-    "fr": "Dégâts à mains nues",
-    "en": "Unarmed damage",
-    "de": "Waffenloser Schaden",
-    "es": "Daño desarmado",
-    "it": "Danno a mani nude"
-   },
+   "label": "Unarmed damage",
    "unit": ""
   },
   "cleaveDamage": {
-   "labels": {
-    "fr": "Dégâts de Cleave sur la 2e cible",
-    "en": "Cleave damage to 2nd target",
-    "de": "Cleave-Schaden am 2. Ziel",
-    "es": "Daño de Cleave al 2.º objetivo",
-    "it": "Danno Cleave al 2° bersaglio"
-   },
+   "label": "Cleave damage to 2nd target",
    "unit": "%"
   },
   "bandolierCooldown": {
-   "labels": {
-    "fr": "Cooldown Bottomless Bandolier",
-    "en": "Bottomless Bandolier cooldown",
-    "de": "Abklingzeit Bottomless Bandolier",
-    "es": "Reutilización Bottomless Bandolier",
-    "it": "Ricarica Bottomless Bandolier"
-   },
+   "label": "Bottomless Bandolier cooldown",
    "unit": " s"
   },
   "bootGrenadeCooldown": {
-   "labels": {
-    "fr": "Cooldown Boot Grenade",
-    "en": "Boot Grenade cooldown",
-    "de": "Abklingzeit Boot Grenade",
-    "es": "Reutilización Boot Grenade",
-    "it": "Ricarica Boot Grenade"
-   },
+   "label": "Boot Grenade cooldown",
    "unit": " s"
   },
   "glowExtend": {
-   "labels": {
-    "fr": "Prolongation du glow par coup",
-    "en": "Glow extension per hit",
-    "de": "Leuchtverlängerung pro Treffer",
-    "es": "Extensión de brillo por golpe",
-    "it": "Estensione bagliore per colpo"
-   },
+   "label": "Glow extension per hit",
    "unit": " s"
   },
   "hopStopDuration": {
-   "labels": {
-    "fr": "Durée Slowness IV (Hop Stop)",
-    "en": "Slowness IV duration (Hop Stop)",
-    "de": "Dauer Slowness IV (Hop Stop)",
-    "es": "Duración Slowness IV (Hop Stop)",
-    "it": "Durata Slowness IV (Hop Stop)"
-   },
+   "label": "Slowness IV duration (Hop Stop)",
    "unit": " s"
   },
   "teleportCooldownCut": {
-   "labels": {
-    "fr": "Cooldowns réduits à la téléportation",
-    "en": "Cooldowns cut on teleport",
-    "de": "Abklingzeiten bei Teleport reduziert",
-    "es": "Reutilizaciones reducidas al teletransportarse",
-    "it": "Ricariche ridotte al teletrasporto"
-   },
+   "label": "Cooldowns cut on teleport",
    "unit": " s"
   },
   "manaShieldReduction": {
-   "labels": {
-    "fr": "Réduction de dégâts (Mana Shield)",
-    "en": "Damage reduction (Mana Shield)",
-    "de": "Schadensreduktion (Mana Shield)",
-    "es": "Reducción de daño (Mana Shield)",
-    "it": "Riduzione danno (Mana Shield)"
-   },
+   "label": "Damage reduction (Mana Shield)",
    "unit": "%"
   },
   "soul:Fire": {
-   "labels": {
-    "fr": "Âmes Fire supplémentaires",
-    "en": "Extra Fire Souls",
-    "de": "Zusätzliche Fire-Seelen",
-    "es": "Almas Fire extra",
-    "it": "Anime Fire extra"
-   },
+   "label": "Extra Fire Souls",
    "unit": ""
   },
   "soul:Ice": {
-   "labels": {
-    "fr": "Âmes Ice supplémentaires",
-    "en": "Extra Ice Souls",
-    "de": "Zusätzliche Ice-Seelen",
-    "es": "Almas Ice extra",
-    "it": "Anime Ice extra"
-   },
+   "label": "Extra Ice Souls",
    "unit": ""
   },
   "soul:Dragon": {
-   "labels": {
-    "fr": "Âmes Dragon supplémentaires",
-    "en": "Extra Dragon Souls",
-    "de": "Zusätzliche Dragon-Seelen",
-    "es": "Almas Dragon extra",
-    "it": "Anime Dragon extra"
-   },
+   "label": "Extra Dragon Souls",
    "unit": ""
   },
   "soul:Shadow": {
-   "labels": {
-    "fr": "Âmes Shadow supplémentaires",
-    "en": "Extra Shadow Souls",
-    "de": "Zusätzliche Shadow-Seelen",
-    "es": "Almas Shadow extra",
-    "it": "Anime Shadow extra"
-   },
+   "label": "Extra Shadow Souls",
    "unit": ""
   },
   "soul:Undead": {
-   "labels": {
-    "fr": "Âmes Undead supplémentaires",
-    "en": "Extra Undead Souls",
-    "de": "Zusätzliche Undead-Seelen",
-    "es": "Almas Undead extra",
-    "it": "Anime Undead extra"
-   },
+   "label": "Extra Undead Souls",
    "unit": ""
   },
   "soul:Orc": {
-   "labels": {
-    "fr": "Âmes Orc supplémentaires",
-    "en": "Extra Orc Souls",
-    "de": "Zusätzliche Orc-Seelen",
-    "es": "Almas Orc extra",
-    "it": "Anime Orc extra"
-   },
+   "label": "Extra Orc Souls",
    "unit": ""
   },
   "soul:Blood": {
-   "labels": {
-    "fr": "Âmes Blood supplémentaires",
-    "en": "Extra Blood Souls",
-    "de": "Zusätzliche Blood-Seelen",
-    "es": "Almas Blood extra",
-    "it": "Anime Blood extra"
-   },
+   "label": "Extra Blood Souls",
    "unit": ""
   },
   "soul:Nature": {
-   "labels": {
-    "fr": "Âmes Nature supplémentaires",
-    "en": "Extra Nature Souls",
-    "de": "Zusätzliche Nature-Seelen",
-    "es": "Almas Nature extra",
-    "it": "Anime Nature extra"
-   },
+   "label": "Extra Nature Souls",
    "unit": ""
   },
   "soul:Dimension": {
-   "labels": {
-    "fr": "Âmes Dimension supplémentaires",
-    "en": "Extra Dimension Souls",
-    "de": "Zusätzliche Dimension-Seelen",
-    "es": "Almas Dimension extra",
-    "it": "Anime Dimension extra"
-   },
+   "label": "Extra Dimension Souls",
    "unit": ""
   },
   "soul:Beast": {
-   "labels": {
-    "fr": "Âmes Beast supplémentaires",
-    "en": "Extra Beast Souls",
-    "de": "Zusätzliche Beast-Seelen",
-    "es": "Almas Beast extra",
-    "it": "Anime Beast extra"
-   },
+   "label": "Extra Beast Souls",
    "unit": ""
   }
  },

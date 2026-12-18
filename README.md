@@ -11,7 +11,7 @@ minewind-site/
 ├─ assets/
 │  ├─ css/                 Feuilles de style découpées par responsabilité
 │  │  ├─ base.css            tokens (variables), thèmes clair/sombre, reset, layout, icônes
-│  │  ├─ chrome.css          bouton thème, langue, hero, onglets, en-tête commun des onglets, footer
+│  │  ├─ chrome.css          bouton thème, hero, onglets, en-tête commun des onglets, footer
 │  │  ├─ codex.css           onglet Codex : recherche, légende, boutons aléatoires, cartes
 │  │  ├─ build.css           onglet Équipement : sets, slots, âmes, liste d'achat
 │  │  ├─ inventory.css       onglet Inventaire : essences possédées en jeu
@@ -19,9 +19,7 @@ minewind-site/
 │  │  └─ responsive.css      media queries + préférences de mouvement (chargé en dernier)
 │  └─ js/
 │     ├─ data.js            données des essences (généré — ne pas éditer à la main)
-│     ├─ i18n/              traductions de l'interface, un fichier par langue
-│     │  ├─ fr.js · en.js · de.js · es.js · it.js   alimentent window.__I18N_STRINGS__
-│     │  └─ index.js        assemble window.__I18N__ (à charger après les langues)
+│     ├─ strings.js         chaînes d'interface (anglais uniquement, window.__STRINGS__)
 │     ├─ codex.js           logique de l'onglet Codex (recherche, cartes, thème, guide)
 │     ├─ build.js           logique de l'onglet Équipement (sets, slots, liste d'achat)
 │     ├─ esspicker.js       combobox autocomplete partagé (essences)
@@ -39,7 +37,7 @@ Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
 - **CSS** : `base → chrome → codex → build → inventory → talents → responsive` (cascade).
-- **JS** : `data` puis les langues `i18n/*` puis `i18n/index` puis `esspicker`,
+- **JS** : `data` puis `strings` puis `esspicker`,
   `selectpick`, `codex`, `build`, `inventory`, `talents-data` et `talents`.
 
 ## Cache busting

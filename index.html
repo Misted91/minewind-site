@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Codex des Essences Minewind : prix par palier, effets, planificateur d'équipement, inventaire et talents Warrior / Rogue / Wizard.">
+<meta name="description" content="Minewind Codex of Essences: price tiers, effects, loadout planner, inventory and Warrior / Rogue / Wizard talents.">
 <meta name="theme-color" content="#0a0b0e">
-<title>Codex des Essences — Minewind</title>
+<title>Codex of Essences — Minewind</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4a543' d='M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4a543' d='M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/base.css?v=20261218d">
-<link rel="stylesheet" href="assets/css/chrome.css?v=20261218d">
-<link rel="stylesheet" href="assets/css/codex.css?v=20261218d">
-<link rel="stylesheet" href="assets/css/build.css?v=20261218d">
-<link rel="stylesheet" href="assets/css/inventory.css?v=20261218d">
-<link rel="stylesheet" href="assets/css/talents.css?v=20261218d">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261218d">
+<link rel="stylesheet" href="assets/css/base.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/chrome.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/codex.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/build.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/inventory.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/talents.css?v=20261218e">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261218e">
 <script>
   // set theme + active tab before paint to avoid a flash
   try {
     var t = localStorage.getItem('minewind-theme');
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    // same rule as setTab() in build.js: a shared-set link opens Équipement, else the saved tab
+    // same rule as setTab() in build.js: a shared-set link opens Loadout, else the saved tab
     var tab = /[#&]t=/.test(location.hash) ? 'talents' : /[#&]s=/.test(location.hash) ? 'build' : localStorage.getItem('minewind-tab');
     document.documentElement.setAttribute('data-tab', (tab === 'build' || tab === 'inv' || tab === 'talents') ? tab : 'codex');
   } catch (e) {}
@@ -35,23 +35,22 @@
 <div class="wrap">
 
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme"></button>
-  <div class="lang-switch" id="lang-switch" role="group" data-i18n-aria-label="langLabel" aria-label="Langue"></div>
 
   <header class="hero">
     <div class="hero-emblem" aria-hidden="true">
       <svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z"/></svg>
     </div>
     <div class="eyebrow">Minewind · Codex</div>
-    <h1 class="title" data-i18n="title">Codex des Essences</h1>
-    <p class="subtitle" data-i18n="subtitle">Cherche une essence par son nom ou son surnom — prix par palier et effet, en un coup d'œil.</p>
+    <h1 class="title">Codex of Essences</h1>
+    <p class="subtitle">Search for an essence by its name or nickname — price tier and effect, at a glance.</p>
     <div class="meta-line" id="meta-line"></div>
   </header>
 
-  <nav class="tabs" id="tabs" role="tablist" data-i18n-aria-label="tabsLabel" aria-label="Sections du site">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Site sections">
     <button class="tab active" type="button" role="tab" id="tab-codex" aria-controls="codex-view" aria-selected="true" data-tab="codex">Codex</button>
-    <button class="tab" type="button" role="tab" id="tab-build" aria-controls="build-view" aria-selected="false" data-tab="build" data-i18n="build.tab">Équipement</button>
-    <button class="tab" type="button" role="tab" id="tab-inv" aria-controls="inv-view" aria-selected="false" data-tab="inv" data-i18n="inv.tab">Inventaire</button>
-    <button class="tab" type="button" role="tab" id="tab-talents" aria-controls="talents-view" aria-selected="false" data-tab="talents" data-i18n="talents.tab">Talents</button>
+    <button class="tab" type="button" role="tab" id="tab-build" aria-controls="build-view" aria-selected="false" data-tab="build">Loadout</button>
+    <button class="tab" type="button" role="tab" id="tab-inv" aria-controls="inv-view" aria-selected="false" data-tab="inv">Inventory</button>
+    <button class="tab" type="button" role="tab" id="tab-talents" aria-controls="talents-view" aria-selected="false" data-tab="talents">Talents</button>
   </nav>
 
   <div id="codex-view" role="tabpanel" aria-labelledby="tab-codex">
@@ -59,7 +58,7 @@
   <div class="search-shell">
     <div class="search-frame">
       <span class="search-glyph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-      <input type="search" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Curse of Living Flames, colf, vamp strike, web eater…" data-i18n-aria-label="searchLabel" aria-label="Rechercher une essence" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <input type="search" id="search-input" placeholder="Curse of Living Flames, colf, vamp strike, web eater…" aria-label="Search for an essence" autocomplete="off" spellcheck="false" enterkeyhint="search">
       <span class="search-count" id="search-count" aria-live="polite"></span>
     </div>
   </div>
@@ -67,14 +66,14 @@
   <div class="filter-bar" id="filter-bar"></div>
 
   <div id="idle-panel">
-    <div class="idle-heading" data-i18n="idleHeading">Échelle des paliers de prix observés sur le serveur</div>
-    <p class="idle-hint" data-i18n="tierHint">Choisis un palier pour voir ses essences.</p>
+    <div class="idle-heading">Scale of price tiers observed on the server</div>
+    <p class="idle-hint">Pick a tier to see its essences.</p>
     <div class="legend-grid" id="legend-grid"></div>
-    <p class="legend-units" data-i18n="units">d&nbsp;=&nbsp;dragon&nbsp;egg · s&nbsp;=&nbsp;stack&nbsp;(64&nbsp;d) · sh&nbsp;=&nbsp;shegg&nbsp;(1&nbsp;728&nbsp;d)</p>
+    <p class="legend-units">d&nbsp;=&nbsp;dragon&nbsp;egg · s&nbsp;=&nbsp;stack&nbsp;(64&nbsp;d) · sh&nbsp;=&nbsp;shegg&nbsp;(1,728&nbsp;d)</p>
     <div class="random-row">
-      <button class="random-btn" id="random-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z"/></svg> <span data-i18n="randomEssence">Essence au hasard</span></button>
-      <button class="random-btn" id="surprise-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 4 7V3h4l10.5 10.5"/><path d="m13 19 6-6"/><path d="m16 16 5 5"/><path d="m19.5 20.5 1-1"/></svg> <span data-i18n="randomWeapon">Une arme au hasard</span></button>
-      <button class="random-btn" id="surprise-spell-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.4 4.8 3.6 8 8 8-4.4.4-7.6 3.6-8 8-.4-4.4-3.6-7.6-8-8 4.4-.4 7.6-3.6 8-8z"/></svg> <span data-i18n="randomSpell">Un sort au hasard</span></button>
+      <button class="random-btn" id="random-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z"/></svg> <span>Random essence</span></button>
+      <button class="random-btn" id="surprise-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 4 7V3h4l10.5 10.5"/><path d="m13 19 6-6"/><path d="m16 16 5 5"/><path d="m19.5 20.5 1-1"/></svg> <span>A random weapon</span></button>
+      <button class="random-btn" id="surprise-spell-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.4 4.8 3.6 8 8 8-4.4.4-7.6 3.6-8 8-.4-4.4-3.6-7.6-8-8 4.4-.4 7.6-3.6 8-8z"/></svg> <span>A random spell</span></button>
     </div>
 
     <div class="guide" id="guide">
@@ -100,27 +99,22 @@
   </div>
 
   <footer>
-    <span data-i18n="footer1">Données extraites des fichiers de prix &amp; descriptions Minewind — 256 essences répertoriées.</span><br>
-    <span data-i18n="footer2">Les prix sont des paliers indicatifs issus d'échanges observés par la communauté, pas des valeurs fixes.</span><br>
-    <a href="legal.html" data-i18n="footerLegal">Mentions légales &amp; confidentialité</a>
+    <span id="footer-line">Data extracted from Minewind price &amp; description files.</span><br>
+    <span>Prices are indicative tiers from trades observed by the community, not fixed values.</span><br>
+    <a href="legal.html">Legal notice &amp; privacy</a>
   </footer>
 
 </div>
 
 <script src="assets/js/data.js?v=20261217a"></script>
-<script src="assets/js/i18n/fr.js?v=20261218d"></script>
-<script src="assets/js/i18n/en.js?v=20261218d"></script>
-<script src="assets/js/i18n/de.js?v=20261218d"></script>
-<script src="assets/js/i18n/es.js?v=20261218d"></script>
-<script src="assets/js/i18n/it.js?v=20261218d"></script>
-<script src="assets/js/i18n/index.js?v=20250701c"></script>
+<script src="assets/js/strings.js?v=20261218e"></script>
 <script src="assets/js/esspicker.js?v=20261216a"></script>
 <script src="assets/js/selectpick.js?v=20261216a"></script>
-<script src="assets/js/codex.js?v=20261218d"></script>
-<script src="assets/js/build.js?v=20261217b"></script>
-<script src="assets/js/inventory.js?v=20261216a"></script>
+<script src="assets/js/codex.js?v=20261218e"></script>
+<script src="assets/js/build.js?v=20261218e"></script>
+<script src="assets/js/inventory.js?v=20261218e"></script>
 <script src="assets/js/talents-data.js?v=20261217b"></script>
-<script src="assets/js/talents-effects.js?v=20261218b"></script>
-<script src="assets/js/talents.js?v=20261218d"></script>
+<script src="assets/js/talents-effects.js?v=20261218e"></script>
+<script src="assets/js/talents.js?v=20261218e"></script>
 </body>
 </html>

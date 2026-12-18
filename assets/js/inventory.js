@@ -1,23 +1,13 @@
 (function(){
   const DATA = window.__MINEWIND_DATA__;
-  const I18N = window.__I18N__;
   const essences = DATA.essences;
   const tierLegend = DATA.tierLegend;
 
-  // ---- i18n (mirrors codex.js, kept in sync via the 'codexlang' event) ----
-  const LANG_KEY = 'minewind-lang';
-  function detectLang(){
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved && I18N.strings[saved]) return saved;
-    const nav = (navigator.language || 'en').slice(0,2).toLowerCase();
-    return I18N.strings[nav] ? nav : 'en';
-  }
-  let lang = detectLang();
-  let S = I18N.strings[lang];
+  // ---- UI strings (English only) ----
+  const S = window.__STRINGS__;
   function tr(key){
-    const dig = (o) => key.split('.').reduce((a,k) => (a && a[k] != null) ? a[k] : undefined, o);
-    const v = dig(S); if (v != null) return v;
-    const f = dig(I18N.strings.fr); return f != null ? f : key;
+    const v = key.split('.').reduce((o, k) => (o && o[k] != null) ? o[k] : undefined, S);
+    return v != null ? v : key;
   }
   function escapeHtml(s){ return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function fmt(str, vars){ return String(str).replace(/\{(\w+)\}/g, (m,k) => (vars && vars[k] != null) ? vars[k] : m); }
@@ -201,9 +191,4 @@
   });
   if (!invView.hidden && !built){ built = true; render(); }
 
-  document.addEventListener('codexlang', (ev) => {
-    const code = ev.detail;
-    if (I18N.strings[code]){ lang = code; S = I18N.strings[code]; }
-    if (built) render();
-  });
 })();

@@ -4,23 +4,11 @@
   const tierLegend = DATA.tierLegend;
   const meta = DATA.meta;
 
-  // ---- i18n state ----
-  const I18N = window.__I18N__;
-  const LANG_KEY = 'minewind-lang';
-  function detectLang(){
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved && I18N.strings[saved]) return saved;
-    const nav = (navigator.language || 'en').slice(0,2).toLowerCase();
-    return I18N.strings[nav] ? nav : 'en'; // browser language, English as fallback
-  }
-  let lang = detectLang();
-  let S = I18N.strings[lang];
+  // ---- UI strings (English only) ----
+  const S = window.__STRINGS__;
   function tr(key){
-    const dig = (obj) => key.split('.').reduce((o, k) => (o && o[k] != null) ? o[k] : undefined, obj);
-    const v = dig(S);
-    if (v != null) return v;
-    const f = dig(I18N.strings.fr);
-    return f != null ? f : key;
+    const v = key.split('.').reduce((o, k) => (o && o[k] != null) ? o[k] : undefined, S);
+    return v != null ? v : key;
   }
   function fmt(str, vars){ return String(str).replace(/\{(\w+)\}/g, (m,k) => (vars && vars[k] != null) ? vars[k] : m); }
 
@@ -448,7 +436,7 @@
   const guideBody = document.getElementById('guide-body');
   let guideOpen = false;
   function renderGuide(){
-    const g = S.guide || I18N.strings.fr.guide;
+    const g = S.guide;
     guideToggle.innerHTML = `${ICONS.book}<span>${escapeHtml(tr('guideTitle'))}</span><span class="guide-caret" aria-hidden="true">▾</span>`;
     const moneyRows = g.money.rows.map(r =>
       `<div class="guide-row"><span class="guide-key">${escapeHtml(r[0])}</span><span class="guide-val">${escapeHtml(r[1])}</span></div>`
@@ -475,46 +463,19 @@
     guideToggle.setAttribute('aria-expanded', guideOpen ? 'true' : 'false');
   });
 
-  // ---- language switcher ----
-  const langSwitch = document.getElementById('lang-switch');
-  function buildLangSwitch(){
-    langSwitch.innerHTML = I18N.langs.map(l =>
-      `<button class="lang-btn${l.code === lang ? ' active' : ''}" type="button" data-lang="${l.code}" lang="${l.code}" title="${escapeHtml(l.name)}" aria-label="${escapeHtml(l.name)}" aria-pressed="${l.code === lang}">${escapeHtml(l.label)}</button>`
-    ).join('');
-  }
-  function applyStatic(){
-    document.documentElement.lang = lang;
+  // ---- init ----
+  function init(){
+    // the site is English-only now: drop any language saved by older versions
+    try { localStorage.removeItem('minewind-lang'); } catch (e) {}
     document.title = tr('docTitle');
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      el.textContent = fmt(tr(el.getAttribute('data-i18n')), {n: essences.length});
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      el.setAttribute('placeholder', tr(el.getAttribute('data-i18n-placeholder')));
-    });
-    document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
-      el.setAttribute('aria-label', tr(el.getAttribute('data-i18n-aria-label')));
-    });
-  }
-  function applyLanguage(){
-    applyStatic();
+    const footerLine = document.getElementById('footer-line');
+    if (footerLine) footerLine.textContent = fmt(tr('footer1'), {n: essences.length});
     applyTheme();
-    buildLangSwitch();
     renderMeta();
     renderLegend();
     renderGuide();
     render();
-    document.dispatchEvent(new CustomEvent('codexlang', { detail: lang }));
   }
-  langSwitch.addEventListener('click', (ev) => {
-    const btn = ev.target.closest('.lang-btn');
-    if (!btn) return;
-    const code = btn.getAttribute('data-lang');
-    if (!I18N.strings[code] || code === lang) return;
-    lang = code;
-    S = I18N.strings[code];
-    localStorage.setItem(LANG_KEY, code);
-    applyLanguage();
-  });
 
-  applyLanguage();
+  init();
 })();

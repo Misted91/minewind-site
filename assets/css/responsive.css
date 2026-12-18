@@ -28,8 +28,6 @@
 
   /* corner controls keep their 44px targets — they sit above the hero */
   .theme-toggle{ top:12px; left:12px; }
-  .lang-switch{ top:12px; right:12px; }
-  .lang-btn{ min-width:36px; min-height:var(--target); padding:6px 7px; }
 
   /* hero: the decorative emblem goes, so the search starts higher */
   header.hero{ margin: 16px 0 24px; }
@@ -92,7 +90,6 @@
 @media (max-width: 400px){
   .wrap{ padding: 64px 12px 64px; }
   .tab{ font-size:12.5px; }
-  .lang-btn{ min-width:33px; padding:6px 5px; }
 
   /* essence chip wraps: name on its own line, select + × below */
   .ess-chip{ flex-wrap:wrap; }
@@ -117,7 +114,6 @@
    Placed after the phone rules so it wins over their tighter sizes. */
 @media (pointer: coarse){
   .theme-toggle{ width:var(--target); height:var(--target); }
-  .lang-btn{ min-width:var(--target); min-height:var(--target); }
   .fav-btn, .card-caret{ width:var(--target); height:var(--target); }
   .card-top-actions{ margin:-8px -10px 0 0; }   /* same visual edge with bigger buttons */
   .filter-chip, .talent-other-chip{ min-height:var(--target); }
@@ -129,11 +125,6 @@
   .ess-chip, .soul-chip{ min-height:52px; }
   .own-check{ width:24px; height:24px; }
   .buy-row, .inv-row{ min-height:52px; }
-}
-/* Very narrow touch screens: language codes stay tappable without
-   colliding with the theme toggle (5 × 44px + 44px > 320px). */
-@media (pointer: coarse) and (max-width: 400px){
-  .lang-btn{ min-width:38px; }
 }
 
 /* ---------- Touch devices: no sticky hover-lift after a tap ---------- */

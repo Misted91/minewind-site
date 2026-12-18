@@ -178,24 +178,11 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = LOGIC;
   if (typeof document === 'undefined') return;
 
-  // ---- i18n (mirrors build.js, kept in sync via the 'codexlang' event) ----
-  var I18N = window.__I18N__;
-  var LANG_KEY = 'minewind-lang';
-  function detectLang(){
-    var saved = null;
-    try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
-    if (saved && I18N.strings[saved]) return saved;
-    var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
-    return I18N.strings[nav] ? nav : 'en';
-  }
-  var lang = detectLang();
-  var S = I18N.strings[lang];
+  // ---- UI strings (English only) ----
+  var S = window.__STRINGS__;
   function tr(key){
-    var dig = function(obj){ return key.split('.').reduce(function(o, k){ return (o && o[k] != null) ? o[k] : undefined; }, obj); };
-    var v = dig(S);
-    if (v != null) return v;
-    var f = dig(I18N.strings.fr);
-    return f != null ? f : key;
+    var v = key.split('.').reduce(function(o, k){ return (o && o[k] != null) ? o[k] : undefined; }, S);
+    return v != null ? v : key;
   }
   function fmt(str, vars){ return String(str).replace(/\{(\w+)\}/g, function(m, k){ return (vars && vars[k] != null) ? vars[k] : m; }); }
   function escapeHtml(s){
@@ -340,8 +327,7 @@
 
   function statLabel(stat){
     var meta = EFFECTS.stats[stat] || {};
-    var labels = meta.labels || {};
-    return labels[lang] || labels.en || stat;
+    return meta.label || stat;
   }
   function formatValue(stat, value){
     var meta = EFFECTS.stats[stat] || {};
@@ -534,10 +520,6 @@
 
   document.addEventListener('tabchange', function(ev){
     if (ev.detail === 'talents' && !built) render();
-  });
-  document.addEventListener('codexlang', function(ev){
-    if (I18N.strings[ev.detail]){ lang = ev.detail; S = I18N.strings[lang]; }
-    if (built) render();
   });
   // build.js may already have opened this tab before this script loaded (shared link / saved tab)
   if (document.documentElement.getAttribute('data-tab') === 'talents') render();

@@ -357,8 +357,8 @@
         '<span class="talent-stat-sources">' + escapeHtml(sources) + '</span></li>';
     }).join('');
     var special = agg.special.map(function(sp){
-      return '<li><button type="button" class="talent-special-chip" data-tile="' + escapeHtml(sp.cls) + '|' + escapeHtml(sp.name) + '">' +
-        escapeHtml(sp.name) + ' <span class="talent-special-lvl">' + sp.level + '/' + sp.maxLevel + '</span></button></li>';
+      return '<li><button type="button" class="talent-special-chip' + (sp.level >= sp.maxLevel ? ' maxed' : '') + '" data-tile="' + escapeHtml(sp.cls) + '|' + escapeHtml(sp.name) + '">' +
+        '<span class="talent-special-name">' + escapeHtml(sp.name) + '</span> <span class="talent-special-lvl">' + sp.level + '/' + sp.maxLevel + '</span></button></li>';
     }).join('');
     return '<details class="talent-recap" open>' + head + '<div class="talent-recap-body">' +
       '<section class="talent-recap-col"><h3>' + escapeHtml(tr('talents.statsTitle')) + '</h3>' +
@@ -368,44 +368,93 @@
       '</div></details>';
   }
 
-  function detailHtml(){
-    if (!selected) return '';
-    var t = talentOf(selected.cls, selected.name);
-    if (!t) return '';
+  // ---- detail popup: ONE persistent DOM node, built once in render() ----
+  // Upgrading a talent only updates the fields below (level, pips, maxed
+  // class, stepper state); the popup node is never rebuilt, so it cannot
+  // flicker open/closed and focus stays on the stepper. It closes only via
+  // the close button, a backdrop click, or Escape.
+  var detailKey = null; // "cls|name" currently shown; null = closed
+  function detailSkeletonHtml(){
+    return '<div id="talent-detail-wrap" class="talent-detail-wrap" hidden>' +
+      '<div class="talent-detail-backdrop" data-close></div>' +
+      '<aside class="talent-detail" id="talent-detail-box" role="dialog" aria-modal="true" aria-labelledby="talent-detail-name">' +
+      '<button type="button" class="talent-detail-close" data-close aria-label="' + escapeHtml(tr('talents.detailClose')) + '">×</button>' +
+      '<div class="talent-detail-class" id="talent-detail-class"></div>' +
+      '<h3 class="talent-detail-name" id="talent-detail-name"></h3>' +
+      '<div class="talent-cat" id="talent-detail-cat"></div>' +
+      '<p class="talent-desc" id="talent-detail-desc"></p>' +
+      '<p class="talent-detail-lock" id="talent-detail-lock"></p>' +
+      '<div class="talent-detail-foot"><span class="talent-skill" id="talent-detail-skill"></span>' +
+      '<span id="talent-detail-pips"></span>' +
+      '<span class="talent-stepper">' +
+      '<button type="button" class="talent-step" id="talent-detail-dec">−</button>' +
+      '<span class="talent-detail-lvl" id="talent-detail-lvl"></span>' +
+      '<button type="button" class="talent-step primary" id="talent-detail-inc">+</button>' +
+      '</span></div></aside></div>';
+  }
+  function updateDetail(){
+    var wrap = document.getElementById('talent-detail-wrap');
+    if (!wrap) return;
+    var t = selected ? talentOf(selected.cls, selected.name) : null;
+    if (!t){
+      selected = null;
+      detailKey = null;
+      wrap.hidden = true;
+      document.documentElement.classList.remove('talent-popup-open');
+      return;
+    }
+    var key = selected.cls + '|' + t.name;
+    var isNew = key !== detailKey;
+    detailKey = key;
     var lvl = levelOf(state, selected.cls, t.name);
     var spent = classPoints(state, selected.cls);
     var locked = spent < t.requiresPoints && lvl === 0;
-    var skill = t.requiresSkill
-      ? '<span class="talent-skill">' + escapeHtml(fmt(tr('talents.requires'), { skill: t.requiresSkill.skill, level: t.requiresSkill.level })) + '</span>'
+    var box = document.getElementById('talent-detail-box');
+    box.classList.toggle('maxed', lvl >= t.maxLevel);
+    document.getElementById('talent-detail-class').textContent =
+      selected.cls + ' · ' + fmt(tr('talents.tier'), { tier: tierNumber(t.requiresPoints), p: t.requiresPoints });
+    document.getElementById('talent-detail-name').textContent = t.name;
+    var cat = document.getElementById('talent-detail-cat');
+    cat.textContent = t.category || '';
+    cat.style.display = t.category ? '' : 'none';
+    document.getElementById('talent-detail-desc').textContent = t.description;
+    var lock = document.getElementById('talent-detail-lock');
+    lock.textContent = locked
+      ? fmt(tr('talents.tierLocked'), { tier: tierNumber(t.requiresPoints), p: t.requiresPoints, cls: selected.cls })
       : '';
-    var cat = t.category ? '<div class="talent-cat">' + escapeHtml(t.category) + '</div>' : '';
-    var lockNote = locked
-      ? '<p class="talent-detail-lock">' + escapeHtml(fmt(tr('talents.tierLocked'), { tier: tierNumber(t.requiresPoints), p: t.requiresPoints, cls: selected.cls })) + '</p>'
+    lock.style.display = locked ? '' : 'none';
+    var skill = document.getElementById('talent-detail-skill');
+    skill.textContent = t.requiresSkill
+      ? fmt(tr('talents.requires'), { skill: t.requiresSkill.skill, level: t.requiresSkill.level })
       : '';
-    return '<aside class="talent-detail" role="dialog" aria-label="' + escapeHtml(t.name) + '">' +
-      '<button type="button" class="talent-detail-close" data-close aria-label="' + escapeHtml(tr('talents.detailClose')) + '">×</button>' +
-      '<div class="talent-detail-class">' + escapeHtml(selected.cls) + ' · ' + escapeHtml(fmt(tr('talents.tier'), { tier: tierNumber(t.requiresPoints), p: t.requiresPoints })) + '</div>' +
-      '<h3 class="talent-detail-name">' + escapeHtml(t.name) + '</h3>' + cat +
-      '<p class="talent-desc">' + escapeHtml(t.description) + '</p>' + lockNote +
-      '<div class="talent-detail-foot">' + skill + pipsHtml(lvl, t.maxLevel) +
-      '<span class="talent-stepper">' +
-      '<button type="button" class="talent-step" data-dec="' + escapeHtml(selected.cls) + '|' + escapeHtml(t.name) + '"' + (lvl === 0 ? ' disabled' : '') +
-        ' aria-label="' + escapeHtml(fmt(tr('talents.dec'), { name: t.name })) + '">−</button>' +
-      '<span class="talent-detail-lvl">' + lvl + '/' + t.maxLevel + '</span>' +
-      '<button type="button" class="talent-step primary" data-inc="' + escapeHtml(selected.cls) + '|' + escapeHtml(t.name) + '"' +
-        ' aria-label="' + escapeHtml(fmt(tr('talents.inc'), { name: t.name })) + '">+</button>' +
-      '</span></div></aside>';
+    skill.style.display = t.requiresSkill ? '' : 'none';
+    document.getElementById('talent-detail-pips').innerHTML = pipsHtml(lvl, t.maxLevel);
+    document.getElementById('talent-detail-lvl').textContent = lvl + '/' + t.maxLevel;
+    var dec = document.getElementById('talent-detail-dec');
+    var inc = document.getElementById('talent-detail-inc');
+    dec.setAttribute('data-dec', key);
+    inc.setAttribute('data-inc', key);
+    dec.setAttribute('aria-label', fmt(tr('talents.dec'), { name: t.name }));
+    inc.setAttribute('aria-label', fmt(tr('talents.inc'), { name: t.name }));
+    dec.disabled = lvl === 0;
+    wrap.hidden = false;
+    document.documentElement.classList.add('talent-popup-open');
+    if (isNew){
+      // Entrance animation only on open / talent change, never on upgrade.
+      box.classList.remove('pop');
+      void box.offsetWidth; // restart the animation
+      box.classList.add('pop');
+    }
   }
 
   function renderDynamic(){
     var sum = document.getElementById('talent-summary');
     var box = document.getElementById('talent-classes');
     var recap = document.getElementById('talent-recap');
-    var detail = document.getElementById('talent-detail');
     if (sum) sum.innerHTML = summaryBarHtml();
     if (box) box.innerHTML = classesHtml();
     if (recap) recap.innerHTML = statsSummaryHtml();
-    if (detail) detail.innerHTML = detailHtml();
+    updateDetail(); // targeted update: popup node and focus are preserved
   }
 
   function render(){
@@ -432,7 +481,7 @@
       '<div id="talent-classes"></div>' +
       '<div id="talent-recap"></div>' +
       '<p class="talent-source">' + escapeHtml(tr('talents.source')) + '<br>' + escapeHtml(tr('talents.resetInfo')) + '</p>' +
-      '<div id="talent-detail"></div>';
+      detailSkeletonHtml();
     built = true;
     renderDynamic();
 
@@ -478,13 +527,21 @@
   var inner = document.getElementById('talents-inner');
   if (inner){
     inner.addEventListener('click', function(ev){
-      if (ev.target.closest('[data-close]')){ selected = null; renderDynamic(); return; }
+      if (ev.target.closest('[data-close]')){
+        ev.stopPropagation();
+        selected = null; renderDynamic(); return;
+      }
+      // Clicks inside the popup never reach any outside-close logic.
+      if (ev.target.closest('.talent-detail') && !ev.target.closest('[data-inc],[data-dec]')){
+        ev.stopPropagation(); return;
+      }
       var clsBtn = ev.target.closest('[data-cls]');
       if (clsBtn){ setClass(clsBtn.getAttribute('data-cls')); return; }
       var inc = ev.target.closest('[data-inc]');
       var dec = ev.target.closest('[data-dec]');
       var btn = inc || dec;
       if (btn){
+        ev.stopPropagation(); // upgrading must never close the popup
         if (btn.disabled) return;
         var parts = (inc ? inc.getAttribute('data-inc') : dec.getAttribute('data-dec')).split('|');
         var result = inc ? addPoint(state, parts[0], parts[1]) : removePoint(state, parts[0], parts[1]);
@@ -496,13 +553,17 @@
           message = explain(result);
         }
         renderDynamic();
-        // Keep keyboard focus on the stepper after the re-render.
-        var again = inner.querySelector('[' + (inc ? 'data-inc' : 'data-dec') + '="' + parts[0] + '|' + parts[1] + '"]');
-        if (again && !again.disabled) again.focus();
+        // The stepper node is persistent, so focus normally stays put;
+        // restore it only if the re-render dropped it (e.g. dec disabled).
+        if (document.activeElement === document.body){
+          var again = inner.querySelector('[' + (inc ? 'data-inc' : 'data-dec') + '="' + parts[0] + '|' + parts[1] + '"]');
+          if (again && !again.disabled) again.focus();
+        }
         return;
       }
       var tile = ev.target.closest('[data-tile]');
       if (tile){
+        ev.stopPropagation();
         var tp = tile.getAttribute('data-tile').split('|');
         if (selected && selected.cls === tp[0] && selected.name === tp[1]){
           selected = null;

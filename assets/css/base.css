@@ -65,6 +65,11 @@
 
   /* ---- Cibles tactiles ---- */
   --target:44px;     /* minimum tactile (Apple HIG / Material) */
+
+  /* ---- Scrollbar (thème sombre) ---- */
+  --scroll-track: var(--bg-2);
+  --scroll-thumb: #3a3e4d;
+  --scroll-thumb-hover: var(--accent-line);
 }
 
 /* ---------- Light theme (parchemin) ---------- */
@@ -100,6 +105,11 @@ html[data-theme="light"]{
   --shadow: 0 1px 3px rgba(60,50,30,0.10);
   --shadow-lg: 0 8px 32px -14px rgba(60,50,30,0.25);
   --glow: 0 0 0 1px var(--accent-line);
+
+  /* ---- Scrollbar (thème clair) ---- */
+  --scroll-track: var(--bg-2);
+  --scroll-thumb: #c9bfa8;
+  --scroll-thumb-hover: var(--accent-line);
 }
 
 /* ---------- Reset ---------- */
@@ -109,7 +119,25 @@ html{
   overflow-x:clip;                 /* jamais de scroll horizontal parasite */
   scroll-padding-top:128px;        /* le focus n'est pas caché sous le menu sticky Talents (WCAG 2.4.11) */
   -webkit-text-size-adjust:100%;
+  scrollbar-gutter:stable;         /* la gouttière est toujours réservée : aucun saut
+                                      de mise en page quand la scrollbar apparaît/disparaît
+                                      (ex. verrouillage du scroll popup Talents ouverte) */
+  scrollbar-width:thin;
+  scrollbar-color:var(--scroll-thumb) var(--scroll-track);
 }
+/* Popup Talents ouverte : le fond ne défile pas. Avec scrollbar-gutter:stable
+   ci-dessus, retirer la scrollbar ne décale pas le contenu. */
+html.talent-popup-open{ overflow:hidden; }
+
+/* Scrollbar stylisée au thème (page + zones internes : popup, résumé stats…) */
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:var(--scroll-track); }
+::-webkit-scrollbar-thumb{
+  background:var(--scroll-thumb); border-radius:999px;
+  border:2px solid var(--scroll-track);
+}
+::-webkit-scrollbar-thumb:hover{ background:var(--scroll-thumb-hover); }
+::-webkit-scrollbar-corner{ background:var(--scroll-track); }
 body{
   background: var(--bg);
   color: var(--text);

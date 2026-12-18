@@ -314,7 +314,8 @@
         <div class="empty-state">
           <span class="glyph">${ICONS.star}</span>
           <div class="msg">${escapeHtml(favEmpty ? tr('favEmpty') : tr('emptyMsg'))}</div>
-          ${favEmpty ? '' : `<div class="hint">${escapeHtml(tr('emptyHint'))}</div>`}
+          ${favEmpty ? '' : `<div class="hint">${escapeHtml(tr('emptyHint'))}</div>
+          <button class="empty-clear" type="button" data-clear-all>${escapeHtml(tr('clearAll'))}</button>`}
         </div>`;
       return;
     }
@@ -367,6 +368,12 @@
   searchInput.addEventListener('input', () => { lastRandom = null; render(); });
 
   resultsEl.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-clear-all]')){
+      searchInput.value = ''; favView = false;
+      filterType.clear(); filterSection.clear(); filterTier = null;
+      lastRandom = null; render(); searchInput.focus();
+      return;
+    }
     const fav = ev.target.closest('[data-fav]');
     if (fav){
       const k = fav.getAttribute('data-fav');

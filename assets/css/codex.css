@@ -10,23 +10,21 @@
 .search-shell{
   margin: 0 0 14px;
   scroll-margin-top: 16px;
-  animation: fadeRise 0.7s 0.34s cubic-bezier(.2,.7,.3,1) both;
 }
 .search-frame{
   display:flex;
   align-items:center;
   gap:12px;
   min-height:56px;
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  background: var(--panel);
   border: 1px solid var(--control-border);
   border-radius: var(--radius);
   padding: 0 16px;
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--hairline);
   transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 .search-frame:focus-within{
-  border-color: var(--accent-line);
-  box-shadow: 0 0 0 3px var(--accent-soft), 0 12px 34px -14px rgba(227,180,94,0.4);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 .search-frame:focus-within .search-glyph{ color: var(--accent-text); }
 .search-glyph{ transition: color 0.2s ease; }
@@ -58,16 +56,13 @@
 }
 
 /* ---------- Idle panel / legend ---------- */
-#idle-panel{ margin-top: 28px; }
+#idle-panel{ margin-top: 24px; }
 .idle-heading{
-  font-family: var(--font-mono);
-  font-size:var(--text-xs);
+  font-size:16px;
   font-weight:600;
-  letter-spacing:0.1em;
-  text-transform:uppercase;
-  color: var(--text-dim);
+  color: var(--text);
   text-align:center;
-  margin-bottom:8px;
+  margin-bottom:4px;
 }
 .idle-hint{
   margin:0 0 16px;
@@ -108,9 +103,8 @@
   background: var(--accent);
   opacity:0; transition: opacity 0.15s ease;
 }
-.legend-item:not(:disabled):hover{ border-color: var(--accent-line); background: var(--panel-2); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.legend-item:not(:disabled):hover{ border-color: var(--accent); background: var(--panel-2); }
 .legend-item:not(:disabled):hover::before{ opacity:0.8; }
-.legend-item:not(:disabled):active{ transform: translateY(0) scale(0.98); }
 .legend-item:disabled{ cursor:not-allowed; opacity:0.65; }   /* no essence at this tier yet */
 .legend-tier{ color: var(--accent-text); font-weight:600; flex:none; }
 .legend-value{ color: var(--text-dim); font-size:var(--text-xs); text-align:right; white-space:normal; word-break:break-word; min-width:0; }
@@ -144,10 +138,9 @@
   cursor:pointer;
   transition: all 0.15s ease;
 }
-.random-btn:hover{ color: var(--text); border-color: var(--accent-line); background: var(--panel-2); transform: translateY(-2px); box-shadow: var(--glow); }
-.random-btn:active{ transform: translateY(0) scale(0.97); }
-.random-btn .ico{ color: var(--text-faint); transition: transform 0.5s cubic-bezier(.2,.7,.3,1), color 0.15s ease; }
-.random-btn:hover .ico{ color: var(--accent-text); transform: rotate(90deg) scale(1.1); }
+.random-btn:hover{ color: var(--text); border-color: var(--accent); background: var(--panel-2); }
+.random-btn .ico{ color: var(--text-faint); }
+.random-btn:hover .ico{ color: var(--accent-text); }
 
 /* ---------- Beginner guide ---------- */
 .guide{
@@ -268,15 +261,13 @@
 }
 .essence-card{
   position:relative;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 55%, var(--panel)), var(--panel));
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px 20px;
   cursor:pointer;
   overflow:hidden;
-  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--hairline);
-  transition: border-color 0.18s ease, background 0.18s ease,
-              transform 0.35s cubic-bezier(.2,.7,.3,1), box-shadow 0.18s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 /* accent bar that slides in on hover / open */
 .essence-card::before{
@@ -289,7 +280,7 @@
   transform-origin: top;
   transition: transform 0.22s cubic-bezier(.2,.7,.3,1);
 }
-.essence-card:hover{ border-color: var(--accent-line); background: var(--panel-2); transform: translateY(-2px); box-shadow: var(--glow); }
+.essence-card:hover{ border-color: var(--accent-line); background: var(--panel-2); }
 .essence-card:hover::before,
 .essence-card.open::before{ transform: scaleY(1); }
 .essence-card.open{ border-color: var(--accent-line); }
@@ -342,13 +333,12 @@
   cursor:pointer;
   transition: all 0.14s ease;
 }
-.filter-chip:hover{ color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
-.filter-chip:active{ transform: translateY(0) scale(0.96); }
-.filter-chip.active{ color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
-.filter-chip.fav.active{ color: var(--gold-bright, #f0c878); border-color: var(--gold, #d4a543); background: rgba(212,165,67,0.12); }
+.filter-chip:hover{ color: var(--text); border-color: var(--border-strong); }
+.filter-chip.active{ color: var(--on-accent); font-weight:700; background: var(--accent); border-color: var(--accent); }
+.filter-chip.tier{ color: var(--on-accent); }
 .filter-chip .ico{ width:13px; height:13px; }
 /* active price-tier filter (set from the legend) — click to clear */
-.filter-chip.tier{ font-family: var(--font-mono); color: var(--accent-text); }
+.filter-chip.tier{ font-family: var(--font-mono); }
 .filter-chip .chip-close{ font-size:14px; line-height:1; opacity:0.75; margin-left:2px; }
 
 /* ---------- Favorite star on cards ---------- */
@@ -362,9 +352,8 @@
   cursor:pointer;
   transition: color 0.14s ease, background 0.14s ease;
 }
-.fav-btn:hover{ color: var(--gold, #d4a543); background: var(--panel-2); }
-.fav-btn:active{ transform: scale(0.85); }
-.fav-btn.active{ color: var(--gold, #d4a543); animation: popIn 0.3s cubic-bezier(.2,.7,.3,1); }
+.fav-btn:hover{ color: var(--accent-text); background: var(--panel-2); }
+.fav-btn.active{ color: var(--accent); }
 .fav-btn .ico{ width:18px; height:18px; }
 
 .card-top{
@@ -526,8 +515,15 @@
 .empty-state .glyph .ico{ width:30px; height:30px; }
 .empty-state .msg{ font-size:15px; }
 .empty-state .hint{
-  font-family: var(--font-mono);
-  font-size:var(--text-xs);
+  font-size:14px;
   margin-top:8px;
   color: var(--text-dim);
 }
+.empty-clear{
+  margin-top:16px;
+  font-family: var(--font-sans); font-size:14px; font-weight:600;
+  color: var(--on-accent); background: var(--accent);
+  border:1px solid var(--accent); border-radius:8px;
+  min-height:var(--target); padding:8px 18px; cursor:pointer;
+}
+.empty-clear:hover{ filter: brightness(1.06); }

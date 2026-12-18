@@ -20,6 +20,7 @@ window.__I18N_STRINGS__.fr = {
   resultMany: '{n} résultats',
   emptyMsg: 'Aucune essence ne porte ce nom dans le codex.',
   emptyHint: "Essaie une abréviation de clan, ou vérifie l'orthographe.",
+  clearAll: 'Tout effacer et recommencer',
   capNote: 'Palier maximum observé : {cap} (niveau {lvl})',
   labelAliases: 'Surnoms / abréviations',
   labelSoul: "Type d'âme requise",
@@ -149,6 +150,8 @@ window.__I18N_STRINGS__.fr = {
     statsTitle: 'Stats cumulées',
     specialTitle: 'Effets spéciaux',
     noStats: 'Alloue des points pour voir le résumé des stats et des effets.',
+    noneStats: 'Aucune stat chiffrée pour cette allocation.',
+    noneSpecial: 'Aucun effet spécial pour cette allocation.',
     detailClose: 'Fermer le détail',
   }
 };

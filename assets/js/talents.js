@@ -331,11 +331,11 @@
     return '<div class="talent-summary">' +
       '<div class="talent-class-tabs" role="tablist" aria-label="' + escapeHtml(tr('talents.classMenu')) + '">' + tabs + '</div>' +
       '<div class="talent-sum-row">' +
-      '<span class="talent-sum-total"><strong>' + total + ' / ' + MAX_POINTS + '</strong>' +
+      '<span class="talent-sum-total" aria-live="polite"><strong>' + total + ' / ' + MAX_POINTS + '</strong>' +
       ' <span class="talent-sum-left">(' + escapeHtml(fmt(tr('talents.remaining'), { n: MAX_POINTS - total })) + ')</span></span>' +
       '<span class="talent-sum-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
       '</div></div>' +
-      (message ? '<p class="talent-message" role="status">' + escapeHtml(message) + '</p>' : '');
+      (message ? '<p class="talent-message" role="alert">' + escapeHtml(message) + '</p>' : '');
   }
 
   function statLabel(stat){
@@ -376,9 +376,9 @@
     }).join('');
     return '<details class="talent-recap" open>' + head + '<div class="talent-recap-body">' +
       '<section class="talent-recap-col"><h3>' + escapeHtml(tr('talents.statsTitle')) + '</h3>' +
-      (stats ? '<ul class="talent-stats">' + stats + '</ul>' : '<p class="talent-recap-empty">—</p>') + '</section>' +
+      (stats ? '<ul class="talent-stats">' + stats + '</ul>' : '<p class="talent-recap-empty">' + escapeHtml(tr('talents.noneStats')) + '</p>') + '</section>' +
       '<section class="talent-recap-col"><h3>' + escapeHtml(tr('talents.specialTitle')) + '</h3>' +
-      (special ? '<ul class="talent-specials">' + special + '</ul>' : '<p class="talent-recap-empty">—</p>') + '</section>' +
+      (special ? '<ul class="talent-specials">' + special + '</ul>' : '<p class="talent-recap-empty">' + escapeHtml(tr('talents.noneSpecial')) + '</p>') + '</section>' +
       '</div></details>';
   }
 
@@ -406,7 +406,7 @@
       '<button type="button" class="talent-step" data-dec="' + escapeHtml(selected.cls) + '|' + escapeHtml(t.name) + '"' + (lvl === 0 ? ' disabled' : '') +
         ' aria-label="' + escapeHtml(fmt(tr('talents.dec'), { name: t.name })) + '">−</button>' +
       '<span class="talent-detail-lvl">' + lvl + '/' + t.maxLevel + '</span>' +
-      '<button type="button" class="talent-step" data-inc="' + escapeHtml(selected.cls) + '|' + escapeHtml(t.name) + '"' +
+      '<button type="button" class="talent-step primary" data-inc="' + escapeHtml(selected.cls) + '|' + escapeHtml(t.name) + '"' +
         ' aria-label="' + escapeHtml(fmt(tr('talents.inc'), { name: t.name })) + '">+</button>' +
       '</span></div></aside>';
   }

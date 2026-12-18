@@ -20,9 +20,8 @@
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   transition: all 0.12s ease;
 }
-.set-tab:hover{ color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
-.set-tab:active{ transform: translateY(0) scale(0.98); }
-.set-tab.active{ color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
+.set-tab:hover{ color: var(--text); border-color: var(--border-strong); }
+.set-tab.active{ color: var(--on-accent); font-weight:700; background: var(--accent); border-color: var(--accent); }
 .set-add{
   font-family: var(--font-sans);
   font-size:14px; font-weight:500;
@@ -86,8 +85,8 @@
   transition: all 0.15s ease;
 }
 .build-reset:hover{ color: var(--danger); border-color: var(--border-strong); }
-.build-reset.accent{ color: var(--accent-text); border-color: var(--accent); }
-.build-reset.accent:hover{ color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.build-reset.accent{ color: var(--on-accent); font-weight:700; background: var(--accent); border-color: var(--accent); }
+.build-reset.accent:hover{ color: var(--on-accent); filter: brightness(1.06); }
 .build-reset.danger:hover{ color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: var(--danger); }
 
 .slots{
@@ -104,7 +103,7 @@
   padding:16px;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.slot:hover{ border-color: var(--border-strong); box-shadow: var(--shadow); }
+.slot:hover{ border-color: var(--border-strong); }
 .slot-name{
   font-size:15px;
   font-weight:600;
@@ -117,11 +116,8 @@
 /* empty slot: just the two add buttons (the intro already states the caps) */
 .slot.is-empty .slot-name{ margin-bottom:12px; }
 .slot-label{
-  font-family: var(--font-mono);
-  font-size:var(--text-xs);
+  font-size:13px;
   font-weight:600;
-  letter-spacing:0.05em;
-  text-transform:uppercase;
   color: var(--text-dim);
   margin-bottom:8px;
   display:flex; align-items:center; gap:6px;
@@ -181,7 +177,6 @@
   transition: all 0.15s ease;
 }
 .add-chip:hover{ color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
-.add-chip:active{ transform: scale(0.96); }
 
 .stack-notes{
   margin-top:8px;
@@ -256,8 +251,7 @@
   cursor:pointer;
   transition: all 0.12s ease;
 }
-.soul-opt:hover{ color: var(--text); border-color: var(--border-strong); transform: translateY(-1px); }
-.soul-opt:active{ transform: translateY(0) scale(0.97); }
+.soul-opt:hover{ color: var(--text); border-color: var(--border-strong); }
 
 .set-effects{
   background: var(--panel);
@@ -268,11 +262,8 @@
   display:flex; flex-direction:column; gap:6px;
 }
 .set-effects-label{
-  font-family: var(--font-mono);
-  font-size:var(--text-xs);
+  font-size:13px;
   font-weight:600;
-  letter-spacing:0.05em;
-  text-transform:uppercase;
   color: var(--text-dim);
   margin-bottom:2px;
 }

@@ -20,6 +20,7 @@ window.__I18N_STRINGS__.de = {
   resultMany: '{n} Ergebnisse',
   emptyMsg: 'Keine Essenz trägt diesen Namen im Kodex.',
   emptyHint: 'Versuche eine Clan-Abkürzung oder prüfe die Schreibweise.',
+  clearAll: 'Alles löschen und neu beginnen',
   capNote: 'Höchste beobachtete Stufe: {cap} (Stufe {lvl})',
   labelAliases: 'Spitznamen / Abkürzungen',
   labelSoul: 'Benötigter Seelentyp',
@@ -149,6 +150,8 @@ window.__I18N_STRINGS__.de = {
     statsTitle: 'Kombinierte Werte',
     specialTitle: 'Spezialeffekte',
     noStats: 'Vergib Punkte, um die Zusammenfassung zu sehen.',
+    noneStats: 'Keine bezifferten Stats für diese Verteilung.',
+    noneSpecial: 'Keine Spezialeffekte für diese Verteilung.',
     detailClose: 'Details schließen',
   }
 };

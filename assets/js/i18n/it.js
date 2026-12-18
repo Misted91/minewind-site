@@ -20,6 +20,7 @@ window.__I18N_STRINGS__.it = {
   resultMany: '{n} risultati',
   emptyMsg: 'Nessuna essenza porta questo nome nel codice.',
   emptyHint: "Prova un'abbreviazione di clan o controlla l'ortografia.",
+  clearAll: 'Cancella tutto e ricomincia',
   capNote: 'Fascia massima osservata: {cap} (livello {lvl})',
   labelAliases: 'Soprannomi / abbreviazioni',
   labelSoul: 'Tipo di anima richiesto',
@@ -149,6 +150,8 @@ window.__I18N_STRINGS__.it = {
     statsTitle: 'Statistiche combinate',
     specialTitle: 'Effetti speciali',
     noStats: 'Assegna punti per vedere il riepilogo di statistiche ed effetti.',
+    noneStats: 'Nessuna statistica quantificata per questa assegnazione.',
+    noneSpecial: 'Nessun effetto speciale per questa assegnazione.',
     detailClose: 'Chiudi dettaglio',
   }
 };

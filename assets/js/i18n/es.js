@@ -20,6 +20,7 @@ window.__I18N_STRINGS__.es = {
   resultMany: '{n} resultados',
   emptyMsg: 'Ninguna esencia lleva ese nombre en el códice.',
   emptyHint: 'Prueba una abreviatura de clan o revisa la ortografía.',
+  clearAll: 'Borrar todo y empezar de nuevo',
   capNote: 'Nivel máximo observado: {cap} (nivel {lvl})',
   labelAliases: 'Apodos / abreviaturas',
   labelSoul: 'Tipo de alma requerida',
@@ -149,6 +150,8 @@ window.__I18N_STRINGS__.es = {
     statsTitle: 'Estadísticas combinadas',
     specialTitle: 'Efectos especiales',
     noStats: 'Asigna puntos para ver el resumen de estadísticas y efectos.',
+    noneStats: 'Sin estadísticas cuantificadas para esta asignación.',
+    noneSpecial: 'Sin efectos especiales para esta asignación.',
     detailClose: 'Cerrar detalle',
   }
 };

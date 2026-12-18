@@ -138,12 +138,7 @@
 
 /* ---------- Touch devices: no sticky hover-lift after a tap ---------- */
 @media (hover: none){
-  .essence-card:hover, .legend-item:not(:disabled):hover,
-  .random-btn:hover, .filter-chip:hover,
-  .set-tab:hover, .soul-opt:hover,
-  .theme-toggle:hover, .form-submit:hover, .slot:hover{
-    transform:none;
-  }
+  /* aucun soulèvement au survol dans le site : rien à neutraliser ici */
 }
 
 @media (prefers-reduced-motion: reduce){

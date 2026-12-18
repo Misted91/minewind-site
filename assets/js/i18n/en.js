@@ -20,6 +20,7 @@ window.__I18N_STRINGS__.en = {
   resultMany: '{n} results',
   emptyMsg: 'No essence bears this name in the codex.',
   emptyHint: 'Try a clan abbreviation, or check the spelling.',
+  clearAll: 'Clear everything and start over',
   capNote: 'Highest tier observed: {cap} (level {lvl})',
   labelAliases: 'Nicknames / abbreviations',
   labelSoul: 'Required soul type',
@@ -149,6 +150,8 @@ window.__I18N_STRINGS__.en = {
     statsTitle: 'Combined stats',
     specialTitle: 'Special effects',
     noStats: 'Allocate points to see the stats and effects summary.',
+    noneStats: 'No quantified stats for this allocation.',
+    noneSpecial: 'No special effects for this allocation.',
     detailClose: 'Close details',
   }
 };

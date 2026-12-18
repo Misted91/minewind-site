@@ -9,13 +9,32 @@
 .cl-source:hover{ color:var(--accent-text); border-color:var(--accent-line); }
 
 .cl-search{ margin-bottom:24px; }
+/* Même champ que la recherche du Codex (#search-input) : sans ces règles,
+   l'input garde sa largeur par défaut du navigateur, pousse le compteur
+   « N entries » hors écran et élargit toute la page sur mobile. */
+#cl-search-input{
+  flex:1 1 auto;
+  width:100%;
+  min-width:0;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--text);
+  font-family:var(--font-sans);
+  font-size:16px;   /* ≥16px : pas de zoom auto iOS au focus */
+  padding:14px 0;
+  text-overflow:ellipsis;
+}
+#cl-search-input::placeholder{ color:var(--text-dim); opacity:1; }
+.cl-search .search-frame{ min-width:0; }
+.cl-search .search-count{ flex:none; }
 
 .cl-entry{
   background:var(--panel); border:1px solid var(--border);
   border-radius:var(--radius-lg); padding:20px 24px; margin-bottom:16px;
   box-shadow:var(--shadow-sm);
 }
-.cl-entry-head{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.cl-entry-head{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin-bottom:6px; }
 .cl-date{
   font-family:var(--font-mono); font-size:var(--text-sm); font-weight:600;
   letter-spacing:0.04em; text-transform:uppercase; color:var(--accent-text);
@@ -45,4 +64,10 @@
 
 @media (max-width: 640px){
   .cl-entry{ padding:16px; }
+  /* recherche + compteur tiennent dans la ligne : le champ rétrécit,
+     le compteur reste visible à droite */
+  .cl-search .search-frame{ gap:8px; padding:0 12px; }
+  .cl-search .search-count{ padding:4px 6px; }
+  .cl-points{ padding-left:18px; overflow-wrap:break-word; }
+  .cl-summary, .cl-title{ overflow-wrap:break-word; }
 }

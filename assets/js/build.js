@@ -675,6 +675,11 @@
     // drives the compact hero on the tool tabs (chrome.css); also set before paint in index.html
     document.documentElement.setAttribute('data-tab', tab);
     localStorage.setItem(TAB_KEY, tab);
+    // mobile: the tab bar scrolls sideways — keep the active tab visible
+    const activeTab = tabs.querySelector('.tab.active');
+    if (activeTab && tabs.scrollWidth > tabs.clientWidth) {
+      activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
     if (tab === 'build' && !built){ built = true; renderBuild(); }
     document.dispatchEvent(new CustomEvent('tabchange', { detail: tab }));
   }

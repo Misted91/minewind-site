@@ -139,6 +139,7 @@ html.talent-popup-open{ overflow:hidden; }
 ::-webkit-scrollbar-thumb:hover{ background:var(--scroll-thumb-hover); }
 ::-webkit-scrollbar-corner{ background:var(--scroll-track); }
 body{
+  overflow-x:clip;                 /* filet de sécurité, en plus des corrections de layout */
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -210,6 +211,8 @@ button{
 /* ---------- Layout ---------- */
 .wrap{
   position:relative;
+  width:100%;
+  min-width:0;
   max-width: 880px;
   margin: 0 auto;
   padding: var(--space-7) var(--space-5) 96px;

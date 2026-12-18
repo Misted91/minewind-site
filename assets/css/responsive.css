@@ -36,20 +36,34 @@
   .subtitle{ font-size:15px; }
   .meta-line{ line-height:1.6; }
 
-  /* tabs: 5 equal columns, never wider than the screen */
+  /* tabs: one swipeable row. 5 labels (Codex…Changelog) cannot share
+     360-412px without crushing the text, so the bar scrolls sideways
+     inside itself — the page never does. The active tab is scrolled
+     into view by build.js (setTab). */
   .tabs{
-    display:grid;
-    grid-template-columns:repeat(5, 1fr);
+    display:flex;
+    justify-content:flex-start;
     width:100%;
+    max-width:100%;
+    min-width:0;
     margin-bottom:24px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    scroll-padding:0 8px;
   }
+  .tabs::-webkit-scrollbar{ display:none; }
   .tab{
-    padding:8px 4px;
-    font-size:13px;
-    white-space:normal;
-    line-height:1.25;
-    overflow-wrap:break-word;
+    flex:0 0 auto;
+    padding:8px 16px;
+    font-size:14px;
+    white-space:nowrap;
   }
+
+  /* view headers: title block never forces the row wider than the screen */
+  .view-head-main{ flex-basis:min(320px, 100%); }
+  .view-head-aside{ max-width:100%; }
 
   /* search — 16px avoids iOS auto-zoom on focus */
   #search-input{ font-size:16px; padding:12px 0; }
@@ -89,7 +103,7 @@
 /* ---------- Very small phones ---------- */
 @media (max-width: 400px){
   .wrap{ padding: 64px 12px 64px; }
-  .tab{ font-size:12.5px; }
+  .tab{ padding:8px 13px; }
 
   /* essence chip wraps: name on its own line, select + × below */
   .ess-chip{ flex-wrap:wrap; }

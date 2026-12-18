@@ -253,6 +253,7 @@
     });
     return out.sort();
   }
+  function tierNumber(p){ return TIERS.indexOf(p) + 1; } // 0 pts = Tier 1 … 30 pts = Tier 7
   function matches(t){
     if (activeTag && tagsOf(t).indexOf(activeTag) < 0) return false;
     if (!query) return true;
@@ -299,13 +300,19 @@
   function classesHtml(){
     var cls = activeClass;
     var spent = classPoints(state, cls);
-    var rows = TIERS.map(function(p){
+    var rows = TIERS.map(function(p, i){
       var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p; });
       var locked = spent < p;
-      var label = '<div class="talent-tier-label' + (locked ? ' locked' : '') + '"' +
-        (locked ? ' title="' + escapeHtml(fmt(tr('talents.tierLocked'), { p: p, cls: cls })) + '"' : '') + '>' +
-        '<span class="talent-tier-pts">' + p + '</span><span class="talent-tier-unit">pts</span></div>';
-      return '<div class="talent-tier-row">' + label +
+      var req = p ? fmt(tr('talents.classPoints'), { n: p }) : tr('talents.tierStart');
+      var progress = locked
+        ? '<span class="talent-tier-progress" aria-hidden="true"><span style="width:' + Math.round(spent / p * 100) + '%"></span></span>'
+        : '';
+      var label = '<div class="talent-tier-label' + (locked ? ' locked' : ' unlocked') + '"' +
+        (locked ? ' title="' + escapeHtml(fmt(tr('talents.tierLocked'), { tier: tierNumber(p), p: p, cls: cls })) + '"' : '') + '>' +
+        '<span class="talent-tier-word">Tier</span>' +
+        '<span class="talent-tier-num">' + tierNumber(p) + '</span>' +
+        '<span class="talent-tier-req">' + escapeHtml(req) + '</span>' + progress + '</div>';
+      return '<div class="talent-tier-row' + (locked ? ' locked' : '') + '" style="--ti:' + i + '">' + label +
         talents.map(function(t){ return tileHtml(cls, t); }).join('') + '</div>';
     }).join('');
     return otherMatchesHtml() + '<div class="talent-board" role="group" aria-label="' + escapeHtml(cls) + '">' + rows + '</div>';
@@ -387,11 +394,11 @@
       : '';
     var cat = t.category ? '<div class="talent-cat">' + escapeHtml(t.category) + '</div>' : '';
     var lockNote = locked
-      ? '<p class="talent-detail-lock">' + escapeHtml(fmt(tr('talents.tierLocked'), { p: t.requiresPoints, cls: selected.cls })) + '</p>'
+      ? '<p class="talent-detail-lock">' + escapeHtml(fmt(tr('talents.tierLocked'), { tier: tierNumber(t.requiresPoints), p: t.requiresPoints, cls: selected.cls })) + '</p>'
       : '';
     return '<aside class="talent-detail" role="dialog" aria-label="' + escapeHtml(t.name) + '">' +
       '<button type="button" class="talent-detail-close" data-close aria-label="' + escapeHtml(tr('talents.detailClose')) + '">×</button>' +
-      '<div class="talent-detail-class">' + escapeHtml(selected.cls) + ' · ' + escapeHtml(fmt(tr('talents.tier'), { p: t.requiresPoints })) + '</div>' +
+      '<div class="talent-detail-class">' + escapeHtml(selected.cls) + ' · ' + escapeHtml(fmt(tr('talents.tier'), { tier: tierNumber(t.requiresPoints), p: t.requiresPoints })) + '</div>' +
       '<h3 class="talent-detail-name">' + escapeHtml(t.name) + '</h3>' + cat +
       '<p class="talent-desc">' + escapeHtml(t.description) + '</p>' + lockNote +
       '<div class="talent-detail-foot">' + skill + pipsHtml(lvl, t.maxLevel) +
@@ -475,9 +482,9 @@
   }
 
   function explain(result){
-    if (result.reason === 'tier') return fmt(tr('talents.blockedTier'), { name: result.name, p: result.tier, cls: result.cls, n: result.spent });
+    if (result.reason === 'tier') return fmt(tr('talents.blockedTier'), { name: result.name, tier: tierNumber(result.tier), p: result.tier, cls: result.cls, n: result.spent });
     if (result.reason === 'total') return tr('talents.blockedTotal');
-    if (result.reason === 'orphan') return fmt(tr('talents.blockedRemove'), { p: result.tier, cls: result.cls });
+    if (result.reason === 'orphan') return fmt(tr('talents.blockedRemove'), { tier: tierNumber(result.tier), p: result.tier, cls: result.cls });
     if (result.reason === 'max') return fmt(tr('talents.blockedMax'), { name: result.name });
     return '';
   }

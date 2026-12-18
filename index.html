@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Codex des Essences Minewind : prix par palier, effets, planificateur d'équipement, inventaire et talents Warrior / Rogue / Wizard.">
+<meta name="theme-color" content="#0a0b0e">
 <title>Codex des Essences — Minewind</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4a543' d='M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4a543' d='M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/base.css?v=20261216a">
-<link rel="stylesheet" href="assets/css/chrome.css?v=20261001a">
-<link rel="stylesheet" href="assets/css/codex.css?v=20261217a">
-<link rel="stylesheet" href="assets/css/build.css?v=20261216a">
-<link rel="stylesheet" href="assets/css/inventory.css?v=20261216a">
-<link rel="stylesheet" href="assets/css/talents.css?v=20261217c">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/base.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/chrome.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/codex.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/build.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/inventory.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/talents.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261218a">
 <script>
   // set theme + active tab before paint to avoid a flash
   try {
@@ -57,7 +59,7 @@
   <div class="search-shell">
     <div class="search-frame">
       <span class="search-glyph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-      <input type="text" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Curse of Living Flames, colf, vamp strike, web eater…" data-i18n-aria-label="searchLabel" aria-label="Rechercher une essence" autocomplete="off" spellcheck="false">
+      <input type="search" id="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Curse of Living Flames, colf, vamp strike, web eater…" data-i18n-aria-label="searchLabel" aria-label="Rechercher une essence" autocomplete="off" spellcheck="false" enterkeyhint="search">
       <span class="search-count" id="search-count"></span>
     </div>
   </div>

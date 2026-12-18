@@ -4,8 +4,8 @@
 
 /* ---------- Tablets / small laptops ---------- */
 @media (max-width: 760px){
-  .wrap{ padding: 56px 18px 80px; }
-  .slots{ grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
+  .wrap{ padding: 64px 16px 80px; }
+  .slots{ grid-template-columns: repeat(auto-fit, minmax(min(256px,100%),1fr)); }
 }
 
 /* ---------- Two-column loadout: the 5th piece (offhand) takes the full last
@@ -24,66 +24,75 @@
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px){
-  .wrap{ padding: 56px 14px 72px; }
+  .wrap{ padding: 64px 16px 72px; }
 
-  /* corner controls: tighter, so they don't crowd the title */
-  .theme-toggle{ top:14px; left:14px; width:30px; height:30px; }
-  .lang-switch{ top:14px; right:14px; }
-  .lang-btn{ padding:4px 6px; font-size:10.5px; }
+  /* corner controls keep their 44px targets — they sit above the hero */
+  .theme-toggle{ top:12px; left:12px; }
+  .lang-switch{ top:12px; right:12px; }
+  .lang-btn{ min-width:36px; min-height:var(--target); padding:6px 7px; }
 
   /* hero: the decorative emblem goes, so the search starts higher */
-  header.hero{ margin: 14px 0 24px; }
+  header.hero{ margin: 16px 0 24px; }
   .hero-emblem{ display:none; }
-  .eyebrow{ margin-bottom:10px; }
-  .subtitle{ font-size:14px; }
-  .meta-line{ font-size:11px; line-height:1.5; }
+  .eyebrow{ margin-bottom:12px; }
+  .subtitle{ font-size:15px; }
+  .meta-line{ line-height:1.6; }
 
-  .tabs{ margin-bottom:22px; }
+  /* tabs: 4 equal columns, never wider than the screen */
+  .tabs{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    width:100%;
+    margin-bottom:24px;
+  }
+  .tab{
+    padding:8px 4px;
+    font-size:13px;
+    white-space:normal;
+    line-height:1.25;
+    overflow-wrap:break-word;
+  }
 
   /* search — 16px avoids iOS auto-zoom on focus */
   #search-input{ font-size:16px; padding:12px 0; }
-  .search-count{ font-size:10px; padding:4px 7px; }
   .search-count.is-idle{ display:none; }   /* leave the room to the example placeholder */
 
   /* filter bar */
-  .filter-bar{ gap:5px; }
   .filter-sep{ display:none; }
-  .filter-chip{ font-size:11px; padding:4px 9px; }
 
   /* legend + random + reroll */
-  .legend-grid{ grid-template-columns: repeat(auto-fit, minmax(108px,1fr)); }
-  .legend-value{ font-size:10px; }
-  .random-row{ gap:6px; }
-  .random-btn{ font-size:12px; padding:7px 11px; }
-  .reroll-bar{ gap:6px; }
+  .legend-grid{ grid-template-columns: repeat(auto-fit, minmax(min(128px,100%),1fr)); }
+  .random-row{ gap:8px; }
+  .reroll-bar{ gap:8px; }
 
   /* cards */
-  .essence-card{ padding:15px 15px 13px; }
-  .card-name{ font-size:15px; }
-  .card-desc{ font-size:13.5px; }
-  .price-pill{ min-width:40px; padding:6px 8px; }
-  .fav-btn{ width:28px; height:28px; }
+  .essence-card{ padding:16px; }
+  .card-name{ font-size:16px; }
+  .price-pill{ min-width:48px; padding:8px; }
 
   /* ---- build tab ---- */
   .set-name-field{ flex-basis:100%; }
   .set-name-input{ font-size:16px; max-width:none; }
   .slots{ grid-template-columns:1fr; }
-  .lvl-select{ width:130px; }
+  .lvl-select{ width:132px; }
   .ess-input{ font-size:16px; }
   .shopping-stats{ flex-wrap:wrap; }
 
   /* ---- inventory: name on its own line, details + quantity below ---- */
-  .inv-row{ flex-wrap:wrap; row-gap:2px; }
+  .inv-row{ flex-wrap:wrap; row-gap:4px; }
   .inv-row .buy-name{ flex-basis:100%; }
   .inv-row .inv-qty{ margin-left:auto; }
-  .set-tab{ max-width:150px; }
+  .set-tab{ max-width:160px; }
   .buy-slot{ display:none; }
+  .form-input{ font-size:16px; }   /* pas de zoom auto iOS */
+  .inv-add .form-select{ font-size:16px; }
 }
 
 /* ---------- Very small phones ---------- */
 @media (max-width: 400px){
-  .wrap{ padding: 54px 11px 64px; }
-  .tab{ padding:7px 14px; font-size:12.5px; }
+  .wrap{ padding: 64px 12px 64px; }
+  .tab{ font-size:12.5px; }
+  .lang-btn{ min-width:33px; padding:6px 5px; }
 
   /* essence chip wraps: name on its own line, select + × below */
   .ess-chip{ flex-wrap:wrap; }
@@ -97,28 +106,34 @@
 /* ---------- Essence picker menu (esspicker.js) ---------- */
 @media (max-width: 600px){
   .esspick-menu{ max-height: 50vh; }
-  .esspick-opt{ padding:11px 11px; }        /* bigger tap targets */
-  .esspick-name{ font-size:14px; }
-  .esspick-sec{ font-size:9.5px; max-width:34%; }
+  .esspick-opt{ padding:12px; }             /* bigger tap targets */
+  .esspick-sec{ max-width:34%; }
 }
 @media (max-width: 400px){
   .esspick-sec{ display:none; }             /* avoid crowding on tiny screens */
 }
 
-/* ---------- Touch screens: comfortable tap targets (32–40 px) ----------
+/* ---------- Touch screens: every target ≥44px (Apple HIG / Material) ----------
    Placed after the phone rules so it wins over their tighter sizes. */
 @media (pointer: coarse){
-  .theme-toggle{ width:40px; height:40px; }
-  .lang-btn{ min-width:36px; min-height:36px; padding:6px 8px; font-size:11px; }
-  .fav-btn, .card-caret{ width:40px; height:40px; }
-  .card-top-actions{ margin:-6px -8px 0 0; }   /* same visual edge with bigger buttons */
-  .filter-chip{ min-height:34px; padding-top:6px; padding-bottom:6px; }
-  .chip-x{ width:32px; height:32px; font-size:18px; }
-  .inv-step{ width:32px; height:32px; font-size:15px; }
+  .theme-toggle{ width:var(--target); height:var(--target); }
+  .lang-btn{ min-width:var(--target); min-height:var(--target); }
+  .fav-btn, .card-caret{ width:var(--target); height:var(--target); }
+  .card-top-actions{ margin:-8px -10px 0 0; }   /* same visual edge with bigger buttons */
+  .filter-chip, .talent-other-chip{ min-height:var(--target); }
+  .chip-x{ width:var(--target); height:var(--target); font-size:19px; }
+  .inv-step, .talent-step{ width:var(--target); height:var(--target); }
   .tab, .add-chip, .set-tab, .set-add, .build-reset, .reroll-btn, .random-btn,
-  .soul-opt{ min-height:36px; }
-  .lvl-select, .soul-count, .form-select{ min-height:32px; }
-  .own-check{ width:20px; height:20px; }
+  .soul-opt, .guide-toggle, .legend-item{ min-height:var(--target); }
+  .lvl-select, .soul-count, .form-select{ min-height:var(--target); }
+  .ess-chip, .soul-chip{ min-height:52px; }
+  .own-check{ width:24px; height:24px; }
+  .buy-row, .inv-row{ min-height:52px; }
+}
+/* Very narrow touch screens: language codes stay tappable without
+   colliding with the theme toggle (5 × 44px + 44px > 320px). */
+@media (pointer: coarse) and (max-width: 400px){
+  .lang-btn{ min-width:38px; }
 }
 
 /* ---------- Touch devices: no sticky hover-lift after a tap ---------- */
@@ -132,5 +147,9 @@
 }
 
 @media (prefers-reduced-motion: reduce){
-  *{ transition:none !important; animation:none !important; }
+  *, *::before, *::after{
+    transition:none !important;
+    animation:none !important;
+    scroll-behavior:auto !important;
+  }
 }

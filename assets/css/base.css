@@ -9,8 +9,9 @@
   --panel:#15161c;
   --panel-2:#1c1e26;
   --panel-3:#242732;          /* surface imbriquée / survol profond */
-  --border: rgba(255,255,255,0.08);
-  --border-strong: rgba(255,255,255,0.16);
+  --border: rgba(255,255,255,0.13);
+  --border-strong: rgba(255,255,255,0.26);
+  --control-border: rgba(255,255,255,0.38); /* ≥3:1 vs panels (WCAG 1.4.11) */
   --hairline: rgba(255,255,255,0.05);
 
   /* ---- Texte ---- */
@@ -50,6 +51,20 @@
   --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   --font-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   --font-display:'Cinzel','Inter',Georgia,serif;
+
+  /* ---- Échelle d'espacement 8pt (4px pour les micro-ajustements) ---- */
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+
+  /* ---- Échelle typographique (base 16px, ratio ~1.2) ---- */
+  --text-xs:12px;    /* libellés mono / badges — plancher du site */
+  --text-sm:14px;    /* descriptions, texte secondaire */
+  --text-base:16px;  /* corps */
+  --text-lg:19px;    /* titres de carte / section */
+  --text-xl:23px;    /* titres de vue */
+
+  /* ---- Cibles tactiles ---- */
+  --target:44px;     /* minimum tactile (Apple HIG / Material) */
 }
 
 /* ---------- Light theme (parchemin) ---------- */
@@ -59,8 +74,9 @@ html[data-theme="light"]{
   --panel:#ffffff;
   --panel-2:#f4f0e8;
   --panel-3:#ece6d9;
-  --border: rgba(40,32,18,0.11);
-  --border-strong: rgba(40,32,18,0.20);
+  --border: rgba(40,32,18,0.17);
+  --border-strong: rgba(40,32,18,0.32);
+  --control-border: rgba(40,32,18,0.52); /* ≥3:1 vs panels (WCAG 1.4.11) */
   --hairline: rgba(40,32,18,0.06);
 
   --text:#1d1a15;
@@ -74,9 +90,9 @@ html[data-theme="light"]{
   --accent-line: rgba(183,132,42,0.40);
   --gold-bright:#7d5813;
 
-  --sigil-spell:#7c5cf0;
-  --sigil-weapon:#d8473c;
-  --sigil-armor:#1f9d57;
+  --sigil-spell:#6d4ce0;
+  --sigil-weapon:#c23a30;     /* ≥4.5:1 sur blanc (petits libellés) */
+  --sigil-armor:#177245;      /* ≥4.5:1 sur blanc (petits libellés) */
   --danger:#ae2a30;
   --success:#0f6a37;
 
@@ -89,12 +105,17 @@ html[data-theme="light"]{
 /* ---------- Reset ---------- */
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
+html{
+  overflow-x:clip;                 /* jamais de scroll horizontal parasite */
+  scroll-padding-top:128px;        /* le focus n'est pas caché sous le menu sticky Talents (WCAG 2.4.11) */
+  -webkit-text-size-adjust:100%;
+}
 body{
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size:15px;
-  line-height:1.5;
+  font-size:var(--text-base);
+  line-height:1.55;
   min-height:100vh;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
@@ -146,12 +167,18 @@ html[data-theme="light"] .grain{ opacity:0.02; }
 }
 
 a{ color: var(--accent-text); text-decoration:none; }
-a:hover{ text-decoration:underline; }
+a:hover{ text-decoration:underline; text-underline-offset:3px; }
 
 /* Visible keyboard focus on every control (mouse clicks don't trigger it).
-   Text fields keep their own ring (outline:none + box-shadow in their sheet). */
-:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+   3px + offset: clearly visible on both themes (WCAG 2.4.7 / 2.4.13 target). */
+:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:4px; }
 ::selection{ background: var(--accent-soft); }
+
+/* Controls inherit the UI font; disabled state is never colour-only dimming
+   of essential text (WCAG 1.4.1) — cursor + opacity stay moderate. */
+button, input, select, textarea{ font:inherit; }
+button:disabled{ cursor:not-allowed; }
+img, svg{ max-width:100%; }
 
 /* No blue tap-flash / weird text selection on long-press for tappable UI */
 *{ -webkit-tap-highlight-color: transparent; }
@@ -164,9 +191,9 @@ button{
 /* ---------- Layout ---------- */
 .wrap{
   position:relative;
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
-  padding: 40px 24px 100px;
+  padding: var(--space-7) var(--space-5) 96px;
 }
 
 /* ---------- Icons ---------- */

@@ -1,5 +1,6 @@
 // Talent data transcribed from in-game screenshots (Origin update, Dec 2026).
 // ORDER MATTERS: share links encode levels by index in each class array — append only, never reorder.
+// displayOrder = in-game grid order within the tier (from Aurélien's screenshots, 2026-12-17); display only, indexes unchanged.
 window.__MINEWIND_TALENTS__ = {
  "meta": {
   "classes": {
@@ -52,6 +53,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 1,
+    "displayOrder": 6,
     "requiresPoints": 0
    },
    {
@@ -61,6 +63,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 1,
+    "displayOrder": 3,
     "requiresPoints": 0
    },
    {
@@ -73,6 +76,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 3
     },
     "tier": 1,
+    "displayOrder": 2,
     "requiresPoints": 0
    },
    {
@@ -85,6 +89,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 3
     },
     "tier": 1,
+    "displayOrder": 5,
     "requiresPoints": 0
    },
    {
@@ -94,6 +99,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresSkill": null,
     "tier": 1,
+    "displayOrder": 1,
     "requiresPoints": 0
    },
    {
@@ -103,6 +109,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresSkill": null,
     "tier": 1,
+    "displayOrder": 0,
     "requiresPoints": 0
    },
    {
@@ -112,6 +119,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 1,
+    "displayOrder": 4,
     "requiresPoints": 0
    },
    {
@@ -121,6 +129,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 2,
+    "displayOrder": 3,
     "requiresPoints": 5
    },
    {
@@ -133,6 +142,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 5
     },
     "tier": 2,
+    "displayOrder": 4,
     "requiresPoints": 5
    },
    {
@@ -142,6 +152,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresSkill": null,
     "tier": 2,
+    "displayOrder": 6,
     "requiresPoints": 5
    },
    {
@@ -151,6 +162,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 2,
+    "displayOrder": 0,
     "requiresPoints": 5
    },
    {
@@ -160,6 +172,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 2,
+    "displayOrder": 1,
     "requiresPoints": 5
    },
    {
@@ -169,6 +182,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 2,
+    "displayOrder": 5,
     "requiresPoints": 5
    },
    {
@@ -181,6 +195,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 5
     },
     "tier": 2,
+    "displayOrder": 2,
     "requiresPoints": 5
    },
    {
@@ -193,6 +208,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 3,
+    "displayOrder": 5,
     "requiresPoints": 10
    },
    {
@@ -205,6 +221,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 3,
+    "displayOrder": 3,
     "requiresPoints": 10
    },
    {
@@ -214,6 +231,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 3,
+    "displayOrder": 1,
     "requiresPoints": 10
    },
    {
@@ -223,6 +241,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 3,
+    "displayOrder": 6,
     "requiresPoints": 10
    },
    {
@@ -235,6 +254,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 3,
+    "displayOrder": 0,
     "requiresPoints": 10
    },
    {
@@ -247,6 +267,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 3,
+    "displayOrder": 2,
     "requiresPoints": 10
    },
    {
@@ -259,6 +280,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 3,
+    "displayOrder": 4,
     "requiresPoints": 10
    },
    {
@@ -268,6 +290,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresSkill": null,
     "tier": 4,
+    "displayOrder": 3,
     "requiresPoints": 15
    },
    {
@@ -280,6 +303,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 4,
+    "displayOrder": 4,
     "requiresPoints": 15
    },
    {
@@ -292,6 +316,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 4,
+    "displayOrder": 1,
     "requiresPoints": 15
    },
    {
@@ -301,6 +326,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 4,
+    "displayOrder": 5,
     "requiresPoints": 15
    },
    {
@@ -313,6 +339,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 4,
+    "displayOrder": 2,
     "requiresPoints": 15
    },
    {
@@ -322,6 +349,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 4,
+    "displayOrder": 0,
     "requiresPoints": 15
    },
    {
@@ -334,6 +362,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 4,
+    "displayOrder": 6,
     "requiresPoints": 15
    },
    {
@@ -343,6 +372,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresSkill": null,
     "tier": 5,
+    "displayOrder": 4,
     "requiresPoints": 20
    },
    {
@@ -355,6 +385,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 15
     },
     "tier": 5,
+    "displayOrder": 2,
     "requiresPoints": 20
    },
    {
@@ -367,6 +398,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 15
     },
     "tier": 5,
+    "displayOrder": 3,
     "requiresPoints": 20
    },
    {
@@ -379,6 +411,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 15
     },
     "tier": 5,
+    "displayOrder": 5,
     "requiresPoints": 20
    },
    {
@@ -388,6 +421,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 5,
+    "displayOrder": 1,
     "requiresPoints": 20
    },
    {
@@ -397,6 +431,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 5,
     "requiresSkill": null,
     "tier": 5,
+    "displayOrder": 0,
     "requiresPoints": 20
    },
    {
@@ -406,6 +441,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 5,
+    "displayOrder": 6,
     "requiresPoints": 20
    },
    {
@@ -415,6 +451,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresSkill": null,
     "tier": 6,
+    "displayOrder": 4,
     "requiresPoints": 25
    },
    {
@@ -427,6 +464,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 15
     },
     "tier": 6,
+    "displayOrder": 5,
     "requiresPoints": 25
    },
    {
@@ -439,6 +477,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 15
     },
     "tier": 6,
+    "displayOrder": 1,
     "requiresPoints": 25
    },
    {
@@ -448,6 +487,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 6,
+    "displayOrder": 0,
     "requiresPoints": 25
    },
    {
@@ -457,6 +497,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 6,
+    "displayOrder": 3,
     "requiresPoints": 25
    },
    {
@@ -469,6 +510,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 15
     },
     "tier": 6,
+    "displayOrder": 2,
     "requiresPoints": 25
    },
    {
@@ -481,6 +523,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 20
     },
     "tier": 7,
+    "displayOrder": 4,
     "requiresPoints": 30
    },
    {
@@ -493,6 +536,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 20
     },
     "tier": 7,
+    "displayOrder": 2,
     "requiresPoints": 30
    },
    {
@@ -502,6 +546,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 7,
+    "displayOrder": 1,
     "requiresPoints": 30
    },
    {
@@ -514,6 +559,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 20
     },
     "tier": 7,
+    "displayOrder": 3,
     "requiresPoints": 30
    },
    {
@@ -523,6 +569,7 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresSkill": null,
     "tier": 7,
+    "displayOrder": 5,
     "requiresPoints": 30
    },
    {
@@ -535,6 +582,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 20
     },
     "tier": 7,
+    "displayOrder": 0,
     "requiresPoints": 30
    }
   ],
@@ -549,7 +597,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Bow",
      "level": 3
     },
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 0
    },
    {
     "name": "Hunter's Mark",
@@ -561,7 +610,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Bow",
      "level": 3
     },
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 1
    },
    {
     "name": "Wall Run",
@@ -570,7 +620,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 2
    },
    {
     "name": "Fleet Footed",
@@ -579,7 +630,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 3
    },
    {
     "name": "Hop Stop",
@@ -588,7 +640,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 4
    },
    {
     "name": "Razor's Edge",
@@ -597,7 +650,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 5
    },
    {
     "name": "Fish Lover",
@@ -609,7 +663,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Fishing",
      "level": 3
     },
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 6
    },
    {
     "name": "Sharpshooter",
@@ -621,7 +676,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Bow",
      "level": 5
     },
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 0
    },
    {
     "name": "Keep Lit",
@@ -630,7 +686,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 5,
     "requiresSkill": null,
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 1
    },
    {
     "name": "Bunny Hop",
@@ -639,7 +696,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 4,
     "requiresPoints": 5,
     "requiresSkill": null,
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 2
    },
    {
     "name": "Fate Step",
@@ -648,7 +706,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 5,
     "requiresSkill": null,
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 3
    },
    {
     "name": "Hunter Sight",
@@ -657,7 +716,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 5,
     "requiresSkill": null,
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 4
    },
    {
     "name": "Pocket Sand",
@@ -669,7 +729,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Digging",
      "level": 5
     },
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 5
    },
    {
     "name": "Angler's Luck",
@@ -681,7 +742,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Fishing",
      "level": 5
     },
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 6
    },
    {
     "name": "Crossbow Juggler",
@@ -693,7 +755,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Crossbow",
      "level": 10
     },
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 0
    },
    {
     "name": "Web Slinger",
@@ -702,7 +765,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 10,
     "requiresSkill": null,
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 1
    },
    {
     "name": "Vanishing Act",
@@ -711,7 +775,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 10,
     "requiresSkill": null,
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 2
    },
    {
     "name": "Pickpocket",
@@ -723,7 +788,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Alchemy",
      "level": 10
     },
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 3
    },
    {
     "name": "Night Prowler",
@@ -732,7 +798,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 10,
     "requiresSkill": null,
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 4
    },
    {
     "name": "Bottomless Bandolier",
@@ -744,7 +811,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Alchemy",
      "level": 10
     },
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 5
    },
    {
     "name": "Elixir Juggler",
@@ -756,7 +824,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Alchemy",
      "level": 10
     },
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 6
    },
    {
     "name": "Splash Master",
@@ -768,7 +837,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Alchemy",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 0
    },
    {
     "name": "Chorus Fruit Lover",
@@ -777,7 +847,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 15,
     "requiresSkill": null,
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 1
    },
    {
     "name": "Space Violator",
@@ -786,7 +857,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 15,
     "requiresSkill": null,
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 2
    },
    {
     "name": "Beast Blood",
@@ -798,7 +870,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Beast",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 3
    },
    {
     "name": "Head Collector",
@@ -807,7 +880,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 5,
     "requiresPoints": 15,
     "requiresSkill": null,
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 4
    },
    {
     "name": "Opportunist",
@@ -816,7 +890,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 15,
     "requiresSkill": null,
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 5
    },
    {
     "name": "Loyal Wolf Spirit",
@@ -828,7 +903,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Taming",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 6
    },
    {
     "name": "Release The Hounds",
@@ -840,7 +916,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Taming",
      "level": 15
     },
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 0
    },
    {
     "name": "Boot Grenade",
@@ -849,7 +926,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 5,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 1
    },
    {
     "name": "Wind Step",
@@ -858,7 +936,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 2
    },
    {
     "name": "Backstabber",
@@ -870,7 +949,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Sword",
      "level": 15
     },
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 3
    },
    {
     "name": "Time Traveller",
@@ -879,7 +959,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 4
    },
    {
     "name": "Bouncing Brew",
@@ -891,7 +972,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Alchemy",
      "level": 15
     },
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 5
    },
    {
     "name": "Huntmaster",
@@ -903,7 +985,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Bow",
      "level": 15
     },
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 0
    },
    {
     "name": "Spell Dodge",
@@ -912,7 +995,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 1
    },
    {
     "name": "Dimensional Theft",
@@ -921,7 +1005,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 2
    },
    {
     "name": "Shadow Leap",
@@ -930,7 +1015,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 3
    },
    {
     "name": "Dimension Assassin",
@@ -939,7 +1025,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 4
    },
    {
     "name": "Sword Master's Focus",
@@ -951,7 +1038,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Sword",
      "level": 20
     },
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 0
    },
    {
     "name": "Nimble",
@@ -960,7 +1048,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 1
    },
    {
     "name": "Shadow Demon",
@@ -969,7 +1058,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 2
    },
    {
     "name": "Master of a Thousand Cuts",
@@ -978,7 +1068,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 3
    },
    {
     "name": "Dark Soul",
@@ -990,7 +1081,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Undead",
      "level": 20
     },
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 4
    },
    {
     "name": "Vampirism",
@@ -999,7 +1091,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 5
    },
    {
     "name": "Dice Master",
@@ -1008,7 +1101,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 6
    }
   ],
   "Wizard": [
@@ -1019,7 +1113,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 0
    },
    {
     "name": "Wildfire",
@@ -1028,7 +1123,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 1
    },
    {
     "name": "Improved Flint & Steel",
@@ -1037,7 +1133,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 2
    },
    {
     "name": "Inner Fire Soul",
@@ -1046,7 +1143,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 3
    },
    {
     "name": "Feather Step",
@@ -1055,7 +1153,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 4
    },
    {
     "name": "Green Thumb",
@@ -1067,7 +1166,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Farming",
      "level": 3
     },
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 5
    },
    {
     "name": "Dead Recycling",
@@ -1076,7 +1176,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 3,
     "requiresPoints": 0,
     "requiresSkill": null,
-    "tier": 1
+    "tier": 1,
+    "displayOrder": 6
    },
    {
     "name": "Thunder Step",
@@ -1088,7 +1189,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Nature",
      "level": 5
     },
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 0
    },
    {
     "name": "Hexmax",
@@ -1097,7 +1199,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 5,
     "requiresSkill": null,
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 1
    },
    {
     "name": "Eternal Flame",
@@ -1109,7 +1212,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Fire",
      "level": 5
     },
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 2
    },
    {
     "name": "Inner Ice Soul",
@@ -1121,7 +1225,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Ice",
      "level": 5
     },
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 3
    },
    {
     "name": "Bread Lover",
@@ -1133,7 +1238,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Farming",
      "level": 5
     },
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 4
    },
    {
     "name": "Meditation",
@@ -1142,7 +1248,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 5,
     "requiresSkill": null,
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 5
    },
    {
     "name": "Undying Servants",
@@ -1151,7 +1258,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 5,
     "requiresSkill": null,
-    "tier": 2
+    "tier": 2,
+    "displayOrder": 6
    },
    {
     "name": "Nature's Coolant",
@@ -1160,7 +1268,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 10,
     "requiresSkill": null,
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 0
    },
    {
     "name": "Elven Blessing",
@@ -1169,7 +1278,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 10,
     "requiresSkill": null,
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 1
    },
    {
     "name": "Thermal Shock",
@@ -1181,7 +1291,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Fire",
      "level": 10
     },
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 2
    },
    {
     "name": "Inner Nature Soul",
@@ -1193,7 +1304,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Nature",
      "level": 10
     },
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 3
    },
    {
     "name": "Rain Dancer",
@@ -1202,7 +1314,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 4,
     "requiresPoints": 10,
     "requiresSkill": null,
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 4
    },
    {
     "name": "Metabolic Enchantment",
@@ -1214,7 +1327,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Alchemy",
      "level": 10
     },
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 5
    },
    {
     "name": "Soul Army",
@@ -1223,7 +1337,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 10,
     "requiresSkill": null,
-    "tier": 3
+    "tier": 3,
+    "displayOrder": 6
    },
    {
     "name": "Forked Lightning",
@@ -1235,7 +1350,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Nature",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 0
    },
    {
     "name": "Spell Sponge",
@@ -1244,7 +1360,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 15,
     "requiresSkill": null,
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 1
    },
    {
     "name": "Frozen Shards",
@@ -1256,7 +1373,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Ice",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 2
    },
    {
     "name": "Inner Blood Soul",
@@ -1268,7 +1386,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Blood",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 3
    },
    {
     "name": "Touch of Ice",
@@ -1280,7 +1399,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Ice",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 4
    },
    {
     "name": "Infinity Brew",
@@ -1292,7 +1412,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Alchemy",
      "level": 10
     },
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 5
    },
    {
     "name": "Soul Collector",
@@ -1301,7 +1422,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 15,
     "requiresSkill": null,
-    "tier": 4
+    "tier": 4,
+    "displayOrder": 6
    },
    {
     "name": "Ride The Lightning",
@@ -1313,7 +1435,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Nature",
      "level": 15
     },
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 0
    },
    {
     "name": "Unstable Blink",
@@ -1322,7 +1445,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 1
    },
    {
     "name": "Quantum Recall",
@@ -1331,7 +1455,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 2
    },
    {
     "name": "Inner Undead Soul",
@@ -1343,7 +1468,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Undead",
      "level": 15
     },
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 3
    },
    {
     "name": "Brimming",
@@ -1352,7 +1478,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 4
    },
    {
     "name": "Purifying Touch",
@@ -1361,7 +1488,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 5
    },
    {
     "name": "Safety Pockets",
@@ -1370,7 +1498,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 20,
     "requiresSkill": null,
-    "tier": 5
+    "tier": 5,
+    "displayOrder": 6
    },
    {
     "name": "Soul Wizard",
@@ -1379,7 +1508,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 0
    },
    {
     "name": "Implosion",
@@ -1388,7 +1518,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 1
    },
    {
     "name": "Return To Energy",
@@ -1397,7 +1528,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 2
    },
    {
     "name": "Inner Dimension Soul",
@@ -1409,7 +1541,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Dimension",
      "level": 15
     },
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 3
    },
    {
     "name": "Static Snare",
@@ -1421,7 +1554,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Nature",
      "level": 15
     },
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 4
    },
    {
     "name": "Necrotic Link",
@@ -1430,7 +1564,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 2,
     "requiresPoints": 25,
     "requiresSkill": null,
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 5
    },
    {
     "name": "Demolitionist",
@@ -1442,7 +1577,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Mining",
      "level": 15
     },
-    "tier": 6
+    "tier": 6,
+    "displayOrder": 6
    },
    {
     "name": "Blood Wizard",
@@ -1451,7 +1587,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 0
    },
    {
     "name": "Event Horizon",
@@ -1460,7 +1597,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 1
    },
    {
     "name": "Fire Demon",
@@ -1472,7 +1610,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Fire",
      "level": 20
     },
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 2
    },
    {
     "name": "Archmage",
@@ -1481,7 +1620,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 3
    },
    {
     "name": "Mana Shield",
@@ -1490,7 +1630,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 4
    },
    {
     "name": "Ancient Wizard",
@@ -1502,7 +1643,8 @@ window.__MINEWIND_TALENTS__ = {
      "skill": "Dragon",
      "level": 20
     },
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 5
    },
    {
     "name": "Satan",
@@ -1511,7 +1653,8 @@ window.__MINEWIND_TALENTS__ = {
     "maxLevel": 1,
     "requiresPoints": 30,
     "requiresSkill": null,
-    "tier": 7
+    "tier": 7,
+    "displayOrder": 6
    }
   ]
  }

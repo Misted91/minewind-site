@@ -288,7 +288,10 @@
     var cls = activeClass;
     var spent = classPoints(state, cls);
     var rows = TIERS.map(function(p, i){
-      var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p; });
+      // Display in in-game grid order (displayOrder); data array order is
+      // append-only for share links and must not be used for display.
+      var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p; })
+        .sort(function(a, b){ return (a.displayOrder || 0) - (b.displayOrder || 0); });
       var locked = spent < p;
       var req = p ? fmt(tr('talents.classPoints'), { n: p }) : tr('talents.tierStart');
       var progress = locked

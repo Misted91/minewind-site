@@ -20,6 +20,14 @@
     { hours: 168, label: '7 days' }
   ];
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+  // Price units from the Codex beginner guide: the currency is dragon eggs,
+  // 1s = 1 stack = 64 eggs, 1sh = 1 shegg = 1,728 eggs. Listings always
+  // store the canonical price_eggs integer; s/sh are input/display only.
+  var UNITS = [
+    { id: 'eggs', label: 'eggs', factor: 1, placeholder: 'e.g. 40' },
+    { id: 's', label: 's (stack = 64)', factor: 64, placeholder: 'e.g. 1.5' },
+    { id: 'sh', label: 'sh (shegg = 1,728)', factor: 1728, placeholder: 'e.g. 0.5' }
+  ];
 
   var root = document.getElementById('trade-inner');
   if (!root) return;
@@ -79,6 +87,47 @@
   }
   function isNew(createdAt) {
     return Date.now() - new Date(createdAt).getTime() < 24 * 3600 * 1000;
+  }
+  function fmtNum(n) { return n.toLocaleString('en-US'); }
+  function eggsText(eggs) {
+    return fmtNum(eggs) + (eggs === 1 ? ' dragon egg' : ' dragon eggs');
+  }
+  // Display rule: exact multiples of a shegg/stack read as "2sh" / "3s"
+  // with the egg count beside them; anything else reads in dragon eggs,
+  // with an s/sh equivalent once it reaches a stack. The equivalent is
+  // exact when it terminates within two decimals, "≈" when rounded.
+  function formatPrice(eggs) {
+    if (eggs % 1728 === 0) return { main: fmtNum(eggs / 1728) + 'sh', equiv: eggsText(eggs) };
+    if (eggs % 64 === 0) return { main: fmtNum(eggs / 64) + 's', equiv: eggsText(eggs) };
+    var out = { main: eggsText(eggs), equiv: '' };
+    if (eggs >= 64) {
+      var unit = eggs >= 1728 ? { suffix: 'sh', factor: 1728 } : { suffix: 's', factor: 64 };
+      var exact = eggs / unit.factor;
+      var rounded = Math.round(exact * 100) / 100;
+      var text = rounded.toFixed(2).replace(/\.?0+$/, '');
+      out.equiv = (rounded === exact ? '' : '≈') + text + unit.suffix;
+    }
+    return out;
+  }
+  // Parse a typed price in the chosen unit into canonical dragon eggs.
+  // Decimals are allowed in s/sh (comma or dot); eggs must be whole.
+  // Returns { eggs: n } or { error: 'message' }.
+  function parsePrice(raw, unitId) {
+    var unit = UNITS.find(function (u) { return u.id === unitId; }) || UNITS[0];
+    var text = String(raw == null ? '' : raw).trim().replace(',', '.');
+    if (!/^\d+(\.\d+)?$/.test(text)) {
+      return { error: 'Enter a price, for example 40 eggs, 1.5s or 0.5sh.' };
+    }
+    var value = Number(text);
+    if (unit.id === 'eggs' && !Number.isInteger(value)) {
+      return { error: 'Prices in eggs must be a whole number — switch to s or sh for fractions.' };
+    }
+    var eggs = Math.round(value * unit.factor);
+    if (eggs < 1) {
+      return { error: 'That price is less than 1 dragon egg. Enter at least 1 egg.' };
+    }
+    if (eggs > 2147483647) return { error: 'That price is too large.' };
+    return { eggs: eggs };
   }
   function activeMine() {
     var now = Date.now();
@@ -182,7 +231,12 @@
     }
 
     var priceRow = el('div', 'trade-price-row');
-    priceRow.appendChild(el('span', 'trade-price', l.price_eggs + (l.price_eggs === 1 ? ' dragon egg' : ' dragon eggs')));
+    var formatted = formatPrice(l.price_eggs);
+    var priceText = el('span', 'trade-price', formatted.main);
+    if (formatted.equiv) {
+      priceText.appendChild(el('span', 'trade-price-equiv', ' (' + formatted.equiv + ')'));
+    }
+    priceRow.appendChild(priceText);
     priceRow.appendChild(el('span', 'trade-time', timeLeft(l.expires_at)));
     card.appendChild(priceRow);
 
@@ -258,8 +312,8 @@
     listEl.appendChild(grid);
   }
 
-  function field(labelText, control) {
-    var wrap = el('label', 'trade-field');
+  function field(labelText, control, extraCls) {
+    var wrap = el('label', 'trade-field' + (extraCls ? ' ' + extraCls : ''));
     wrap.appendChild(el('span', 'trade-field-label', labelText));
     wrap.appendChild(control);
     return wrap;
@@ -325,13 +379,41 @@
     essenceInput.addEventListener('change', refreshLevels);
     refreshLevels();
 
-    var priceInput = el('input', 'trade-input');
-    priceInput.type = 'number';
-    priceInput.min = '1';
-    priceInput.step = '1';
-    priceInput.inputMode = 'numeric';
-    priceInput.placeholder = 'e.g. 5';
-    priceInput.setAttribute('aria-label', 'Price in dragon eggs');
+    var priceInput = el('input', 'trade-input trade-price-input');
+    priceInput.type = 'text';
+    priceInput.inputMode = 'decimal';
+    priceInput.setAttribute('autocomplete', 'off');
+    priceInput.setAttribute('spellcheck', 'false');
+    priceInput.setAttribute('aria-label', 'Price amount');
+
+    var unitSelect = el('select', 'trade-select trade-unit-select');
+    unitSelect.setAttribute('aria-label', 'Price unit');
+    UNITS.forEach(function (u) {
+      var opt = el('option', null, u.label);
+      opt.value = u.id;
+      unitSelect.appendChild(opt);
+    });
+
+    var pricePreview = el('span', 'trade-price-preview');
+    pricePreview.setAttribute('aria-live', 'polite');
+    function refreshPricePreview() {
+      var unit = UNITS.find(function (u) { return u.id === unitSelect.value; }) || UNITS[0];
+      priceInput.placeholder = unit.placeholder;
+      if (!priceInput.value.trim()) { pricePreview.textContent = ''; return; }
+      var parsed = parsePrice(priceInput.value, unitSelect.value);
+      pricePreview.textContent = parsed.error ? '' : '= ' + eggsText(parsed.eggs);
+    }
+    priceInput.addEventListener('input', refreshPricePreview);
+    unitSelect.addEventListener('input', refreshPricePreview);
+    unitSelect.addEventListener('change', refreshPricePreview);
+    refreshPricePreview();
+
+    var priceControl = el('span', 'trade-price-control');
+    var priceRowInput = el('span', 'trade-price-input-row');
+    priceRowInput.appendChild(priceInput);
+    priceRowInput.appendChild(unitSelect);
+    priceControl.appendChild(priceRowInput);
+    priceControl.appendChild(pricePreview);
 
     var durationSelect = el('select', 'trade-select');
     durationSelect.setAttribute('aria-label', 'Listing duration');
@@ -343,10 +425,10 @@
     durationSelect.value = '72';
 
     var grid = el('div', 'trade-form-grid');
-    grid.appendChild(field('Essence', essenceInput));
-    grid.appendChild(field('Level', levelSelect));
-    grid.appendChild(field('Price (dragon eggs)', priceInput));
-    grid.appendChild(field('Duration', durationSelect));
+    grid.appendChild(field('Essence', essenceInput, 'trade-field-essence'));
+    grid.appendChild(field('Level', levelSelect, 'trade-field-level'));
+    grid.appendChild(field('Price', priceControl, 'trade-field-price'));
+    grid.appendChild(field('Duration', durationSelect, 'trade-field-duration'));
     panel.appendChild(grid);
 
     var submit = el('button', 'trade-btn trade-btn-primary trade-submit', 'Publish listing');
@@ -356,6 +438,7 @@
         essenceName: essenceInput.value,
         level: parseInt(levelSelect.value, 10),
         price: priceInput.value,
+        unit: unitSelect.value,
         hours: parseInt(durationSelect.value, 10)
       }, submit);
     });
@@ -370,7 +453,7 @@
     var main = el('div', 'view-head-main');
     main.appendChild(el('h2', 'view-title', 'Trade'));
     main.appendChild(el('p', 'view-intro',
-      'Essences for sale by other players. Prices are in dragon eggs (64 = 1 stack); contact the seller on Discord and trade in game.'));
+      'Essences for sale by other players. Prices are in dragon eggs — sellers can quote in eggs, s (stack = 64) or sh (shegg = 1,728). Contact the seller on Discord and trade in game.'));
     head.appendChild(main);
     root.appendChild(head);
 
@@ -442,11 +525,12 @@
       showFormError(essence.name + ' goes up to level ' + ROMAN[maxLevel(essence)] + '.');
       return;
     }
-    var price = Number(values.price);
-    if (!Number.isInteger(price) || price <= 0) {
-      showFormError('Price must be a whole number of dragon eggs, at least 1.');
+    var parsedPrice = parsePrice(values.price, values.unit);
+    if (parsedPrice.error) {
+      showFormError(parsedPrice.error);
       return;
     }
+    var price = parsedPrice.eggs;
     if (activeMine().length >= MAX_ACTIVE) {
       showFormError('You already have ' + MAX_ACTIVE + ' active listings. Remove one before publishing another.');
       return;
@@ -532,6 +616,8 @@
     _state: function () {
       return { listings: listings.length, mine: mine.length, loaded: loaded, error: loadError };
     },
-    refresh: fetchListings
+    refresh: fetchListings,
+    _parsePrice: parsePrice,
+    _formatPrice: formatPrice
   };
 })();

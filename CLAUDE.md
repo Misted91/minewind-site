@@ -83,7 +83,10 @@ sert le dossier. Pas d'étape de compilation.
   uniquement dans `public.listings` (schéma, RLS, grants et trigger limite
   10 annonces actives dans `docs/supabase-trade.sql`). Lecture publique des
   annonces actives non expirées ; publication réservée aux connectés Discord,
-  pseudo vendeur pris du compte (jamais saisi), prix en dragon eggs, durée
+  pseudo vendeur pris du compte (jamais saisi), prix saisissable en
+  eggs / s (stack = 64) / sh (shegg = 1 728), décimales acceptées en s/sh,
+  toujours stocké en dragon eggs (`price_eggs`, aucune unité en base) et
+  affiché dans l'unité la plus lisible, durée
   24 h / 3 j / 7 j, retrait et prolongation par le propriétaire seul.
   Aucun paiement sur le site : contact Discord, échange en jeu. Les annonces
   référencent les essences par index dans `data.js` (append-only, ne jamais

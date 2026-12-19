@@ -1,3 +1,19 @@
+-- MIGRATION 2026-12-19 (run once on the already-created table):
+-- the Trade price currency is dragon eggs, not souls (see the Codex
+-- beginner guide: "On the server, the currency is dragon eggs.").
+-- The table was empty when this was written, so the rename is lossless.
+-- Idempotent: does nothing if the column is already named price_eggs.
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'listings'
+      and column_name = 'price_souls'
+  ) then
+    alter table public.listings rename column price_souls to price_eggs;
+  end if;
+end $$;
+
 -- Trade listings for the Minewind site (Supabase project minewind-site).
 -- Run once in the Supabase dashboard SQL editor. Safe to re-run.
 -- Security model: public read of active unexpired listings; only the owner
@@ -10,7 +26,7 @@ create table if not exists public.listings (
   seller_name text not null check (char_length(seller_name) between 1 and 64),
   essence_index int not null check (essence_index >= 0),
   essence_level int not null check (essence_level between 1 and 5),
-  price_souls int not null check (price_souls > 0),
+  price_eggs int not null check (price_eggs > 0),
   status text not null default 'active' check (status in ('active', 'sold', 'removed')),
   created_at timestamptz not null default now(),
   expires_at timestamptz not null check (expires_at > created_at)
@@ -97,7 +113,7 @@ begin
      or new.seller_name <> old.seller_name
      or new.essence_index <> old.essence_index
      or new.essence_level <> old.essence_level
-     or new.price_souls <> old.price_souls
+     or new.price_eggs <> old.price_eggs
      or new.created_at <> old.created_at then
     raise exception 'Listing fields are immutable; remove and republish instead';
   end if;

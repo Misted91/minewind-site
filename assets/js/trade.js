@@ -134,8 +134,8 @@
           (e.aliases || []).some(function (a) { return norm(a).indexOf(q) >= 0; });
       });
     }
-    if (sort === 'price-asc') source.sort(function (a, b) { return a.price_souls - b.price_souls; });
-    else if (sort === 'price-desc') source.sort(function (a, b) { return b.price_souls - a.price_souls; });
+    if (sort === 'price-asc') source.sort(function (a, b) { return a.price_eggs - b.price_eggs; });
+    else if (sort === 'price-desc') source.sort(function (a, b) { return b.price_eggs - a.price_eggs; });
     else source.sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
     return source;
   }
@@ -182,7 +182,7 @@
     }
 
     var priceRow = el('div', 'trade-price-row');
-    priceRow.appendChild(el('span', 'trade-price', l.price_souls + (l.price_souls === 1 ? ' soul' : ' souls')));
+    priceRow.appendChild(el('span', 'trade-price', l.price_eggs + (l.price_eggs === 1 ? ' dragon egg' : ' dragon eggs')));
     priceRow.appendChild(el('span', 'trade-time', timeLeft(l.expires_at)));
     card.appendChild(priceRow);
 
@@ -331,7 +331,7 @@
     priceInput.step = '1';
     priceInput.inputMode = 'numeric';
     priceInput.placeholder = 'e.g. 5';
-    priceInput.setAttribute('aria-label', 'Price in souls');
+    priceInput.setAttribute('aria-label', 'Price in dragon eggs');
 
     var durationSelect = el('select', 'trade-select');
     durationSelect.setAttribute('aria-label', 'Listing duration');
@@ -345,7 +345,7 @@
     var grid = el('div', 'trade-form-grid');
     grid.appendChild(field('Essence', essenceInput));
     grid.appendChild(field('Level', levelSelect));
-    grid.appendChild(field('Price (souls)', priceInput));
+    grid.appendChild(field('Price (dragon eggs)', priceInput));
     grid.appendChild(field('Duration', durationSelect));
     panel.appendChild(grid);
 
@@ -370,7 +370,7 @@
     var main = el('div', 'view-head-main');
     main.appendChild(el('h2', 'view-title', 'Trade'));
     main.appendChild(el('p', 'view-intro',
-      'Essences for sale by other players. Prices are in souls; contact the seller on Discord and trade in game.'));
+      'Essences for sale by other players. Prices are in dragon eggs (64 = 1 stack); contact the seller on Discord and trade in game.'));
     head.appendChild(main);
     root.appendChild(head);
 
@@ -444,7 +444,7 @@
     }
     var price = Number(values.price);
     if (!Number.isInteger(price) || price <= 0) {
-      showFormError('Price must be a whole number of souls, at least 1.');
+      showFormError('Price must be a whole number of dragon eggs, at least 1.');
       return;
     }
     if (activeMine().length >= MAX_ACTIVE) {
@@ -462,7 +462,7 @@
       seller_name: sellerName(u),
       essence_index: index,
       essence_level: values.level,
-      price_souls: price,
+      price_eggs: price,
       expires_at: new Date(Date.now() + values.hours * 3600 * 1000).toISOString()
     }).then(function (res) {
       busy = false;

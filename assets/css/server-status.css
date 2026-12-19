@@ -1,0 +1,67 @@
+/* ==========================================================================
+   server-status.css — live Minewind server status pill in the header,
+   left of the cloud status / Sign in button (inside .cloud-bar, so it
+   wraps onto its own line on narrow screens instead of overflowing).
+   Same quiet chrome as .cloud-btn: panel tint, strong border, 12px radius,
+   44px tall to line up with the Sign in button. Not clickable.
+   ========================================================================== */
+
+.server-status{
+  flex:0 1 auto;
+  min-width:0;
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-2);
+  min-height:var(--target);
+  max-width:100%;
+  padding:var(--space-1) var(--space-3);
+  font-family:var(--font-mono);
+  font-size:var(--text-xs);
+  line-height:1.45;
+  color:var(--text-dim);
+  background:color-mix(in srgb, var(--panel) 78%, transparent);
+  border:1px solid var(--border-strong);
+  border-radius:12px;
+}
+.server-status-dot{
+  flex:none;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--text-faint); /* checking / unavailable: neutral grey */
+}
+.server-status-text{
+  min-width:0;
+  overflow-wrap:break-word;
+}
+
+/* Online: green dot with a soft halo, count in normal text colour. */
+.server-status[data-state="online"]{ color:var(--text); }
+.server-status[data-state="online"] .server-status-dot{
+  background:var(--success);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--success) 22%, transparent);
+}
+/* Maintenance: orange dot, MOTD message readable in full (wraps if long). */
+.server-status[data-state="maintenance"]{ color:var(--text); }
+.server-status[data-state="maintenance"] .server-status-dot{
+  background:var(--warning);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--warning) 22%, transparent);
+}
+/* Offline: red dot. */
+.server-status[data-state="offline"]{ color:var(--text); }
+.server-status[data-state="offline"] .server-status-dot{
+  background:var(--danger);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent);
+}
+
+/* Gentle pulse only while checking — motion that means "working on it".
+   Online/maintenance/offline dots stay still. */
+@media (prefers-reduced-motion: no-preference){
+  .server-status[data-state="checking"] .server-status-dot{
+    animation:server-status-pulse 1.2s ease-in-out infinite;
+  }
+}
+@keyframes server-status-pulse{
+  0%, 100%{ opacity:0.35; }
+  50%{ opacity:1; }
+}

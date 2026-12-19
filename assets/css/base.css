@@ -35,6 +35,7 @@
   /* ---- Couleurs d'état (ne pas réutiliser les sigils de type pour ça) ---- */
   --danger:#ef6b6f;           /* erreurs, actions destructives, expiration */
   --success:#57cd8f;          /* confirmations, validation, badge vérifié */
+  --warning:#e8a13a;          /* maintenance serveur, états intermédiaires */
 
   /* ---- Élévation ---- */
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.25);
@@ -100,6 +101,7 @@ html[data-theme="light"]{
   --sigil-armor:#177245;      /* ≥4.5:1 sur blanc (petits libellés) */
   --danger:#ae2a30;
   --success:#0f6a37;
+  --warning:#9a5b00;
 
   --shadow-sm: 0 1px 2px rgba(60,50,30,0.06);
   --shadow: 0 1px 3px rgba(60,50,30,0.10);

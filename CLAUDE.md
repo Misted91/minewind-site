@@ -19,7 +19,9 @@ sert le dossier. Pas d'étape de compilation.
   - `inventory.css` : onglet Inventaire (essences possédées en jeu)
   - `talents.css` : onglet Talents (planificateur Warrior/Rogue/Wizard)
   - `changelog.css` : onglet Changelog (patch notes)
-  - `responsive.css` : media queries + reduced-motion — **chargé en dernier**
+  - `responsive.css` : media queries + reduced-motion
+  - `cloud.css` : barre compte / indicateur cloud (en flux, au-dessus du hero)
+  - `server-status.css` : pastille de statut serveur dans la barre d'en-tête
 - `assets/js/`
   - `data.js` : données des essences. **Généré** — ne pas éditer à la main.
   - `strings.js` : chaînes d'UI en anglais (site anglais uniquement, décision
@@ -79,12 +81,20 @@ sert le dossier. Pas d'étape de compilation.
   utilisateur). Seule la clé publishable (publique) est dans le code ; jamais
   de clé secrète. Conflit local/cloud à la première connexion = choix
   explicite de l'utilisateur, jamais d'écrasement silencieux.
+- **Statut serveur** (`server-status.js`) : pastille dans la barre d'en-tête
+  (à côté de Sign in) via l'API publique `api.mcsrvstat.us/3/minewind.com`
+  (gratuite, sans clé, cache ~1 min → refresh 60 s max + retour d'onglet
+  throttlé). États : checking, online « N players online », maintenance
+  (orange, message MOTD via `textContent` uniquement, jamais `innerHTML`),
+  offline, et « Status unavailable » neutre si l'API est injoignable (ne
+  jamais affirmer que le serveur est down dans ce cas). La pastille se
+  ré-attache via MutationObserver quand `cloud.js` reconstruit la barre.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → inventory → talents → changelog → responsive → cloud`.
+- CSS : `base → chrome → codex → build → inventory → talents → responsive → changelog → cloud → server-status`.
 - JS : `data → strings → esspicker → selectpick → codex →
-  build → inventory → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud`. `esspicker.js` **doit** venir avant `build.js` (qui
+  build → inventory → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud → server-status`. `esspicker.js` **doit** venir avant `build.js` (qui
   enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI

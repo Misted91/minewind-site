@@ -17,7 +17,9 @@ minewind-site/
 │  │  ├─ inventory.css       onglet Inventaire : essences possédées en jeu
 │  │  ├─ talents.css         onglet Talents : planificateur Warrior/Rogue/Wizard
 │  │  ├─ changelog.css       onglet Changelog : patch notes résumés
-│  │  └─ responsive.css      media queries + préférences de mouvement (chargé en dernier)
+│  │  ├─ responsive.css      media queries + préférences de mouvement
+│  │  ├─ cloud.css           barre compte / indicateur de sauvegarde cloud
+│  │  └─ server-status.css   pastille de statut du serveur (en-tête)
 │  └─ js/
 │     ├─ data.js            données des essences (généré — ne pas éditer à la main)
 │     ├─ strings.js         chaînes d'interface (anglais uniquement, window.__STRINGS__)
@@ -31,7 +33,8 @@ minewind-site/
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
 │     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
 │     ├─ changelog.js       onglet Changelog (liste + recherche)
-│     └─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
+│     ├─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
+│     └─ server-status.js   statut serveur Minewind via api.mcsrvstat.us (60 s)
 └─ csv/                     sources brutes (prix, alias, descriptions) ayant servi à data.js
 ```
 
@@ -40,12 +43,15 @@ minewind-site/
 Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
-- **CSS** : `base → chrome → codex → build → inventory → talents → changelog → responsive → cloud` (cascade).
+- **CSS** : `base → chrome → codex → build → inventory → talents → responsive → changelog → cloud → server-status` (cascade).
 - **JS** : `data` puis `strings` puis `esspicker`,
   `selectpick`, `codex`, `build`, `inventory`, `talents-data`, `talents`,
   `changelog-data`, `changelog`,
-  puis le client Supabase (CDN épinglé) et `cloud` (compte + sauvegarde cloud,
-  clé publishable publique uniquement, RLS côté Supabase).
+  puis le client Supabase (CDN épinglé), `cloud` (compte + sauvegarde cloud,
+  clé publishable publique uniquement, RLS côté Supabase) et `server-status`
+  (pastille joueurs en ligne / maintenance / hors ligne dans l'en-tête, via
+  l'API publique mcsrvstat.us, rafraîchie toutes les 60 s ; aucune donnée
+  personnelle envoyée).
 
 ## Cache busting
 

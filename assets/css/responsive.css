@@ -6,9 +6,9 @@
    Closed state: native arrow replaced by a themed chevron. The open list
    is the styled selectpick menu (selectpick.js); the option rule below is
    only a fallback for the native popup when JS is unavailable.
-   Lives here because responsive.css loads after build/inventory/talents,
+   Lives here because responsive.css loads after build/talents,
    whose background shorthands would otherwise wipe the chevron. */
-select.form-select, select.lvl-select, select.soul-count, select.talent-tag-select{
+select.lvl-select, select.soul-count, select.talent-tag-select{
   appearance:none;
   -webkit-appearance:none;
   min-height:var(--target);
@@ -19,15 +19,14 @@ select.form-select, select.lvl-select, select.soul-count, select.talent-tag-sele
   background-size:14px;
   transition:border-color 0.15s ease, box-shadow 0.15s ease;
 }
-html[data-theme="light"] select.form-select,
 html[data-theme="light"] select.lvl-select,
 html[data-theme="light"] select.soul-count,
 html[data-theme="light"] select.talent-tag-select{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d564a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
-select.form-select:hover, select.lvl-select:hover,
+select.lvl-select:hover,
 select.soul-count:hover, select.talent-tag-select:hover{ border-color:var(--accent-line); }
-select.form-select:focus-visible, select.lvl-select:focus-visible,
+select.lvl-select:focus-visible,
 select.soul-count:focus-visible, select.talent-tag-select:focus-visible{
   outline:3px solid var(--accent); outline-offset:2px;
 }
@@ -69,7 +68,7 @@ select option{ background:var(--panel); color:var(--text); }
   .subtitle{ font-size:15px; }
   .meta-line{ line-height:1.6; }
 
-  /* tabs: one swipeable row. 5 labels (Codex…Changelog) cannot share
+  /* tabs: one swipeable row. The labels (Codex…Changelog) cannot share
      360-412px without crushing the text, so the bar scrolls sideways
      inside itself — the page never does. The active tab is scrolled
      into view by build.js (setTab). */
@@ -123,14 +122,8 @@ select option{ background:var(--panel); color:var(--text); }
   .ess-input{ font-size:16px; }
   .shopping-stats{ flex-wrap:wrap; }
 
-  /* ---- inventory: name on its own line, details + quantity below ---- */
-  .inv-row{ flex-wrap:wrap; row-gap:4px; }
-  .inv-row .buy-name{ flex-basis:100%; }
-  .inv-row .inv-qty{ margin-left:auto; }
   .set-tab{ max-width:160px; }
   .buy-slot{ display:none; }
-  .form-input{ font-size:16px; }   /* pas de zoom auto iOS */
-  .inv-add .form-select{ font-size:16px; }
 }
 
 /* ---------- Very small phones ---------- */
@@ -165,13 +158,13 @@ select option{ background:var(--panel); color:var(--text); }
   .card-top-actions{ margin:-8px -10px 0 0; }   /* same visual edge with bigger buttons */
   .filter-chip, .talent-other-chip{ min-height:var(--target); }
   .chip-x{ width:var(--target); height:var(--target); font-size:19px; }
-  .inv-step, .talent-step{ width:var(--target); height:var(--target); }
+  .talent-step{ width:var(--target); height:var(--target); }
   .tab, .add-chip, .set-tab, .set-add, .build-reset, .reroll-btn, .random-btn,
   .soul-opt, .guide-toggle, .legend-item{ min-height:var(--target); }
-  .lvl-select, .soul-count, .form-select{ min-height:var(--target); }
+  .lvl-select, .soul-count{ min-height:var(--target); }
   .ess-chip, .soul-chip{ min-height:52px; }
   .own-check{ width:24px; height:24px; }
-  .buy-row, .inv-row{ min-height:52px; }
+  .buy-row{ min-height:52px; }
 }
 
 /* ---------- Touch devices: no sticky hover-lift after a tap ---------- */

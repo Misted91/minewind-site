@@ -465,8 +465,9 @@
 
   // ---- init ----
   function init(){
-    // the site is English-only now: drop any language saved by older versions
+    // drop data saved by removed features (language switcher, Inventory tab)
     try { localStorage.removeItem('minewind-lang'); } catch (e) {}
+    try { localStorage.removeItem('minewind-inventory'); } catch (e) {}
     document.title = tr('docTitle');
     const footerLine = document.getElementById('footer-line');
     if (footerLine) footerLine.textContent = fmt(tr('footer1'), {n: essences.length});

@@ -5,7 +5,7 @@
    displaying the current value, so no layout/JS changes are needed elsewhere).
    We only replace the ugly native option popup with a floating menu styled like
    the essence picker. On selection we set the <select> value and fire bubbling
-   `input` + `change` events, so existing build.js / inventory.js
+   `input` + `change` events, so existing build.js
    handlers keep working unchanged.
 
    Used on touch devices too: the native option popup ignores the site
@@ -17,7 +17,7 @@
 (function(){
   'use strict';
 
-  var SEL = 'select.form-select, select.lvl-select, select.soul-count, select.talent-tag-select';
+  var SEL = 'select.lvl-select, select.soul-count, select.talent-tag-select';
 
   var menu = null, curSel = null, opts = [], active = -1;
 

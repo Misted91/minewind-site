@@ -14,7 +14,6 @@ minewind-site/
 │  │  ├─ chrome.css          bouton thème, hero, onglets, en-tête commun des onglets, footer
 │  │  ├─ codex.css           onglet Codex : recherche, légende, boutons aléatoires, cartes
 │  │  ├─ build.css           onglet Équipement : sets, slots, âmes, liste d'achat
-│  │  ├─ inventory.css       onglet Inventaire : essences possédées en jeu
 │  │  ├─ talents.css         onglet Talents : planificateur Warrior/Rogue/Wizard
 │  │  ├─ changelog.css       onglet Changelog : patch notes résumés
 │  │  ├─ responsive.css      media queries + préférences de mouvement
@@ -27,7 +26,6 @@ minewind-site/
 │     ├─ build.js           logique de l'onglet Équipement (sets, slots, liste d'achat)
 │     ├─ esspicker.js       combobox autocomplete partagé (essences)
 │     ├─ selectpick.js      dropdown stylé partagé pour les <select>
-│     ├─ inventory.js       onglet Inventaire : essences possédées en jeu (localStorage)
 │     ├─ talents-data.js    données des 142 talents (captures en jeu, Origin)
 │     ├─ talents-effects.js effets quantifiés curés (résumé des stats)
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
@@ -43,9 +41,9 @@ minewind-site/
 Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
-- **CSS** : `base → chrome → codex → build → inventory → talents → responsive → changelog → cloud → server-status` (cascade).
+- **CSS** : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status` (cascade).
 - **JS** : `data` puis `strings` puis `esspicker`,
-  `selectpick`, `codex`, `build`, `inventory`, `talents-data`, `talents`,
+  `selectpick`, `codex`, `build`, `talents-data`, `talents`,
   `changelog-data`, `changelog`,
   puis le client Supabase (CDN épinglé), `cloud` (compte + sauvegarde cloud,
   clé publishable publique uniquement, RLS côté Supabase) et `server-status`

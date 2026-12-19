@@ -16,7 +16,6 @@ sert le dossier. Pas d'étape de compilation.
     via `html[data-tab]`), onglets, en-tête commun des onglets (`.view-head`), footer
   - `codex.css` : onglet Codex (recherche, légende, boutons aléatoires, cartes)
   - `build.css` : onglet Équipement (sets, slots, âmes, liste d'achat)
-  - `inventory.css` : onglet Inventaire (essences possédées en jeu)
   - `talents.css` : onglet Talents (planificateur Warrior/Rogue/Wizard)
   - `changelog.css` : onglet Changelog (patch notes)
   - `responsive.css` : media queries + reduced-motion
@@ -31,13 +30,10 @@ sert le dossier. Pas d'étape de compilation.
     Expose `window.EssPicker.filters` pour des filtres de candidats par input ;
     `build.js` y enregistre `filters.build` (essences éligibles à un slot).
   - `selectpick.js` : dropdown stylé partagé pour les `<select>` natifs
-    (`.form-select`, `.lvl-select`, `.soul-count`).
+    (`.lvl-select`, `.soul-count`, `.talent-tag-select`).
   - `codex.js` : logique onglet Codex (recherche, cartes, thème, guide).
   - `build.js` : logique onglet Équipement (sets multiples, slots, liste d'achat).
-    Gère aussi la barre d'onglets globale (Codex/Équipement/Inventaire).
-  - `inventory.js` : onglet Inventaire (essences possédées en jeu, quantités,
-    valeur estimée). Persiste `minewind-inventory` et émet `invchange`, que
-    `build.js` écoute pour le badge « dans ton inventaire » de la liste d'achat.
+    Gère aussi la barre d'onglets globale (Codex/Loadout/Talents/Changelog).
   - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard) ;
   `talents-effects.js` : effets quantifiés curés par talent pour le résumé des stats
   (les talents absents ou flagués `special` sont listés en effets spéciaux),
@@ -72,11 +68,11 @@ sert le dossier. Pas d'étape de compilation.
   rechargement navigateur. `legal.html` charge aussi `base.css` : y reporter la
   même version.
 - **Persistance** : `localStorage` (`minewind-theme`, `minewind-tab`,
-  `minewind-builds`, `minewind-inventory`, `minewind-talents`). `build.js` migre l'ancien format
+  `minewind-builds`, `minewind-talents`). `build.js` migre l'ancien format
   `minewind-build` → `minewind-builds`.
 - **Compte + sauvegarde cloud** (`cloud.js`, Supabase projet `minewind-site`,
   Paris) : connexion Discord optionnelle ; sans compte, localStorage
-  seul comme avant. Connecté, loadout/inventaire/talents/favoris/préférences
+  seul comme avant. Connecté, loadout/talents/favoris/préférences
   sont mirroités en un document JSON dans `public.user_data` (RLS par
   utilisateur). Seule la clé publishable (publique) est dans le code ; jamais
   de clé secrète. Conflit local/cloud à la première connexion = choix
@@ -92,9 +88,9 @@ sert le dossier. Pas d'étape de compilation.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → inventory → talents → responsive → changelog → cloud → server-status`.
+- CSS : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status`.
 - JS : `data → strings → esspicker → selectpick → codex →
-  build → inventory → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud → server-status`. `esspicker.js` **doit** venir avant `build.js` (qui
+  build → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud → server-status`. `esspicker.js` **doit** venir avant `build.js` (qui
   enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI

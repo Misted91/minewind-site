@@ -408,16 +408,6 @@
     </div>`;
   }
 
-  // Is this essence+tier in the in-game inventory (Inventaire tab)? Read from
-  // localStorage at render time — inventory.js dispatches 'invchange' on save.
-  function invHas(name, level){
-    try {
-      const p = JSON.parse(localStorage.getItem('minewind-inventory'));
-      return !!(p && Array.isArray(p.items) &&
-        p.items.some(it => it && norm(it.name) === norm(name) && (it.level || 1) === level && (it.qty || 1) > 0));
-    } catch(e){ return false; }
-  }
-
   function shoppingMarkup(){
     const items = [];
     SLOTS.forEach(key => {
@@ -459,7 +449,7 @@
     const rows = items.map(it => `
       <label class="buy-row${it.owned?' done':''}">
         <input type="checkbox" class="own-check" data-slot="${it.slot}" data-idx="${it.idx}"${it.owned?' checked':''}>
-        <span class="buy-name">${escapeHtml(it.name)}${!it.owned && invHas(it.name, it.level) ? ` <span class="buy-inv" title="${escapeHtml(tr('build.inInventory'))}">✓ ${escapeHtml(tr('build.inInventory'))}</span>` : ''}</span>
+        <span class="buy-name">${escapeHtml(it.name)}</span>
         <span class="buy-slot">${escapeHtml(tr('build.slots.' + it.slot))}</span>
         <span class="buy-lvl">${ROMAN[it.level-1]}</span>
         <span class="buy-price">${escapeHtml(priceText(it.raw))}</span>
@@ -659,14 +649,12 @@
 
   // ---- tabs ----
   const TAB_KEY = 'minewind-tab';
-  const invView = document.getElementById('inv-view');
   const talentsView = document.getElementById('talents-view');
   const changelogView = document.getElementById('changelog-view');
   let built = false;
   function setTab(tab){
     codexView.hidden = tab !== 'codex';
     buildView.hidden = tab !== 'build';
-    if (invView) invView.hidden = tab !== 'inv';
     if (talentsView) talentsView.hidden = tab !== 'talents';
     if (changelogView) changelogView.hidden = tab !== 'changelog';
     tabs.querySelectorAll('.tab').forEach(b => {
@@ -708,11 +696,7 @@
   const imported = importFromHash();
   const savedTab = localStorage.getItem(TAB_KEY);
   const talentsLink = /[#&]t=/.test(location.hash || '');
-  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'inv' || savedTab === 'talents' || savedTab === 'changelog') ? savedTab : 'codex');
+  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'talents' || savedTab === 'changelog') ? savedTab : 'codex');
 
-  // refresh the "in your inventory" badges when the Inventaire tab changes
-  document.addEventListener('invchange', () => {
-    if (built && !buildView.hidden) renderBuild();
-  });
 
 })();

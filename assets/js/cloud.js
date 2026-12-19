@@ -1,6 +1,6 @@
 /* ==========================================================================
    cloud.js — optional account sign-in (Discord via Supabase) and
-   cloud save of loadout, inventory, talents, favorites and preferences.
+   cloud save of loadout, talents, favorites and preferences.
 
    Without an account the site behaves exactly as before (localStorage).
    Signed in, the whole local state is mirrored as one JSON document in
@@ -19,7 +19,6 @@
   // localStorage keys mirrored to the cloud, mapped to document fields.
   var SYNCED = [
     { key: 'minewind-builds',        field: 'loadout',   json: true },
-    { key: 'minewind-inventory',     field: 'inventory', json: true },
     { key: 'minewind-talents',       field: 'talents',   json: true },
     { key: 'minewind-favorites',     field: 'favorites', json: true },
     { key: 'minewind-theme',         field: 'theme',     json: false },
@@ -87,7 +86,6 @@
         });
       });
     }
-    var invEmpty = !(doc.inventory && Array.isArray(doc.inventory.items) && doc.inventory.items.length);
     var talentsEmpty = true;
     if (doc.talents && typeof doc.talents === 'object') {
       talentsEmpty = Object.keys(doc.talents).every(function (cls) {
@@ -98,7 +96,7 @@
       });
     }
     var favEmpty = !(Array.isArray(doc.favorites) && doc.favorites.length);
-    return loadoutEmpty && invEmpty && talentsEmpty && favEmpty;
+    return loadoutEmpty && talentsEmpty && favEmpty;
   }
   function readMeta() {
     try { return JSON.parse(lsGet(META_KEY)) || {}; } catch (e) { return {}; }
@@ -247,7 +245,7 @@
     openModal(function (modal, close) {
       modal.appendChild(el('h2', null, 'Sign in'));
       modal.appendChild(el('p', null,
-        'Save your loadout, inventory and talents to your account and find them on any device. Without an account, everything stays on this device as today.'));
+        'Save your loadout and talents to your account and find them on any device. Without an account, everything stays on this device as today.'));
       var errBox = el('div', 'cloud-error');
       errBox.setAttribute('role', 'alert');
       errBox.hidden = true;

@@ -71,7 +71,6 @@ window.__STRINGS__ = {
     share: 'Share',
     shareCopied: 'Link copied!',
     estCost: 'Estimated remaining cost (approximate, in stacks)',
-    inInventory: 'In your inventory',
     setEffect: 'Set effect (stacked across the loadout)',
     setName: 'Set name',
     soulCount: 'Number of souls',
@@ -94,19 +93,6 @@ window.__STRINGS__ = {
     resetConfirm: 'Reset your entire loadout? This cannot be undone.',
     level: 'Lvl',
     slots: { helmet: 'Helmet / Head', chestplate: 'Chestplate', leggings: 'Leggings', boots: 'Boots', offhand: 'Offhand' }
-  },
-  inv: {
-    heading: 'My inventory',
-    intro: 'Track the essences you own in game. Saved automatically on this device.',
-    searchEssence: 'Add an essence…',
-    add: 'Add',
-    empty: 'No essences yet. Add the ones you own in game.',
-    count: 'essences',
-    estValue: 'Estimated value (approximate, in stacks)',
-    remove: 'Remove',
-    essenceLabel: 'Essence',
-    qtyDec: 'Decrease quantity',
-    qtyInc: 'Increase quantity'
   },
   talents: {
     heading: 'Talent planner',

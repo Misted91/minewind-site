@@ -75,17 +75,19 @@ h1.title{
   color: var(--text-dim);
   margin-top:12px;
 }
-.meta-line a{ color: var(--text-dim); text-decoration:none; border-bottom:1px solid var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
-.meta-line a:hover{ color: var(--accent-text); border-color: var(--accent-line); }
+.meta-line a{ display:inline-flex; align-items:center; min-height:var(--target); padding:0 6px; color: var(--text-dim); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
+.meta-line a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-line); }
 
-/* Compact hero on the tool tabs (Équipement / Inventaire / Trade / Modération):
-   the tagline only describes the Codex, and the tools should start higher.
+/* Slim hero on the tool tabs (Loadout / Inventory / Changelog; Talents hides
+   it entirely): the repeated title only describes the Codex, so just the meta
+   line (essence count, price date, trade discord link) stays, on one line,
+   and the tool content starts higher. Codex keeps the full hero.
    <html data-tab> is set before paint (index.html) and kept in sync by build.js. */
-html[data-tab]:not([data-tab="codex"]) header.hero{ margin: 6px 0 26px; }
+html[data-tab]:not([data-tab="codex"]) header.hero{ margin: 0 0 10px; }
 html[data-tab]:not([data-tab="codex"]) .hero-emblem,
 html[data-tab]:not([data-tab="codex"]) .eyebrow,
-html[data-tab]:not([data-tab="codex"]) .subtitle{ display:none; }
-html[data-tab]:not([data-tab="codex"]) h1.title{ font-size: clamp(26px, 3.4vw, 32px); margin-bottom:8px; }
+html[data-tab]:not([data-tab="codex"]) .subtitle,
+html[data-tab]:not([data-tab="codex"]) h1.title{ display:none; }
 html[data-tab]:not([data-tab="codex"]) .meta-line{ margin-top:0; }
 /* don't flash the Codex while the saved tab is being restored */
 html[data-tab]:not([data-tab="codex"]) #codex-view{ display:none; }
@@ -169,5 +171,5 @@ footer::before{
   height:1px;
   background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
 }
-footer a{ color: var(--text-dim); text-decoration:none; border-bottom:1px solid var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
-footer a:hover{ color: var(--accent-text); border-color: var(--accent-line); }
+footer a{ display:inline-flex; align-items:center; min-height:var(--target); padding:0 6px; color: var(--text-dim); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
+footer a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-line); }

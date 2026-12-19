@@ -93,8 +93,13 @@
       if (TIER_STACKS[code] != null) value += TIER_STACKS[code] * it.qty;
       else if (code) undetermined = true;
     });
+    // unpriced tiers (TBD / bidding wars) are excluded from the total and named,
+    // never shown as a bare "≈ 0s +"
+    const valueText = value > 0
+      ? `≈ ${Math.round(value*10)/10}s${undetermined ? ' + ' + tr('unpriced') : ''}`
+      : tr('unpricedOnly');
     const valueLabel = items.length
-      ? `<span class="stat-cost" title="${escapeHtml(tr('inv.estValue'))}">≈ ${Math.round(value*10)/10}s${undetermined ? ' +' : ''}</span>`
+      ? `<span class="stat-cost" title="${escapeHtml(tr('inv.estValue'))}">${escapeHtml(valueText)}</span>`
       : '';
 
     const rows = items.map((it, i) => {
@@ -120,7 +125,7 @@
           <p class="view-intro">${escapeHtml(tr('inv.intro'))}</p>
         </div>
         ${items.length ? `<div class="view-head-aside inv-stats">
-          <span class="stat-own">${totalQty} ${escapeHtml(tr('inv.count'))}</span>
+          <span class="stat-own">${totalQty} ${escapeHtml(tr(totalQty === 1 ? 'essenceWord' : 'inv.count'))}</span>
           ${valueLabel}
         </div>` : ''}
       </div>

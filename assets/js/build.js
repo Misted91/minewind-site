@@ -446,8 +446,11 @@
       if (TIER_STACKS[code] != null) cost += TIER_STACKS[code];
       else if (code) undetermined = true;
     });
+    const costText = cost > 0
+      ? `≈ ${Math.round(cost*10)/10}s${undetermined ? ' + ' + tr('unpriced') : ''}`
+      : tr('unpricedOnly');
     const costLabel = remaining
-      ? `<span class="stat-cost" title="${escapeHtml(tr('build.estCost'))}">≈ ${Math.round(cost*10)/10}s${undetermined ? ' +' : ''}</span>`
+      ? `<span class="stat-cost" title="${escapeHtml(tr('build.estCost'))}">${escapeHtml(costText)}</span>`
       : '';
 
     // remaining first, then owned

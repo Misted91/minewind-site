@@ -328,7 +328,7 @@
   background: var(--panel);
   border:1px solid var(--border-strong);
   border-radius:999px;
-  min-height:40px;
+  min-height:var(--target);
   padding:6px 14px;
   cursor:pointer;
   transition: all 0.14s ease;

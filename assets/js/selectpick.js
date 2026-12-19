@@ -17,7 +17,7 @@
 (function(){
   'use strict';
 
-  var SEL = 'select.lvl-select, select.soul-count, select.talent-tag-select';
+  var SEL = 'select.lvl-select, select.soul-count, select.talent-tag-select, select.trade-select';
 
   var menu = null, curSel = null, opts = [], active = -1;
 

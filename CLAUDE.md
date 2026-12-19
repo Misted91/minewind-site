@@ -21,6 +21,7 @@ sert le dossier. Pas d'étape de compilation.
   - `responsive.css` : media queries + reduced-motion
   - `cloud.css` : barre compte / indicateur cloud (en flux, au-dessus du hero)
   - `server-status.css` : pastille de statut serveur dans la barre d'en-tête
+  - `trade.css` : onglet Trade (annonces d'essences entre joueurs)
 - `assets/js/`
   - `data.js` : données des essences. **Généré** — ne pas éditer à la main.
   - `strings.js` : chaînes d'UI en anglais (site anglais uniquement, décision
@@ -33,7 +34,7 @@ sert le dossier. Pas d'étape de compilation.
     (`.lvl-select`, `.soul-count`, `.talent-tag-select`).
   - `codex.js` : logique onglet Codex (recherche, cartes, thème, guide).
   - `build.js` : logique onglet Équipement (sets multiples, slots, liste d'achat).
-    Gère aussi la barre d'onglets globale (Codex/Loadout/Talents/Changelog).
+    Gère aussi la barre d'onglets globale (Codex/Loadout/Trade/Talents/Changelog).
   - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard) ;
   `talents-effects.js` : effets quantifiés curés par talent pour le résumé des stats
   (les talents absents ou flagués `special` sont listés en effets spéciaux),
@@ -77,6 +78,17 @@ sert le dossier. Pas d'étape de compilation.
   utilisateur). Seule la clé publishable (publique) est dans le code ; jamais
   de clé secrète. Conflit local/cloud à la première connexion = choix
   explicite de l'utilisateur, jamais d'écrasement silencieux.
+- **Trade** (`trade.js`, réintroduit le 2026-12-19 à la demande d'Aurélien,
+  sur Supabase — pas l'ancien Firebase supprimé) : annonces d'essences
+  uniquement dans `public.listings` (schéma, RLS, grants et trigger limite
+  10 annonces actives dans `docs/supabase-trade.sql`). Lecture publique des
+  annonces actives non expirées ; publication réservée aux connectés Discord,
+  pseudo vendeur pris du compte (jamais saisi), prix en souls, durée
+  24 h / 3 j / 7 j, retrait et prolongation par le propriétaire seul.
+  Aucun paiement sur le site : contact Discord, échange en jeu. Les annonces
+  référencent les essences par index dans `data.js` (append-only, ne jamais
+  réordonner). `cloud.js` expose `getClient/getUser/openSignIn` et émet
+  l'événement `minewind-auth` pour `trade.js`.
 - **Statut serveur** (`server-status.js`) : pastille dans la barre d'en-tête
   (à côté de Sign in) via l'API publique `api.mcsrvstat.us/3/minewind.com`
   (gratuite, sans clé, cache ~1 min → refresh 60 s max + retour d'onglet
@@ -88,9 +100,9 @@ sert le dossier. Pas d'étape de compilation.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status`.
+- CSS : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status → trade`.
 - JS : `data → strings → esspicker → selectpick → codex →
-  build → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud → server-status`. `esspicker.js` **doit** venir avant `build.js` (qui
+  build → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud → trade → server-status`. `esspicker.js` **doit** venir avant `build.js` (qui
   enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI

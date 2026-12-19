@@ -1,0 +1,537 @@
+/* ==========================================================================
+   trade.js — essence listings (Supabase public.listings).
+
+   Anyone can browse active, unexpired listings. Publishing requires the
+   Discord account from cloud.js; the seller name shown is taken from that
+   account, never typed freely. No payment happens on the site: buyers copy
+   the seller's Discord name and the exchange happens in game.
+
+   Security lives in Supabase (RLS + grants + a 10-active-listings trigger,
+   see docs/supabase-trade.sql). The publishable key in cloud.js is public
+   by design. All seller-controlled text is rendered with textContent.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var MAX_ACTIVE = 10;
+  var DURATIONS = [
+    { hours: 24, label: '24 hours' },
+    { hours: 72, label: '3 days' },
+    { hours: 168, label: '7 days' }
+  ];
+  var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
+
+  var root = document.getElementById('trade-inner');
+  if (!root) return;
+
+  var listings = [];      // public active listings
+  var mine = [];          // signed-in user's listings, expired included
+  var loaded = false;
+  var loadError = null;
+  var mineOnly = false;
+  var search = '';
+  var sort = 'newest';
+  var busy = false;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function essences() {
+    var d = window.__MINEWIND_DATA__;
+    return (d && d.essences) || [];
+  }
+  function essenceAt(index) { return essences()[index] || null; }
+  function maxLevel(essence) {
+    if (!essence) return 1;
+    var cap = parseInt(essence.cap, 10);
+    if (cap >= 1 && cap <= 5) return cap;
+    var m = /(\d+)\s*-\s*(\d+)/.exec(essence.levelsRange || '');
+    if (m) return Math.min(5, parseInt(m[2], 10) || 1);
+    return 1;
+  }
+  function sellable(essence) {
+    // A few Codex entries only exist pre-applied to an item ("(no ess form)"):
+    // they cannot be sold as an essence, so keep them out of the picker.
+    return essence && !/no ess form/i.test((essence.prices || [])[0] || '');
+  }
+  function cloud() { return window.MinewindCloud || null; }
+  function client() { var c = cloud(); return c && c.getClient ? c.getClient() : null; }
+  function user() { var c = cloud(); return c && c.getUser ? c.getUser() : null; }
+  function sellerName(u) {
+    var meta = (u && u.user_metadata) || {};
+    return meta.user_name || meta.name || meta.full_name || 'Discord user';
+  }
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  }
+  function timeLeft(expiresAt) {
+    var ms = new Date(expiresAt).getTime() - Date.now();
+    if (!(ms > 0)) return 'Expired';
+    var minutes = Math.floor(ms / 60000);
+    if (minutes < 60) return minutes <= 1 ? 'Expires in 1 min' : 'Expires in ' + minutes + ' min';
+    var hours = Math.floor(minutes / 60);
+    if (hours < 48) return hours === 1 ? 'Expires in 1 hour' : 'Expires in ' + hours + ' hours';
+    var days = Math.floor(hours / 24);
+    return days === 1 ? 'Expires in 1 day' : 'Expires in ' + days + ' days';
+  }
+  function isNew(createdAt) {
+    return Date.now() - new Date(createdAt).getTime() < 24 * 3600 * 1000;
+  }
+  function activeMine() {
+    var now = Date.now();
+    return mine.filter(function (l) {
+      return l.status === 'active' && new Date(l.expires_at).getTime() > now;
+    });
+  }
+
+  // ---- data ----
+  function fetchListings() {
+    var c = client();
+    if (!c) {
+      loaded = true;
+      loadError = 'Trade is unavailable right now. Try again in a moment.';
+      render();
+      return Promise.resolve();
+    }
+    var nowIso = new Date().toISOString();
+    var publicQuery = c.from('listings').select('*')
+      .eq('status', 'active').gt('expires_at', nowIso)
+      .order('created_at', { ascending: false }).limit(200);
+    var u = user();
+    var mineQuery = u
+      ? c.from('listings').select('*').eq('user_id', u.id)
+          .order('created_at', { ascending: false }).limit(50)
+      : Promise.resolve({ data: [], error: null });
+    return Promise.all([publicQuery, mineQuery]).then(function (results) {
+      var pub = results[0], own = results[1];
+      if (pub.error) throw pub.error;
+      listings = pub.data || [];
+      mine = (own && !own.error && own.data) || [];
+      loaded = true;
+      loadError = null;
+      render();
+    }).catch(function () {
+      loaded = true;
+      loadError = 'Trade is unavailable right now. Try again in a moment.';
+      render();
+    });
+  }
+
+  // ---- rendering ----
+  var listEl = null, statusEl = null, formErrorEl = null;
+
+  function visibleListings() {
+    var source = mineOnly ? mine.slice() : listings.slice();
+    var q = norm(search);
+    if (q) {
+      source = source.filter(function (l) {
+        var e = essenceAt(l.essence_index);
+        if (!e) return false;
+        return norm(e.name).indexOf(q) >= 0 ||
+          (e.aliases || []).some(function (a) { return norm(a).indexOf(q) >= 0; });
+      });
+    }
+    if (sort === 'price-asc') source.sort(function (a, b) { return a.price_souls - b.price_souls; });
+    else if (sort === 'price-desc') source.sort(function (a, b) { return b.price_souls - a.price_souls; });
+    else source.sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+    return source;
+  }
+
+  function copyName(name, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(name).then(done).catch(function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = el('textarea');
+      ta.value = name;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function listingCard(l) {
+    var e = essenceAt(l.essence_index);
+    var card = el('article', 'trade-card');
+    var expired = new Date(l.expires_at).getTime() <= Date.now();
+    if (expired) card.classList.add('is-expired');
+
+    var head = el('div', 'trade-card-head');
+    var title = el('h3', 'trade-card-title',
+      (e ? e.name : 'Unknown essence') + ' ' + (ROMAN[l.essence_level] || l.essence_level));
+    head.appendChild(title);
+    if (!expired && isNew(l.created_at)) head.appendChild(el('span', 'trade-badge', 'New'));
+    if (expired) head.appendChild(el('span', 'trade-badge trade-badge-expired', 'Expired'));
+    card.appendChild(head);
+
+    if (e) {
+      card.appendChild(el('p', 'trade-card-meta',
+        (e.section || '').replace(/ Key Essences?$/i, '') +
+        (e.type ? ' · ' + e.type.replace(',', ' / ') : '')));
+    }
+
+    var priceRow = el('div', 'trade-price-row');
+    priceRow.appendChild(el('span', 'trade-price', l.price_souls + (l.price_souls === 1 ? ' soul' : ' souls')));
+    priceRow.appendChild(el('span', 'trade-time', timeLeft(l.expires_at)));
+    card.appendChild(priceRow);
+
+    var sellerRow = el('div', 'trade-seller-row');
+    sellerRow.appendChild(el('span', 'trade-seller', 'Seller: ' + l.seller_name));
+    var copy = el('button', 'trade-btn trade-btn-small', 'Copy Discord name');
+    copy.type = 'button';
+    copy.addEventListener('click', function () { copyName(l.seller_name, copy); });
+    sellerRow.appendChild(copy);
+    card.appendChild(sellerRow);
+
+    var u = user();
+    if (mineOnly && u && l.user_id === u.id) {
+      var actions = el('div', 'trade-actions');
+      var extendSelect = el('select', 'trade-select trade-extend-select');
+      extendSelect.setAttribute('aria-label', 'Extend listing duration');
+      DURATIONS.forEach(function (d) {
+        var opt = el('option', null, d.label);
+        opt.value = String(d.hours);
+        extendSelect.appendChild(opt);
+      });
+      var extend = el('button', 'trade-btn', 'Extend');
+      extend.type = 'button';
+      extend.addEventListener('click', function () {
+        extendListing(l, parseInt(extendSelect.value, 10));
+      });
+      var remove = el('button', 'trade-btn trade-btn-danger', 'Remove');
+      remove.type = 'button';
+      remove.addEventListener('click', function () { removeListing(l); });
+      actions.appendChild(extendSelect);
+      actions.appendChild(extend);
+      actions.appendChild(remove);
+      card.appendChild(actions);
+    }
+    return card;
+  }
+
+  function renderList() {
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    if (!loaded) {
+      listEl.appendChild(el('p', 'trade-empty', 'Loading listings…'));
+      return;
+    }
+    if (loadError) {
+      var box = el('div', 'trade-empty');
+      box.appendChild(el('p', null, loadError));
+      var retry = el('button', 'trade-btn', 'Try again');
+      retry.type = 'button';
+      retry.addEventListener('click', function () { loaded = false; renderList(); fetchListings(); });
+      box.appendChild(retry);
+      listEl.appendChild(box);
+      return;
+    }
+    var visible = visibleListings();
+    if (statusEl) {
+      statusEl.textContent = mineOnly
+        ? visible.length + (visible.length === 1 ? ' of your listings' : ' of your listings')
+        : visible.length + (visible.length === 1 ? ' active listing' : ' active listings');
+    }
+    if (!visible.length) {
+      var empty = el('div', 'trade-empty');
+      empty.appendChild(el('p', null, mineOnly
+        ? 'You have no listings yet. Publish your first essence above.'
+        : (search
+            ? 'No active listing matches your search.'
+            : 'No essence for sale yet. Be the first to publish one.')));
+      listEl.appendChild(empty);
+      return;
+    }
+    var grid = el('div', 'trade-grid');
+    visible.forEach(function (l) { grid.appendChild(listingCard(l)); });
+    listEl.appendChild(grid);
+  }
+
+  function field(labelText, control) {
+    var wrap = el('label', 'trade-field');
+    wrap.appendChild(el('span', 'trade-field-label', labelText));
+    wrap.appendChild(control);
+    return wrap;
+  }
+
+  function showFormError(text) {
+    if (!formErrorEl) return;
+    formErrorEl.textContent = text || '';
+    formErrorEl.hidden = !text;
+    if (text) formErrorEl.scrollIntoView({ block: 'nearest' });
+  }
+
+  function publishForm() {
+    var u = user();
+    var panel = el('section', 'trade-publish');
+    panel.appendChild(el('h3', 'trade-publish-title', 'Sell an essence'));
+    if (!u) {
+      panel.appendChild(el('p', 'trade-publish-text',
+        'Sign in with Discord to publish a listing. Your Discord name is shown to buyers so they can contact you; the exchange itself happens in game.'));
+      var signIn = el('button', 'trade-btn trade-btn-primary', 'Sign in with Discord');
+      signIn.type = 'button';
+      signIn.addEventListener('click', function () {
+        var c = cloud();
+        if (c && c.openSignIn) c.openSignIn();
+      });
+      panel.appendChild(signIn);
+      return panel;
+    }
+
+    panel.appendChild(el('p', 'trade-publish-text',
+      'Published as ' + sellerName(u) + '. Maximum ' + MAX_ACTIVE +
+      ' active listings. No payment on this site — buyers contact you on Discord and you trade in game.'));
+
+    formErrorEl = el('div', 'trade-form-error');
+    formErrorEl.setAttribute('role', 'alert');
+    formErrorEl.hidden = true;
+    panel.appendChild(formErrorEl);
+
+    var essenceInput = el('input', 'trade-input');
+    essenceInput.type = 'text';
+    essenceInput.placeholder = 'Search an essence…';
+    essenceInput.setAttribute('data-esspick', '');
+    essenceInput.setAttribute('data-esspick-filter', 'trade');
+    essenceInput.setAttribute('autocomplete', 'off');
+    essenceInput.setAttribute('spellcheck', 'false');
+    essenceInput.setAttribute('aria-label', 'Essence to sell');
+
+    var levelSelect = el('select', 'trade-select');
+    levelSelect.setAttribute('aria-label', 'Essence level');
+    function refreshLevels() {
+      var e = essences().find(function (x) { return norm(x.name) === norm(essenceInput.value); });
+      var max = maxLevel(e);
+      var current = parseInt(levelSelect.value, 10) || 1;
+      levelSelect.innerHTML = '';
+      for (var i = 1; i <= max; i++) {
+        var opt = el('option', null, 'Level ' + ROMAN[i]);
+        opt.value = String(i);
+        levelSelect.appendChild(opt);
+      }
+      levelSelect.value = String(Math.min(current, max));
+    }
+    essenceInput.addEventListener('input', refreshLevels);
+    essenceInput.addEventListener('change', refreshLevels);
+    refreshLevels();
+
+    var priceInput = el('input', 'trade-input');
+    priceInput.type = 'number';
+    priceInput.min = '1';
+    priceInput.step = '1';
+    priceInput.inputMode = 'numeric';
+    priceInput.placeholder = 'e.g. 5';
+    priceInput.setAttribute('aria-label', 'Price in souls');
+
+    var durationSelect = el('select', 'trade-select');
+    durationSelect.setAttribute('aria-label', 'Listing duration');
+    DURATIONS.forEach(function (d) {
+      var opt = el('option', null, d.label);
+      opt.value = String(d.hours);
+      durationSelect.appendChild(opt);
+    });
+    durationSelect.value = '72';
+
+    var grid = el('div', 'trade-form-grid');
+    grid.appendChild(field('Essence', essenceInput));
+    grid.appendChild(field('Level', levelSelect));
+    grid.appendChild(field('Price (souls)', priceInput));
+    grid.appendChild(field('Duration', durationSelect));
+    panel.appendChild(grid);
+
+    var submit = el('button', 'trade-btn trade-btn-primary trade-submit', 'Publish listing');
+    submit.type = 'button';
+    submit.addEventListener('click', function () {
+      publish({
+        essenceName: essenceInput.value,
+        level: parseInt(levelSelect.value, 10),
+        price: priceInput.value,
+        hours: parseInt(durationSelect.value, 10)
+      }, submit);
+    });
+    panel.appendChild(submit);
+    return panel;
+  }
+
+  function render() {
+    root.innerHTML = '';
+
+    var head = el('div', 'view-head');
+    var main = el('div', 'view-head-main');
+    main.appendChild(el('h2', 'view-title', 'Trade'));
+    main.appendChild(el('p', 'view-intro',
+      'Essences for sale by other players. Prices are in souls; contact the seller on Discord and trade in game.'));
+    head.appendChild(main);
+    root.appendChild(head);
+
+    root.appendChild(publishForm());
+
+    var toolbar = el('div', 'trade-toolbar');
+    var searchInput = el('input', 'trade-input trade-search');
+    searchInput.type = 'search';
+    searchInput.placeholder = 'Search listings…';
+    searchInput.value = search;
+    searchInput.setAttribute('aria-label', 'Search listings by essence');
+    searchInput.addEventListener('input', function () {
+      search = searchInput.value;
+      renderList();
+    });
+    toolbar.appendChild(searchInput);
+
+    var sortSelect = el('select', 'trade-select trade-sort');
+    sortSelect.setAttribute('aria-label', 'Sort listings');
+    [['newest', 'Newest first'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low']]
+      .forEach(function (pair) {
+        var opt = el('option', null, pair[1]);
+        opt.value = pair[0];
+        sortSelect.appendChild(opt);
+      });
+    sortSelect.value = sort;
+    sortSelect.addEventListener('change', function () {
+      sort = sortSelect.value;
+      renderList();
+    });
+    toolbar.appendChild(sortSelect);
+
+    if (user()) {
+      var mineBtn = el('button', 'trade-btn' + (mineOnly ? ' trade-btn-primary' : ''), 'My listings');
+      mineBtn.type = 'button';
+      mineBtn.setAttribute('aria-pressed', mineOnly ? 'true' : 'false');
+      mineBtn.addEventListener('click', function () {
+        mineOnly = !mineOnly;
+        render();
+      });
+      toolbar.appendChild(mineBtn);
+    } else if (mineOnly) {
+      mineOnly = false;
+    }
+    root.appendChild(toolbar);
+
+    statusEl = el('p', 'trade-status');
+    statusEl.setAttribute('aria-live', 'polite');
+    root.appendChild(statusEl);
+
+    listEl = el('div', 'trade-list');
+    root.appendChild(listEl);
+    renderList();
+  }
+
+  // ---- actions ----
+  function publish(values, submitBtn) {
+    if (busy) return;
+    showFormError('');
+    var u = user();
+    if (!u) { showFormError('Sign in with Discord before publishing.'); return; }
+    var index = essences().findIndex(function (e) { return norm(e.name) === norm(values.essenceName); });
+    var essence = index >= 0 ? essences()[index] : null;
+    if (!essence || !sellable(essence)) {
+      showFormError('Choose an essence from the suggestions.');
+      return;
+    }
+    if (!(values.level >= 1 && values.level <= maxLevel(essence))) {
+      showFormError(essence.name + ' goes up to level ' + ROMAN[maxLevel(essence)] + '.');
+      return;
+    }
+    var price = Number(values.price);
+    if (!Number.isInteger(price) || price <= 0) {
+      showFormError('Price must be a whole number of souls, at least 1.');
+      return;
+    }
+    if (activeMine().length >= MAX_ACTIVE) {
+      showFormError('You already have ' + MAX_ACTIVE + ' active listings. Remove one before publishing another.');
+      return;
+    }
+    var c = client();
+    if (!c) { showFormError('Trade is unavailable right now. Try again in a moment.'); return; }
+
+    busy = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Publishing…';
+    c.from('listings').insert({
+      user_id: u.id,
+      seller_name: sellerName(u),
+      essence_index: index,
+      essence_level: values.level,
+      price_souls: price,
+      expires_at: new Date(Date.now() + values.hours * 3600 * 1000).toISOString()
+    }).then(function (res) {
+      busy = false;
+      if (res.error) throw res.error;
+      mineOnly = false;
+      return fetchListings();
+    }).catch(function (err) {
+      busy = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Publish listing';
+      var msg = (err && err.message) || '';
+      showFormError(/limit/i.test(msg)
+        ? 'You already have ' + MAX_ACTIVE + ' active listings. Remove one before publishing another.'
+        : 'Publishing failed. Check your connection and try again.');
+    });
+  }
+
+  function extendListing(l, hours) {
+    if (busy) return;
+    var c = client(), u = user();
+    if (!c || !u) return;
+    busy = true;
+    c.from('listings')
+      .update({ expires_at: new Date(Date.now() + hours * 3600 * 1000).toISOString(), status: 'active' })
+      .eq('id', l.id).eq('user_id', u.id)
+      .then(function (res) {
+        busy = false;
+        if (res.error) throw res.error;
+        return fetchListings();
+      })
+      .catch(function () { busy = false; fetchListings(); });
+  }
+
+  function removeListing(l) {
+    if (busy) return;
+    var c = client(), u = user();
+    if (!c || !u) return;
+    busy = true;
+    c.from('listings').delete().eq('id', l.id).eq('user_id', u.id)
+      .then(function (res) {
+        busy = false;
+        if (res.error) throw res.error;
+        return fetchListings();
+      })
+      .catch(function () { busy = false; fetchListings(); });
+  }
+
+  // essence picker candidates: sellable essences only
+  if (window.EssPicker) {
+    window.EssPicker.filters.trade = function (essence) { return sellable(essence); };
+  }
+
+  document.addEventListener('tabchange', function (ev) {
+    if (ev.detail === 'trade') fetchListings();
+  });
+  document.addEventListener('minewind-auth', function () {
+    mineOnly = false;
+    render();
+    fetchListings();
+  });
+
+  render();
+  fetchListings();
+
+  // exposed for tests
+  window.MinewindTrade = {
+    _state: function () {
+      return { listings: listings.length, mine: mine.length, loaded: loaded, error: loadError };
+    },
+    refresh: fetchListings
+  };
+})();

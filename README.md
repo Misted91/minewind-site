@@ -32,6 +32,7 @@ minewind-site/
 │     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
 │     ├─ changelog.js       onglet Changelog (liste + recherche)
 │     ├─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
+│     ├─ trade.js           annonces Trade (Supabase public.listings)
 │     └─ server-status.js   statut serveur Minewind via api.mcsrvstat.us (60 s)
 └─ csv/                     sources brutes (prix, alias, descriptions) ayant servi à data.js
 ```
@@ -41,12 +42,16 @@ minewind-site/
 Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
-- **CSS** : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status` (cascade).
+- **CSS** : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status → trade` (cascade).
 - **JS** : `data` puis `strings` puis `esspicker`,
   `selectpick`, `codex`, `build`, `talents-data`, `talents`,
   `changelog-data`, `changelog`,
   puis le client Supabase (CDN épinglé), `cloud` (compte + sauvegarde cloud,
-  clé publishable publique uniquement, RLS côté Supabase) et `server-status`
+  clé publishable publique uniquement, RLS côté Supabase), `trade`
+  (annonces d'essences : lecture publique, publication réservée aux comptes
+  Discord, expiration 24 h / 3 j / 7 j, max 10 annonces actives par joueur,
+  aucun paiement sur le site ; schéma et policies dans
+  `docs/supabase-trade.sql`) et `server-status`
   (pastille joueurs en ligne / maintenance / hors ligne dans l'en-tête, via
   l'API publique mcsrvstat.us, rafraîchie toutes les 60 s ; aucune donnée
   personnelle envoyée).

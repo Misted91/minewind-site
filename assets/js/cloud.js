@@ -299,6 +299,12 @@
     });
   }
 
+  function notifyAuth() {
+    document.dispatchEvent(new CustomEvent('minewind-auth', {
+      detail: { signedIn: !!user }
+    }));
+  }
+
   function renderBar() {
     if (!barEl) return;
     barEl.innerHTML = '';
@@ -310,6 +316,7 @@
       signIn.type = 'button';
       signIn.addEventListener('click', openSignIn);
       barEl.appendChild(signIn);
+      notifyAuth();
       return;
     }
     var meta = user.user_metadata || {};
@@ -332,6 +339,7 @@
       });
     });
     barEl.appendChild(btn);
+    notifyAuth();
   }
 
   // OAuth failures come back in the URL hash (e.g. provider not enabled yet)
@@ -418,6 +426,9 @@
 
   // exposed for tests
   window.MinewindCloud = {
+    getClient: function () { return client; },
+    getUser: function () { return user; },
+    openSignIn: function () { if (client) openSignIn(); },
     collectLocal: collectLocal,
     applyCloud: applyCloud,
     isEmptyDoc: isEmptyDoc,

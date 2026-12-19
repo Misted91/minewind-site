@@ -651,12 +651,14 @@
   const TAB_KEY = 'minewind-tab';
   const talentsView = document.getElementById('talents-view');
   const changelogView = document.getElementById('changelog-view');
+  const tradeView = document.getElementById('trade-view');
   let built = false;
   function setTab(tab){
     codexView.hidden = tab !== 'codex';
     buildView.hidden = tab !== 'build';
     if (talentsView) talentsView.hidden = tab !== 'talents';
     if (changelogView) changelogView.hidden = tab !== 'changelog';
+    if (tradeView) tradeView.hidden = tab !== 'trade';
     tabs.querySelectorAll('.tab').forEach(b => {
       const on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('active', on);
@@ -696,7 +698,7 @@
   const imported = importFromHash();
   const savedTab = localStorage.getItem(TAB_KEY);
   const talentsLink = /[#&]t=/.test(location.hash || '');
-  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'talents' || savedTab === 'changelog') ? savedTab : 'codex');
+  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'trade' || savedTab === 'talents' || savedTab === 'changelog') ? savedTab : 'codex');
 
 
 })();

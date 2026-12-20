@@ -4,8 +4,27 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-18',
+  updated: '2026-12-20',
   entries: [
+    {
+      id: '2026-12-19-26-3-update-and-fixes',
+      date: '2026-12-19',
+      title: '26.3 update & fixes',
+      summary: 'Updated to 26.3 with Mace and Spear masteries, 150 new infinity blocks, and a long list of fixes.',
+      points: [
+        'Updated to 26.3. Mace and Spear masteries added; Midas releases can now drop spears and maces, with maces dropping half as often as before.',
+        'Added 150 new infinity blocks.',
+        'Spell cooldowns now only affect items with the same spell, not every item of that type.',
+        'Claims: riding, leashing and unleashing animals now need Public Ranch, like naming and killing them.',
+        'Anticheat now handles the new movement: wind charges, Wind Burst, breezes, spear charges, happy ghasts, boats on blue ice and crossing cobwebs with Weaving.',
+        'Monster Waves: the sidebar now shows your damage, which is what rewards are based on. Votes no longer give "Shulker of" boxes.',
+        'Spears can now be sharpened (they now press the sharpening anvil buttons); infinity blocks placed from a distance give building XP; ItemGuard keeps guarded items off shelves.',
+        'Web Slinger web replaces snow and grass where the snowball lands; Eye of Zeus no longer strikes players in water; Knockback Immunity no longer stops your own Wind Burst; one-shot protection no longer holds back a fast, fully charged follow-up crit.',
+        'Swift Sneak now rolls on leggings instead of boots; Wing Eater rolls a soul like the other Midas weapons; Dead Recycling also raises zombies and skeletons killed with arrows or thrown potions; Chorus Fruit Lover takes you where you look, through walls, up to 24 blocks away.',
+        'Less lag: fixed long freezes from nether portal trips, map walls and the first spell explosion after a restart.',
+        'Fixes: labyrinth event trapping everyone in walls, spell explosions (e.g. Dragon Leap) hurting their caster since 26.3, /party leaving fights instantly, Riftwalker/blinks entering claims with spells off, losing extra hearts when switching servers, Bunny Hop stacking Speed up to X through relogs, Dragon Leap stopping until gear was re-equipped, Wind Step triggering on fences/walls/flower pots/snow, elytra take-off while holding Invisibility Cloak, Spell Dodge / Nimble / Ender Displacement dodging your own spells, arrows and pearls, Metabolic Enchantment vs Turtle Master and other capped potions, new event keys not stacking, punching with a bow training Bow mastery, overhead chat losing color after the first line, Implosion pulling players with PvP off, Bloodlust aura not showing, Parrot Form negating damage on some servers, spawning inside blocks or in the air, claim trust menu breaking with a crowd nearby.'
+      ]
+    },
     {
       id: '2026-12-15-balance-and-fixes',
       date: '2026-12-15',

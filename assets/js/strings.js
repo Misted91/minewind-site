@@ -65,6 +65,7 @@ window.__STRINGS__ = {
     newSet: 'New set',
     share: 'Share',
     shareCopied: 'Link copied!',
+    shareManual: 'Copy this link to share your loadout:',
     estCost: 'Estimated remaining cost (approximate, in stacks)',
     setEffect: 'Set effect (stacked across the loadout)',
     setName: 'Set name',

@@ -162,31 +162,58 @@
       var cloudDoc = row && row.data && Object.keys(row.data).length ? row.data : null;
       var cloudHash = cloudDoc ? canonical(cloudDoc) : null;
 
-      // A shared talent link (#t=...) opened this session: the recipient
-      // asked for that allocation, so it wins for the talents field only.
-      // Merge it into the account save (loadout/favorites/preferences stay
-      // the account's) instead of the two-saves conflict modal, which could
-      // silently drop the shared build.
+      // A shared link (#t=... talents, #s=... loadout) opened this session:
+      // the recipient asked for that build, so it wins for its field only.
+      // Merge it into the account save (the other fields stay the account's)
+      // instead of the two-saves conflict modal, which could silently drop
+      // the shared build. A loadout import adds one set, so merging keeps
+      // the account's sets plus the shared one (made active) instead of
+      // replacing the whole loadout.
       var sharedImport = null;
       try {
         sharedImport = sessionStorage.getItem('minewind-shared-import');
         if (sharedImport) sessionStorage.removeItem('minewind-shared-import');
       } catch (e) {}
-      if (sharedImport === 'talents' && cloudDoc && !isEmptyDoc(cloudDoc)) {
+      var sharedField = sharedImport === 'talents' ? 'talents'
+        : (sharedImport && sharedImport.indexOf('loadout') === 0 ? 'loadout' : null);
+      if (sharedField && cloudDoc && !isEmptyDoc(cloudDoc)) {
         var merged = {};
         Object.keys(cloudDoc).forEach(function (k) { merged[k] = cloudDoc[k]; });
-        merged.talents = local.talents;
-        var localRest = {}, cloudRest = {};
-        Object.keys(local).forEach(function (k) { if (k !== 'talents') localRest[k] = local[k]; });
-        Object.keys(cloudDoc).forEach(function (k) { if (k !== 'talents') cloudRest[k] = cloudDoc[k]; });
-        var restDiffers = canonical(localRest) !== canonical(cloudRest);
+        if (sharedField === 'talents') {
+          merged.talents = local.talents;
+        } else {
+          var sharedId = sharedImport.split(':')[1] || null;
+          var cloudSets = (cloudDoc.loadout && cloudDoc.loadout.sets) || [];
+          var localSets = (local.loadout && local.loadout.sets) || [];
+          var cloudIds = {};
+          cloudSets.forEach(function (s) { if (s && s.id) cloudIds[s.id] = true; });
+          var setHasContent = function (set) {
+            var slots = (set && set.slots) || {};
+            return Object.keys(slots).some(function (k) {
+              var s = slots[k] || {};
+              return (s.essences && s.essences.length) || s.soul;
+            });
+          };
+          // Local sets the account doesn't have yet, minus the untouched
+          // empty default a fresh device starts with.
+          var extra = localSets.filter(function (s) {
+            return s && (!s.id || !cloudIds[s.id]) && (s.id === sharedId || setHasContent(s));
+          });
+          var sets = cloudSets.concat(extra);
+          var sharedPresent = sets.some(function (s) { return s && s.id === sharedId; });
+          merged.loadout = {
+            sets: sets,
+            activeId: sharedPresent ? sharedId
+              : ((cloudDoc.loadout && cloudDoc.loadout.activeId) || (sets[0] && sets[0].id))
+          };
+        }
         applyCloud(merged);
         ready = true;
         return pushNow().then(function (pushed) {
-          // Reload only when the merge reached the account and the other
-          // fields changed under the rendered UI; on push failure stay put
-          // (talents are already shown, next sync retries the merge push).
-          if (pushed && restDiffers) location.reload();
+          // Reload only when the merge reached the account and it changed
+          // what the rendered UI shows; on push failure stay put (the
+          // shared build is already shown, next sync retries the push).
+          if (pushed && canonical(merged) !== canonical(local)) location.reload();
         });
       }
       if (!cloudDoc || isEmptyDoc(cloudDoc)) {

@@ -251,6 +251,13 @@
   function shareUrl(set){
     return location.origin + location.pathname + '#s=' + encodeSet(set);
   }
+  // A shared link (#s=...) adds the set and makes it active. Runs at load
+  // AND on hashchange: pasting/clicking a shared link while the site is
+  // already open only changes the hash (no reload), so without the listener
+  // the link silently did nothing. The session flag tells cloud.js this set
+  // came from a shared link, so sign-in reconciliation merges it into the
+  // account save instead of asking / overwriting it. Skipped when cloud
+  // sync is already live: the save() below is then pushed as-is.
   function importFromHash(){
     const m = (location.hash || '').match(/[#&]s=([^&]+)/);
     if (!m) return false;
@@ -264,6 +271,14 @@
       builds.sets.push(set);
       builds.activeId = set.id;
       save();
+      let cloudLive = false;
+      try {
+        const st = window.MinewindCloud && window.MinewindCloud._state();
+        cloudLive = !!(st && st.signedIn && st.ready);
+      } catch(e){}
+      if (!cloudLive){
+        try { sessionStorage.setItem('minewind-shared-import', 'loadout:' + set.id); } catch(e){}
+      }
       history.replaceState(null, '', location.pathname + location.search);
       return true;
     } catch(e){ return false; }
@@ -560,15 +575,19 @@
     const shareBtn = t.closest('#set-share');
     if (shareBtn){
       const url = shareUrl(active());
+      // Put the link in the address bar too (replaceState: no hashchange, so
+      // it is not re-imported), so copying the URL by hand also shares it.
+      try { history.replaceState(null, '', '#s=' + encodeSet(active())); } catch(e){}
       const done = () => {
         const orig = tr('build.share');
         shareBtn.textContent = tr('build.shareCopied');
         setTimeout(() => { shareBtn.textContent = orig; }, 1600);
       };
+      const manual = () => prompt(tr('build.shareManual'), url);
       if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(done, () => prompt(tr('build.shareCopied'), url));
+        navigator.clipboard.writeText(url).then(done, manual);
       } else {
-        prompt(tr('build.shareCopied'), url);
+        manual();
       }
       return;
     }
@@ -694,6 +713,15 @@
     ev.preventDefault();
     setTab(list[i].getAttribute('data-tab'));
     list[i].focus();
+  });
+  // Shared link opened while the site is already open in this tab: only the
+  // hash changes, the page does not reload — import it and show the tab.
+  window.addEventListener('hashchange', () => {
+    if (!importFromHash()) return;
+    openPicker = null;
+    built = true;
+    renderBuild();
+    setTab('build');
   });
   const imported = importFromHash();
   const savedTab = localStorage.getItem(TAB_KEY);

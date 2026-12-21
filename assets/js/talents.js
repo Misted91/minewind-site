@@ -122,11 +122,17 @@
     return '1.' + parts.join('.');
   }
   function decode(raw){
-    var m = String(raw || '').match(/^1\.([0-9]*)\.([0-9]*)\.([0-9]*)$/);
+    // Tolerant on purpose: chat apps strip trailing punctuation from
+    // clickable links, and this format ends with a dot whenever the last
+    // class is empty ("#t=1..0203...0001.") — Discord turned that into
+    // "...0001" and the strict 3-segment regex rejected the whole build.
+    // Accept a missing/extra trailing segment or dot; digits stay exact.
+    var clean = String(raw || '').trim().replace(/[\s.)\]}>]+$/, '');
+    var m = clean.match(/^1\.([0-9]*)(?:\.([0-9]*))?(?:\.([0-9]*))?$/);
     if (!m) return null;
     var s = emptyState();
     CLASSES.forEach(function(cls, ci){
-      var digits = m[ci + 1];
+      var digits = m[ci + 1] || '';
       (DATA.classes[cls] || []).forEach(function(t, i){
         var lvl = i < digits.length ? parseInt(digits[i], 10) : 0;
         if (lvl) s[cls][t.name] = lvl;
@@ -209,12 +215,19 @@
   // this allocation came from a shared link, so sign-in reconciliation merges
   // it into the account save instead of asking / overwriting it.
   var importedClass = null; // class with most points in a shared link
-  function importFromHash(){
+  var lastShareHash = null; // last #t= value imported or put there by Share
+  function importFromHash(force){
     var m = (location.hash || '').match(/[#&]t=([^&]+)/);
     if (!m) return false;
-    var imported;
-    try { imported = decode(decodeURIComponent(m[1])); } catch (e) { return false; }
+    var raw;
+    try { raw = decodeURIComponent(m[1]); } catch (e) { return false; }
+    // Focus/pageshow re-checks pass force=false: a #t= still sitting in the
+    // URL that we already handled (Share put it there, points may have been
+    // edited since) must not overwrite the current allocation.
+    if (!force && raw === lastShareHash) return false;
+    var imported = decode(raw);
     if (!imported) return false;
+    lastShareHash = raw;
     state = imported;
     // Open the class that actually holds the shared points: landing on an
     // empty Warrior board for a 31-point Rogue build looks like a failed import.
@@ -538,6 +551,7 @@
       var btn = ev.currentTarget;
       // Put the link in the address bar too (replaceState: no hashchange, so
       // it is not re-imported), so copying the URL by hand also shares it.
+      lastShareHash = encode(state);
       try { history.replaceState(null, '', '#t=' + encode(state)); } catch (e) {}
       var done = function(){
         var orig = tr('talents.share');
@@ -636,14 +650,24 @@
   });
   // Shared link opened while the site is already open in this tab: only the
   // hash changes, the page does not reload — import it and show the tab.
-  window.addEventListener('hashchange', function(){
-    if (!importFromHash()) return;
+  function showImported(force){
+    if (!importFromHash(force)) return;
     message = '';
     selected = null;
     if (importedClass && importedClass !== activeClass) setClass(importedClass);
     var tabBtn = document.getElementById('tab-talents');
     if (tabBtn && document.documentElement.getAttribute('data-tab') !== 'talents') tabBtn.click();
     if (!built) render(); else renderDynamic();
+  }
+  window.addEventListener('hashchange', function(){ showImported(true); });
+  // Re-clicking the exact same link in an already-open tab fires no
+  // hashchange at all (same URL), and a tab restored from bfcache may hold
+  // an un-imported #t= — re-check whenever the tab regains focus. The
+  // lastShareHash guard keeps this from clobbering edits after Share.
+  window.addEventListener('focus', function(){ showImported(false); });
+  window.addEventListener('pageshow', function(){ showImported(false); });
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) showImported(false);
   });
   // build.js may already have opened this tab before this script loaded (shared link / saved tab)
   if (document.documentElement.getAttribute('data-tab') === 'talents') render();

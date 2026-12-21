@@ -368,7 +368,8 @@
   const THEME_KEY = 'minewind-theme';
   const themeToggle = document.getElementById('theme-toggle');
   function detectTheme(){
-    const saved = localStorage.getItem(THEME_KEY);
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
     return (saved === 'light' || saved === 'dark') ? saved : 'dark';
   }
   let theme = detectTheme();
@@ -382,7 +383,7 @@
   }
   themeToggle.addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem(THEME_KEY, theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch(e){}
     applyTheme();
   });
   applyTheme();

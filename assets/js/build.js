@@ -258,11 +258,17 @@
   // came from a shared link, so sign-in reconciliation merges it into the
   // account save instead of asking / overwriting it. Skipped when cloud
   // sync is already live: the save() below is then pushed as-is.
-  function importFromHash(){
+  let lastShareHash = null; // last #s= value imported or put there by Share
+  function importFromHash(force){
     const m = (location.hash || '').match(/[#&]s=([^&]+)/);
     if (!m) return false;
+    // Focus/pageshow re-checks pass force=false so a #s= already handled
+    // (Share put it in the address bar) never re-adds the set.
+    if (!force && m[1] === lastShareHash) return false;
     try {
-      const raw = unb64url(m[1]);
+      // Chat apps strip/add trailing punctuation around clickable links;
+      // base64url never ends with it, so drop it before decoding.
+      const raw = unb64url(m[1].replace(/[^A-Za-z0-9\-_]+$/, ''));
       let data = /^1\|/.test(raw) ? decodeCompact(raw) : null;
       if (!data){ const j = JSON.parse(raw); data = { name: j.n, slots: j.s }; } // legacy JSON links
       if (!data) return false;
@@ -279,6 +285,7 @@
       if (!cloudLive){
         try { sessionStorage.setItem('minewind-shared-import', 'loadout:' + set.id); } catch(e){}
       }
+      lastShareHash = m[1];
       history.replaceState(null, '', location.pathname + location.search);
       return true;
     } catch(e){ return false; }
@@ -577,7 +584,8 @@
       const url = shareUrl(active());
       // Put the link in the address bar too (replaceState: no hashchange, so
       // it is not re-imported), so copying the URL by hand also shares it.
-      try { history.replaceState(null, '', '#s=' + encodeSet(active())); } catch(e){}
+      lastShareHash = encodeSet(active());
+      try { history.replaceState(null, '', '#s=' + lastShareHash); } catch(e){}
       const done = () => {
         const orig = tr('build.share');
         shareBtn.textContent = tr('build.shareCopied');
@@ -686,7 +694,7 @@
     });
     // drives the compact hero on the tool tabs (chrome.css); also set before paint in index.html
     document.documentElement.setAttribute('data-tab', tab);
-    localStorage.setItem(TAB_KEY, tab);
+    try { localStorage.setItem(TAB_KEY, tab); } catch(e){}
     // mobile: the tab bar scrolls sideways — keep the active tab visible
     const activeTab = tabs.querySelector('.tab.active');
     if (activeTab && tabs.scrollWidth > tabs.clientWidth) {
@@ -716,15 +724,24 @@
   });
   // Shared link opened while the site is already open in this tab: only the
   // hash changes, the page does not reload — import it and show the tab.
-  window.addEventListener('hashchange', () => {
-    if (!importFromHash()) return;
+  function showImportedBuild(force){
+    if (!importFromHash(force)) return;
     openPicker = null;
     built = true;
     renderBuild();
     setTab('build');
+  }
+  window.addEventListener('hashchange', () => showImportedBuild(true));
+  // Same-link re-click in an open tab fires no hashchange; re-check on
+  // focus/pageshow (guarded by lastShareHash against re-adding a set).
+  window.addEventListener('focus', () => showImportedBuild(false));
+  window.addEventListener('pageshow', () => showImportedBuild(false));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) showImportedBuild(false);
   });
   const imported = importFromHash();
-  const savedTab = localStorage.getItem(TAB_KEY);
+  let savedTab = null;
+  try { savedTab = localStorage.getItem(TAB_KEY); } catch(e){}
   const talentsLink = /[#&]t=/.test(location.hash || '');
   setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'trade' || savedTab === 'talents' || savedTab === 'changelog') ? savedTab : 'codex');
 

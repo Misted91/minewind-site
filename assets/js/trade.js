@@ -2,9 +2,11 @@
    trade.js — essence listings (Supabase public.listings).
 
    Anyone can browse active, unexpired listings. Publishing requires the
-   Discord account from cloud.js; the seller name shown is taken from that
-   account, never typed freely. No payment happens on the site: buyers copy
-   the seller's Discord name and the exchange happens in game.
+   Discord account from cloud.js. Sellers may choose one Trade name for
+   their account (synced through cloud.js, localStorage fallback); their
+   verified Discord name is always shown beside it and is what buyers copy
+   to make contact. No payment happens on the site: the exchange happens
+   in game.
 
    Security lives in Supabase (RLS + grants + a 10-active-listings trigger,
    see docs/supabase-trade.sql). The publishable key in cloud.js is public
@@ -40,6 +42,8 @@
   var search = '';
   var sort = 'newest';
   var busy = false;
+  var tradeNameMessage = null; // { kind: 'ok'|'error', text } survives re-renders
+  var TRADE_NAME_KEY = 'minewind-trade-name';
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -68,9 +72,37 @@
   function cloud() { return window.MinewindCloud || null; }
   function client() { var c = cloud(); return c && c.getClient ? c.getClient() : null; }
   function user() { var c = cloud(); return c && c.getUser ? c.getUser() : null; }
-  function sellerName(u) {
+  function discordName(u) {
     var meta = (u && u.user_metadata) || {};
     return meta.user_name || meta.name || meta.full_name || 'Discord user';
+  }
+  // One Trade name per account, chosen in the Trade tab. Stored in
+  // localStorage and mirrored to the cloud document by cloud.js
+  // (field tradeName), so it follows the account across devices.
+  // Empty/invalid stored value = fall back to the Discord name.
+  function validateTradeName(raw) {
+    var name = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+    if (!name) return { error: 'Enter a Trade name (1 to 32 characters).' };
+    if (name.length > 32) return { error: 'Trade name is too long: 32 characters maximum.' };
+    if (!/^[\p{L}\p{N}][\p{L}\p{N} _.\-']*$/u.test(name)) {
+      return { error: 'Use letters, numbers, spaces, underscores, dots, hyphens or apostrophes.' };
+    }
+    return { name: name };
+  }
+  function storedTradeName() {
+    try {
+      var raw = localStorage.getItem(TRADE_NAME_KEY);
+      var v = validateTradeName(raw);
+      return v.name || '';
+    } catch (e) { return ''; }
+  }
+  function tradeName(u) { return storedTradeName() || discordName(u); }
+  // Names shown on a card. seller_discord may be absent until the
+  // 2026-12-21 migration runs: fall back to seller_name alone.
+  function listingNames(l) {
+    var trade = l.seller_name || 'Discord user';
+    var discord = l.seller_discord || trade;
+    return { trade: trade, discord: discord, same: norm(trade) === norm(discord) };
   }
   function norm(s) {
     return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
@@ -178,6 +210,8 @@
     if (q) {
       source = source.filter(function (l) {
         var e = essenceAt(l.essence_index);
+        var names = listingNames(l);
+        if (norm(names.trade).indexOf(q) >= 0 || norm(names.discord).indexOf(q) >= 0) return true;
         if (!e) return false;
         return norm(e.name).indexOf(q) >= 0 ||
           (e.aliases || []).some(function (a) { return norm(a).indexOf(q) >= 0; });
@@ -240,11 +274,19 @@
     priceRow.appendChild(el('span', 'trade-time', timeLeft(l.expires_at)));
     card.appendChild(priceRow);
 
+    var names = listingNames(l);
     var sellerRow = el('div', 'trade-seller-row');
-    sellerRow.appendChild(el('span', 'trade-seller', 'Seller: ' + l.seller_name));
+    var sellerText = el('span', 'trade-seller');
+    sellerText.appendChild(el('span', 'trade-seller-label', 'Seller: '));
+    sellerText.appendChild(el('strong', 'trade-seller-name', names.trade));
+    if (!names.same) {
+      sellerText.appendChild(el('span', 'trade-seller-discord', ' · Discord: ' + names.discord));
+    }
+    sellerRow.appendChild(sellerText);
     var copy = el('button', 'trade-btn trade-btn-small', 'Copy Discord name');
     copy.type = 'button';
-    copy.addEventListener('click', function () { copyName(l.seller_name, copy); });
+    copy.setAttribute('aria-label', 'Copy Discord name ' + names.discord);
+    copy.addEventListener('click', function () { copyName(names.discord, copy); });
     sellerRow.appendChild(copy);
     card.appendChild(sellerRow);
 
@@ -326,13 +368,93 @@
     if (text) formErrorEl.scrollIntoView({ block: 'nearest' });
   }
 
+  function tradeNameSetting(u) {
+    var wrap = el('div', 'trade-name-setting');
+    var label = el('label', 'trade-field trade-name-field');
+    label.appendChild(el('span', 'trade-field-label', 'Trade name'));
+    var input = el('input', 'trade-input trade-name-input');
+    input.type = 'text';
+    input.maxLength = 32;
+    input.value = tradeName(u);
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('spellcheck', 'false');
+    input.setAttribute('aria-label', 'Trade name shown on your listings');
+    label.appendChild(input);
+    wrap.appendChild(label);
+
+    var save = el('button', 'trade-btn trade-name-save', 'Save Trade name');
+    save.type = 'button';
+    save.addEventListener('click', function () { saveTradeName(input.value, save); });
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); saveTradeName(input.value, save); }
+    });
+    wrap.appendChild(save);
+
+    wrap.appendChild(el('p', 'trade-name-help',
+      'Shown on all your listings, with your Discord name (' + discordName(u) +
+      ') always beside it. Leave it as your Discord name if you prefer.'));
+
+    if (tradeNameMessage) {
+      var msg = el('p', 'trade-name-message' +
+        (tradeNameMessage.kind === 'error' ? ' is-error' : ' is-ok'),
+        tradeNameMessage.text);
+      msg.setAttribute('role', tradeNameMessage.kind === 'error' ? 'alert' : 'status');
+      wrap.appendChild(msg);
+    }
+    return wrap;
+  }
+
+  function saveTradeName(raw, saveBtn) {
+    if (busy) return;
+    var u = user();
+    if (!u) return;
+    var checked = validateTradeName(raw);
+    if (checked.error) {
+      tradeNameMessage = { kind: 'error', text: checked.error };
+      render();
+      return;
+    }
+    var name = checked.name;
+    // Same as Discord = no custom name stored.
+    try {
+      if (norm(name) === norm(discordName(u))) localStorage.removeItem(TRADE_NAME_KEY);
+      else localStorage.setItem(TRADE_NAME_KEY, name);
+    } catch (e) {}
+    // cloud.js mirrors the localStorage key to the account document.
+
+    var c = client();
+    if (!c) {
+      tradeNameMessage = { kind: 'ok', text: 'Trade name saved on this device.' };
+      render();
+      return;
+    }
+    busy = true;
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving…'; }
+    // Rename every listing of this account (active and expired alike);
+    // RLS only lets the owner touch their own rows. Before the
+    // seller_discord migration the protect trigger still makes
+    // seller_name immutable: keep the saved setting and say so plainly.
+    c.from('listings').update({ seller_name: name }).eq('user_id', u.id)
+      .then(function (res) {
+        busy = false;
+        if (res.error) throw res.error;
+        tradeNameMessage = { kind: 'ok', text: 'Trade name saved. Your listings now show “' + name + '”.' };
+        return fetchListings();
+      })
+      .catch(function () {
+        busy = false;
+        tradeNameMessage = { kind: 'ok', text: 'Trade name saved for new listings. Existing listings could not be renamed yet — try saving again in a moment.' };
+        render();
+      });
+  }
+
   function publishForm() {
     var u = user();
     var panel = el('section', 'trade-publish');
     panel.appendChild(el('h3', 'trade-publish-title', 'Sell an essence'));
     if (!u) {
       panel.appendChild(el('p', 'trade-publish-text',
-        'Sign in with Discord to publish a listing. Your Discord name is shown to buyers so they can contact you; the exchange itself happens in game.'));
+        'Sign in with Discord to publish a listing. You can choose a Trade name; your Discord name is always shown beside it so buyers can contact you. The exchange itself happens in game.'));
       var signIn = el('button', 'trade-btn trade-btn-primary', 'Sign in with Discord');
       signIn.type = 'button';
       signIn.addEventListener('click', function () {
@@ -343,8 +465,15 @@
       return panel;
     }
 
+    panel.appendChild(tradeNameSetting(u));
+
+    var shownTrade = tradeName(u), shownDiscord = discordName(u);
     panel.appendChild(el('p', 'trade-publish-text',
-      'Published as ' + sellerName(u) + '. Maximum ' + MAX_ACTIVE +
+      'Published as ' + shownTrade +
+      (norm(shownTrade) === norm(shownDiscord)
+        ? ' (your Discord name). '
+        : ' · Discord: ' + shownDiscord + '. ') +
+      'Maximum ' + MAX_ACTIVE +
       ' active listings. No payment on this site — buyers contact you on Discord and you trade in game.'));
 
     formErrorEl = el('div', 'trade-form-error');
@@ -453,7 +582,7 @@
     var main = el('div', 'view-head-main');
     main.appendChild(el('h2', 'view-title', 'Trade'));
     main.appendChild(el('p', 'view-intro',
-      'Essences for sale by other players. Prices are in dragon eggs — sellers can quote in eggs, s (stack = 64) or sh (shegg = 1,728). Contact the seller on Discord and trade in game.'));
+      'Essences for sale by other players. Prices are in dragon eggs — sellers can quote in eggs, s (stack = 64) or sh (shegg = 1,728). Sellers may use a Trade name; their Discord name is always shown beside it. Contact the seller on Discord and trade in game.'));
     head.appendChild(main);
     root.appendChild(head);
 
@@ -462,9 +591,9 @@
     var toolbar = el('div', 'trade-toolbar');
     var searchInput = el('input', 'trade-input trade-search');
     searchInput.type = 'search';
-    searchInput.placeholder = 'Search listings…';
+    searchInput.placeholder = 'Search essence or seller…';
     searchInput.value = search;
-    searchInput.setAttribute('aria-label', 'Search listings by essence');
+    searchInput.setAttribute('aria-label', 'Search listings by essence or seller');
     searchInput.addEventListener('input', function () {
       search = searchInput.value;
       renderList();
@@ -541,13 +670,25 @@
     busy = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Publishing…';
-    c.from('listings').insert({
+    var payload = {
       user_id: u.id,
-      seller_name: sellerName(u),
+      seller_name: tradeName(u),
+      seller_discord: discordName(u),
       essence_index: index,
       essence_level: values.level,
       price_eggs: price,
       expires_at: new Date(Date.now() + values.hours * 3600 * 1000).toISOString()
+    };
+    c.from('listings').insert(payload).then(function (res) {
+      // Before the seller_discord migration runs, PostgREST rejects the
+      // unknown column: retry once without it so publishing never breaks.
+      if (res.error && /seller_discord/i.test(res.error.message || '')) {
+        var legacy = Object.assign({}, payload);
+        delete legacy.seller_discord;
+        legacy.seller_name = payload.seller_discord;
+        return c.from('listings').insert(legacy);
+      }
+      return res;
     }).then(function (res) {
       busy = false;
       if (res.error) throw res.error;
@@ -618,6 +759,8 @@
     },
     refresh: fetchListings,
     _parsePrice: parsePrice,
-    _formatPrice: formatPrice
+    _formatPrice: formatPrice,
+    _validateTradeName: validateTradeName,
+    _listingNames: listingNames
   };
 })();

@@ -14,16 +14,65 @@ begin
   end if;
 end $$;
 
+-- MIGRATION 2026-12-21 (run once on the already-created table):
+-- sellers choose one Trade name for their account; the verified Discord
+-- name is always shown beside it. seller_name becomes the chosen Trade
+-- name (owner-editable), seller_discord keeps the Discord name from the
+-- signed-in account (immutable). Existing listings are preserved:
+-- seller_discord is backfilled from the current seller_name, which was
+-- the Discord name until now. Idempotent: safe to re-run.
+alter table public.listings
+  add column if not exists seller_discord text;
+
+update public.listings
+set seller_discord = seller_name
+where seller_discord is null or btrim(seller_discord) = '';
+
+alter table public.listings
+  alter column seller_discord set not null;
+
+alter table public.listings
+  drop constraint if exists listings_seller_discord_length;
+alter table public.listings
+  add constraint listings_seller_discord_length
+  check (char_length(seller_discord) between 1 and 64);
+
+create or replace function public.protect_listing_fields()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.user_id <> old.user_id
+     or new.seller_discord <> old.seller_discord
+     or new.essence_index <> old.essence_index
+     or new.essence_level <> old.essence_level
+     or new.price_eggs <> old.price_eggs
+     or new.created_at <> old.created_at then
+    raise exception 'Listing fields are immutable; remove and republish instead';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists listings_protect on public.listings;
+create trigger listings_protect
+  before update on public.listings
+  for each row execute function public.protect_listing_fields();
+
 -- Trade listings for the Minewind site (Supabase project minewind-site).
 -- Run once in the Supabase dashboard SQL editor. Safe to re-run.
 -- Security model: public read of active unexpired listings; only the owner
 -- (Discord account via Supabase Auth) can insert/update/delete their rows;
--- max 10 active listings per user enforced by trigger.
+-- max 10 active listings per user enforced by trigger. seller_name is the
+-- seller's chosen Trade name (owner-editable, applies to all their
+-- listings); seller_discord is the verified Discord name, always shown
+-- beside it and immutable.
 
 create table if not exists public.listings (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users (id) on delete cascade,
   seller_name text not null check (char_length(seller_name) between 1 and 64),
+  seller_discord text not null check (char_length(seller_discord) between 1 and 64),
   essence_index int not null check (essence_index >= 0),
   essence_level int not null check (essence_level between 1 and 5),
   price_eggs int not null check (price_eggs > 0),
@@ -102,15 +151,16 @@ create trigger listings_limit
   before insert on public.listings
   for each row execute function public.check_listing_limit();
 
--- Listing identity fields are immutable; only expiry/status may change
--- (the site only extends duration). Price changes = remove + republish.
+-- Listing identity fields are immutable; only the Trade name
+-- (seller_name), expiry and status may change. The verified Discord name
+-- (seller_discord) never changes. Price changes = remove + republish.
 create or replace function public.protect_listing_fields()
 returns trigger
 language plpgsql
 as $$
 begin
   if new.user_id <> old.user_id
-     or new.seller_name <> old.seller_name
+     or new.seller_discord <> old.seller_discord
      or new.essence_index <> old.essence_index
      or new.essence_level <> old.essence_level
      or new.price_eggs <> old.price_eggs
@@ -132,6 +182,9 @@ grant select on public.listings to anon, authenticated;
 grant insert, update, delete on public.listings to authenticated;
 
 -- Verification (run after the block above):
+-- select column_name from information_schema.columns
+--   where table_schema = 'public' and table_name = 'listings'
+--   order by ordinal_position;
 -- select policyname, cmd, roles from pg_policies where tablename = 'listings';
 -- select grantee, privilege_type from information_schema.role_table_grants
 --   where table_name = 'listings' order by grantee, privilege_type;

@@ -73,7 +73,7 @@ sert le dossier. Pas d'étape de compilation.
   `minewind-build` → `minewind-builds`.
 - **Compte + sauvegarde cloud** (`cloud.js`, Supabase projet `minewind-site`,
   Paris) : connexion Discord optionnelle ; sans compte, localStorage
-  seul comme avant. Connecté, loadout/talents/favoris/préférences
+  seul comme avant. Connecté, loadout/talents/favoris/préférences/pseudo Trade
   sont mirroités en un document JSON dans `public.user_data` (RLS par
   utilisateur). Seule la clé publishable (publique) est dans le code ; jamais
   de clé secrète. Conflit local/cloud à la première connexion = choix
@@ -82,8 +82,12 @@ sert le dossier. Pas d'étape de compilation.
   sur Supabase — pas l'ancien Firebase supprimé) : annonces d'essences
   uniquement dans `public.listings` (schéma, RLS, grants et trigger limite
   10 annonces actives dans `docs/supabase-trade.sql`). Lecture publique des
-  annonces actives non expirées ; publication réservée aux connectés Discord,
-  pseudo vendeur pris du compte (jamais saisi), prix saisissable en
+  annonces actives non expirées ; publication réservée aux connectés Discord.
+  Pseudo Trade unique par compte, modifiable dans l'onglet (champ
+  `seller_name`, réglage synchronisé via le document cloud `tradeName` +
+  localStorage `minewind-trade-name`, changement appliqué à toutes ses
+  annonces) ; le pseudo Discord vérifié (`seller_discord`, immuable) est
+  toujours affiché à côté et copiable pour le contact. Prix saisissable en
   eggs / s (stack = 64) / sh (shegg = 1 728), décimales acceptées en s/sh,
   toujours stocké en dragon eggs (`price_eggs`, aucune unité en base) et
   affiché dans l'unité la plus lisible, durée

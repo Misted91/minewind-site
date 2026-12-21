@@ -49,7 +49,8 @@ fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
   puis le client Supabase (CDN épinglé), `cloud` (compte + sauvegarde cloud,
   clé publishable publique uniquement, RLS côté Supabase), `trade`
   (annonces d'essences : lecture publique, publication réservée aux comptes
-  Discord, prix saisissable en eggs / s (stack = 64) / sh (shegg = 1 728)
+  Discord, pseudo Trade unique par compte modifiable dans l'onglet avec le
+  pseudo Discord toujours affiché à côté, prix saisissable en eggs / s (stack = 64) / sh (shegg = 1 728)
   et stocké en dragon eggs, expiration 24 h / 3 j / 7 j, max 10 annonces actives par joueur,
   aucun paiement sur le site ; schéma et policies dans
   `docs/supabase-trade.sql`) et `server-status`

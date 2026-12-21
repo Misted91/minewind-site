@@ -267,3 +267,37 @@ input.trade-input[type="search"]::-webkit-search-cancel-button{
   .trade-grid{ grid-template-columns:minmax(0, 1fr); }
   .trade-sort{ flex:1 1 160px; }
 }
+
+/* Trade name setting: one account-wide display name, Discord name always
+   shown beside it on cards. */
+.trade-name-setting{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  gap:var(--space-3);
+  margin-bottom:var(--space-4);
+  padding-bottom:var(--space-4);
+  border-bottom:1px solid var(--hairline);
+}
+.trade-name-field{ flex:1 1 220px; }
+.trade-name-save{ flex:0 1 auto; }
+.trade-name-help{
+  flex:1 1 100%;
+  margin:0;
+  color:var(--text-dim);
+  font-size:var(--text-sm);
+  max-width:65ch;
+}
+.trade-name-message{
+  flex:1 1 100%;
+  margin:0;
+  font-size:15px;
+  font-weight:600;
+}
+.trade-name-message.is-ok{ color:var(--accent-text); }
+.trade-name-message.is-error{ color:var(--danger); }
+.trade-seller-name{ font-weight:700; overflow-wrap:anywhere; }
+.trade-seller-discord{ color:var(--text-dim); overflow-wrap:anywhere; }
+@media (max-width: 640px){
+  .trade-name-save{ flex:1 1 100%; }
+}

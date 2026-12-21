@@ -92,13 +92,14 @@
     <li><code>minewind-theme</code> — chosen light/dark theme.</li>
     <li><code>minewind-tab</code> — last open tab.</li>
     <li><code>minewind-builds</code> — your saved equipment builds.</li>
+    <li><code>minewind-trade-name</code> — your chosen Trade name, if you set one.</li>
     <li>favorites and other interface preferences.</li>
   </ul>
 
   <h3>2. Optional account and cloud save</h3>
   <p>
     If you choose to sign in with Discord, your loadout, talents,
-    favorites and preferences are also saved to your account on
+    favorites, preferences and Trade name are also saved to your account on
     <strong>Supabase</strong> (database hosted in Paris, France) so you can find them on
     another device. Only you can read or change your saved data. Signing out keeps the
     local copy on your device. To delete your account data, write to the address below.
@@ -109,11 +110,13 @@
     The Trade tab lets signed-in players publish essence listings. A listing
     is <strong>public</strong>: it shows the essence, its level, the asking
     price in dragon eggs (sellers may quote it in stacks or sheggs), the
-    seller's Discord name (taken from the signed-in account) and how long
+    seller's chosen Trade name, the seller's Discord name (taken from the
+    signed-in account and always shown beside the Trade name) and how long
     the listing has left. Listings expire automatically
     after the duration chosen by the seller (24 hours, 3 days or 7 days) and
     then disappear from the public list; sellers can remove or extend their
-    own listings at any time. Listings are stored on
+    own listings at any time, and changing their Trade name updates the name
+    shown on their listings. Listings are stored on
     <strong>Supabase</strong> (Paris, France). This site takes no payment and
     is not part of the trade itself: buyers contact the seller on Discord and
     the exchange happens in game, between the two players.
@@ -147,7 +150,7 @@
     simply clear the site's data in your browser.
   </p>
 
-  <p class="updated">Last updated: 19 December 2026.</p>
+  <p class="updated">Last updated: 21 December 2026.</p>
 
   <a class="back-link" href="index.html">← Back to the Codex</a>
 

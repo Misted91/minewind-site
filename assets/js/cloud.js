@@ -1,6 +1,6 @@
 /* ==========================================================================
    cloud.js — optional account sign-in (Discord via Supabase) and
-   cloud save of loadout, talents, favorites and preferences.
+   cloud save of loadout, talents, favorites, preferences and Trade name.
 
    Without an account the site behaves exactly as before (localStorage).
    Signed in, the whole local state is mirrored as one JSON document in
@@ -22,7 +22,8 @@
     { key: 'minewind-talents',       field: 'talents',   json: true },
     { key: 'minewind-favorites',     field: 'favorites', json: true },
     { key: 'minewind-theme',         field: 'theme',     json: false },
-    { key: 'minewind-talents-class', field: 'talentsClass', json: false }
+    { key: 'minewind-talents-class', field: 'talentsClass', json: false },
+    { key: 'minewind-trade-name',    field: 'tradeName',    json: false }
   ];
   var SYNCED_KEYS = {};
   SYNCED.forEach(function (s) { SYNCED_KEYS[s.key] = true; });

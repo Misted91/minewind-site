@@ -234,10 +234,20 @@ input.trade-input[type="search"]::-webkit-search-cancel-button{
   border-top:1px solid var(--hairline);
 }
 .trade-seller{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  flex:1 1 180px;
   min-width:0;
-  overflow-wrap:anywhere;
   font-size:15px;
 }
+.trade-seller-line{
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+  min-width:0;
+}
+.trade-seller-label{ flex:none; }
 .trade-actions{
   display:flex;
   flex-wrap:wrap;
@@ -296,8 +306,20 @@ input.trade-input[type="search"]::-webkit-search-cancel-button{
 }
 .trade-name-message.is-ok{ color:var(--accent-text); }
 .trade-name-message.is-error{ color:var(--danger); }
-.trade-seller-name{ font-weight:700; overflow-wrap:anywhere; }
-.trade-seller-discord{ color:var(--text-dim); overflow-wrap:anywhere; }
+.trade-seller-name{
+  font-weight:700;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.trade-seller-discord{
+  color:var(--text-dim);
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
 @media (max-width: 640px){
   .trade-name-save{ flex:1 1 100%; }
 }

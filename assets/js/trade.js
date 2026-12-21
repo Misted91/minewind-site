@@ -276,11 +276,22 @@
 
     var names = listingNames(l);
     var sellerRow = el('div', 'trade-seller-row');
+    // Two intentional lines (Seller / Discord) so a long name never
+    // wraps mid-line on phones; names ellipsize instead of breaking.
     var sellerText = el('span', 'trade-seller');
-    sellerText.appendChild(el('span', 'trade-seller-label', 'Seller: '));
-    sellerText.appendChild(el('strong', 'trade-seller-name', names.trade));
+    var sellerLine = el('span', 'trade-seller-line');
+    sellerLine.appendChild(el('span', 'trade-seller-label', 'Seller:'));
+    var sellerName = el('strong', 'trade-seller-name', names.trade);
+    sellerName.title = names.trade;
+    sellerLine.appendChild(sellerName);
+    sellerText.appendChild(sellerLine);
     if (!names.same) {
-      sellerText.appendChild(el('span', 'trade-seller-discord', ' · Discord: ' + names.discord));
+      var discordLine = el('span', 'trade-seller-line');
+      discordLine.appendChild(el('span', 'trade-seller-label', 'Discord:'));
+      var discordNameEl = el('span', 'trade-seller-discord', names.discord);
+      discordNameEl.title = names.discord;
+      discordLine.appendChild(discordNameEl);
+      sellerText.appendChild(discordLine);
     }
     sellerRow.appendChild(sellerText);
     var copy = el('button', 'trade-btn trade-btn-small', 'Copy Discord name');

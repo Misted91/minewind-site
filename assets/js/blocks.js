@@ -39,7 +39,8 @@
     '<div class="view-head"><div class="view-head-main">' +
       '<h2 class="view-title">Infinity Blocks</h2>' +
       '<p class="view-intro">Every block the Malphas Key can give, opened at ' +
-      '<code>/warp auction-house</code>. Catalog transcribed from <a href="' +
+      '<code>/warp auction-house</code>. Blocks marked <span class="new-badge">New</span> ' +
+      'are the 150 added on 19 December 2026. Catalog transcribed from <a href="' +
       esc(data.source || 'https://swrd.io/guides/infinity-blocks/') +
       '" target="_blank" rel="noopener">swrd.io</a>; prices are indicative community ' +
       'tiers from the <a href="' + esc(data.priceSource || '#') +
@@ -103,6 +104,7 @@
         ' <span class="blocks-cat-count">' + blocks.length + '</span></h3>' +
         '<div class="blocks-grid">' + blocks.map(function (b) {
           return '<div class="block-tile"><span class="block-name">' + esc(nameOf(b)) +
+            (b.isNew ? ' <span class="new-badge">New</span>' : '') +
             '</span>' + priceHtml(b) + '</div>';
         }).join('') + '</div></section>';
     }).join('');

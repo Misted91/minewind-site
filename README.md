@@ -32,7 +32,7 @@ minewind-site/
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
 │     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
 │     ├─ changelog.js       onglet Changelog (liste + recherche)
-│     ├─ blocks-data.js     catalogue infinity blocks (481 blocs, 32 catégories, source swrd.io)
+│     ├─ blocks-data.js     catalogue infinity blocks (631 blocs, 36 catégories, source swrd.io)
 │     ├─ blocks.js          onglet Blocks (recherche + filtres catégorie/tier de prix)
 │     ├─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
 │     ├─ trade.js           annonces Trade (Supabase public.listings)
@@ -86,12 +86,17 @@ Update procedure:
 
 Source: https://swrd.io/guides/infinity-blocks/ (community catalog,
 transcribed 2026-12-22). Data lives in `assets/js/blocks-data.js`:
-481 blocks in 32 categories. Prices are indicative community tiers
+631 blocks in 36 categories, including the 150 new infinity blocks
+added 2026-12-19 (marked New; Pale Oak and Poplar wood, Tuff, Resin,
+Cinnabar and Sulfur sets, copper bulb/grate/bars/chiseled/chain and
+waxed variants, wool and concrete stairs/slabs in 16 colors, Pale
+Moss, Potent Sulfur and Poplar Leaves), identified from a community
+icon sheet. Prices are indicative community tiers
 from the "Infinity Block price chart by DjX and Patchika" spreadsheet
 (AAA = 7s ... C = at most 32 dragon eggs; 1s = 64 dragon eggs),
-transcribed 2026-12-22: 335 blocks have a spreadsheet tier, 120 more
+transcribed 2026-12-22: 339 blocks have a spreadsheet tier, 218 more
 use its generic slab/stairs (20-32 dragon eggs) and wall (25-32)
-rules, and 26 have no price yet. Spreadsheet rows for blocks outside
+rules, and 74 have no price yet. Spreadsheet rows for blocks outside
 the catalog are not shown. The file is append-only: add
 new blocks at the end of their category, never reorder. In game, the
 blocks come from the Malphas Key, opened at `/warp auction-house`.

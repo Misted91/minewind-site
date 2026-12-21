@@ -1,6 +1,8 @@
-/* blocks-data.js — Infinity Block catalog (481 blocks, 32 categories).
+/* blocks-data.js — Infinity Block catalog (631 blocks, 36 categories).
    Catalog source: community catalog at https://swrd.io/guides/infinity-blocks/
-   transcribed 2026-12-22. Prices: community spreadsheet
+   transcribed 2026-12-22, plus the 150 new infinity blocks
+   added 2026-12-19 (Minewind changelog), identified from the
+   community icon sheet and marked isNew. Prices: community spreadsheet
    "Infinity Block price chart by DjX and Patchika" (priceSource below),
    transcribed 2026-12-22; tier legend AAA=7s ... C=<=32 dragon eggs.
    Blocks without a spreadsheet row fall back to its generic rules
@@ -406,6 +408,90 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Crimson Fence"
+        },
+        {
+          "name": "Pale Oak Log",
+          "isNew": true,
+          "tier": "B"
+        },
+        {
+          "name": "Pale Oak Wood",
+          "isNew": true,
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Pale Oak Log",
+          "isNew": true,
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Pale Oak Wood",
+          "isNew": true,
+          "tier": "CC"
+        },
+        {
+          "name": "Pale Oak Planks",
+          "isNew": true
+        },
+        {
+          "name": "Pale Oak Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Pale Oak Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Pale Oak Fence",
+          "isNew": true
+        },
+        {
+          "name": "Poplar Log",
+          "isNew": true
+        },
+        {
+          "name": "Poplar Wood",
+          "isNew": true
+        },
+        {
+          "name": "Stripped Poplar Log",
+          "isNew": true
+        },
+        {
+          "name": "Stripped Poplar Wood",
+          "isNew": true
+        },
+        {
+          "name": "Poplar Planks",
+          "isNew": true
+        },
+        {
+          "name": "Poplar Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Poplar Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Poplar Fence",
+          "isNew": true
+        },
+        {
+          "name": "Red Poplar Leaves",
+          "isNew": true
+        },
+        {
+          "name": "Orange Poplar Leaves",
+          "isNew": true
+        },
+        {
+          "name": "Yellow Poplar Leaves",
+          "isNew": true
         }
       ]
     },
@@ -766,6 +852,166 @@ window.__BLOCKS__ = {
         {
           "name": "Pink Concrete",
           "tier": "B"
+        },
+        {
+          "name": "White Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Gray Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Gray Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Black Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Brown Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Orange Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Yellow Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Lime Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Green Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cyan Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Blue Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Blue Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Purple Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Magenta Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Pink Concrete Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "White Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Gray Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Gray Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Black Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Brown Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Orange Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Yellow Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Lime Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Green Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cyan Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Blue Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Blue Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Purple Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Magenta Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Pink Concrete Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
         }
       ]
     },
@@ -904,6 +1150,166 @@ window.__BLOCKS__ = {
         {
           "name": "Pink Wool",
           "tier": "B"
+        },
+        {
+          "name": "White Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Gray Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Gray Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Black Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Brown Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Orange Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Yellow Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Lime Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Green Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cyan Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Blue Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Blue Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Purple Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Magenta Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Pink Wool Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "White Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Gray Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Gray Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Black Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Brown Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Orange Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Yellow Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Lime Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Green Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cyan Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Light Blue Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Blue Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Purple Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Magenta Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Pink Wool Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
         }
       ]
     },
@@ -1691,6 +2097,86 @@ window.__BLOCKS__ = {
         {
           "name": "Waxed Oxidized Cut Copper Slab",
           "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Copper Bulb",
+          "isNew": true
+        },
+        {
+          "name": "Oxidized Copper Bulb",
+          "isNew": true
+        },
+        {
+          "name": "Copper Grate",
+          "isNew": true
+        },
+        {
+          "name": "Oxidized Copper Grate",
+          "isNew": true
+        },
+        {
+          "name": "Copper Bars",
+          "isNew": true
+        },
+        {
+          "name": "Oxidized Copper Bars",
+          "isNew": true
+        },
+        {
+          "name": "Chiseled Copper",
+          "isNew": true
+        },
+        {
+          "name": "Oxidized Chiseled Copper",
+          "isNew": true
+        },
+        {
+          "name": "Copper Chain",
+          "isNew": true
+        },
+        {
+          "name": "Oxidized Copper Chain",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Copper Bulb",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Oxidized Copper Bulb",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Copper Grate",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Oxidized Copper Grate",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Copper Bars",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Oxidized Copper Bars",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Chiseled Copper",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Oxidized Chiseled Copper",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Copper Chain",
+          "isNew": true
+        },
+        {
+          "name": "Waxed Oxidized Copper Chain",
+          "isNew": true
         }
       ]
     },
@@ -1878,6 +2364,14 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Mangrove Roots"
+        },
+        {
+          "name": "Pale Moss Block",
+          "isNew": true
+        },
+        {
+          "name": "Pale Hanging Moss",
+          "isNew": true
         }
       ]
     },
@@ -2109,6 +2603,236 @@ window.__BLOCKS__ = {
         {
           "name": "Iron Bars",
           "tier": "B"
+        }
+      ]
+    },
+    {
+      "name": "Tuff",
+      "blocks": [
+        {
+          "name": "Tuff Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Tuff Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Tuff Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Tuff",
+          "isNew": true
+        },
+        {
+          "name": "Polished Tuff",
+          "isNew": true
+        },
+        {
+          "name": "Polished Tuff Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Tuff Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Tuff Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Tuff Bricks",
+          "isNew": true
+        },
+        {
+          "name": "Tuff Brick Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Tuff Brick Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Tuff Brick Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Tuff Bricks",
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "name": "Resin",
+      "blocks": [
+        {
+          "name": "Resin Bricks",
+          "isNew": true
+        },
+        {
+          "name": "Resin Brick Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Resin Brick Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Resin Brick Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Resin Bricks",
+          "isNew": true
+        }
+      ]
+    },
+    {
+      "name": "Cinnabar",
+      "blocks": [
+        {
+          "name": "Cinnabar",
+          "isNew": true
+        },
+        {
+          "name": "Cinnabar Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cinnabar Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cinnabar Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Cinnabar",
+          "isNew": true
+        },
+        {
+          "name": "Polished Cinnabar",
+          "isNew": true
+        },
+        {
+          "name": "Polished Cinnabar Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Cinnabar Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Cinnabar Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Cinnabar Bricks",
+          "isNew": true
+        },
+        {
+          "name": "Cinnabar Brick Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cinnabar Brick Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cinnabar Brick Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        }
+      ]
+    },
+    {
+      "name": "Sulfur",
+      "blocks": [
+        {
+          "name": "Sulfur",
+          "isNew": true
+        },
+        {
+          "name": "Sulfur Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Sulfur Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Sulfur Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Sulfur",
+          "isNew": true
+        },
+        {
+          "name": "Polished Sulfur",
+          "isNew": true
+        },
+        {
+          "name": "Polished Sulfur Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Sulfur Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Sulfur Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Sulfur Bricks",
+          "isNew": true
+        },
+        {
+          "name": "Sulfur Brick Stairs",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Sulfur Brick Slab",
+          "isNew": true,
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Sulfur Brick Wall",
+          "isNew": true,
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Potent Sulfur",
+          "isNew": true
         }
       ]
     }

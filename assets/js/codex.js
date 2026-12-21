@@ -12,23 +12,8 @@
   }
   function fmt(str, vars){ return String(str).replace(/\{(\w+)\}/g, (m,k) => (vars && vars[k] != null) ? vars[k] : m); }
 
-  const TYPE_KEYS = ['spell','weapon','armor'];
-  const typeColor = {
-    spell: 'var(--sigil-spell)',
-    weapon: 'var(--sigil-weapon)',
-    armor: 'var(--sigil-armor)'
-  };
-  const typeLabelKey = {
-    spell: 'typeSpell',
-    weapon: 'typeWeapon',
-    armor: 'typeArmor'
-  };
-
   // ---- inline SVG icons (replace the emoji glyphs) ----
   const ICONS = {
-    spell: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.4 4.8 3.6 8 8 8-4.4.4-7.6 3.6-8 8-.4-4.4-3.6-7.6-8-8 4.4-.4 7.6-3.6 8-8z"/></svg>',
-    weapon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 4 7V3h4l10.5 10.5"/><path d="m13 19 6-6"/><path d="m16 16 5 5"/><path d="m19.5 20.5 1-1"/></svg>',
-    armor: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7.5-3.5 7.5-9.5V5L12 2.5 4.5 5v7.5C4.5 18.5 12 22 12 22z"/></svg>',
     star: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z"/></svg>',
     favOn: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.3l6.5-.9z"/></svg>',
     favOff: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.6 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
@@ -36,12 +21,6 @@
     moon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
     book: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></svg>'
   };
-  const typeIcon = {
-    spell: ICONS.spell,
-    weapon: ICONS.weapon,
-    armor: ICONS.armor
-  };
-
   const legendGrid = document.getElementById('legend-grid');
 
   // ---- meta line ----
@@ -102,20 +81,18 @@
   try { const a = JSON.parse(localStorage.getItem(FAV_KEY)); if (Array.isArray(a)) favorites = new Set(a); } catch(e){}
   function saveFav(){ try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch(e){} }
 
-  // ---- browse filters (type / key section / favorites) ----
+  // ---- browse filters (key section / favorites) ----
   const sectionLabel = s => s.replace(/\s*Key Essences$/i, '').trim(); // "Tempest Key Essences" -> "Tempest"
   // newest key first, whatever the data order (essences stay append-only:
   // build share links encode them by index, so never reorder data.js)
   const SECTION_ORDER = ['Origin','Tempest','Paradox','Dimensional','Inferno','Chaos'];
   const SECTIONS = [...new Set(essences.map(e => e.section).filter(Boolean))]
     .sort((a,b) => SECTION_ORDER.indexOf(sectionLabel(a)) - SECTION_ORDER.indexOf(sectionLabel(b)));
-  const filterType = new Set();
   const filterSection = new Set();
   let favView = false;
   let filterTier = null; // price tier picked in the legend (e.g. "SS"), or null
-  function typesOfE(e){ return (e.type||'').split(',').map(s => s.trim()).filter(Boolean); }
   function hasTier(e, tier){ return (e.prices || []).some(p => (p || '').trim() === tier); }
-  function anyFilter(){ return filterType.size || filterSection.size || favView || filterTier; }
+  function anyFilter(){ return filterSection.size || favView || filterTier; }
 
   function escapeHtml(s){
     return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -157,12 +134,6 @@
   function renderCard(e, idx){
     const key = e.name;
     const isOpen = openCardKey === key;
-    const types = (e.type||'').split(',').map(s => s.trim()).filter(c => TYPE_KEYS.includes(c));
-    const primaryType = types[0] || '';
-    const color = typeColor[primaryType] || 'var(--gold)';
-
-    const typeBadges = types.map(t => `<span class="type-badge" style="color:${typeColor[t]}" title="${escapeHtml(tr(typeLabelKey[t]))}">${typeIcon[t]||''}</span>`).join('');
-
     const capNote = e.cap ? `<div class="cap-note">${escapeHtml(fmt(tr('capNote'), {cap: e.cap, lvl: levelLabelFromCap(e.cap)}))}</div>` : '';
 
     // certaines données ont des surnoms en double (ex. « Increased Arrow Damage ») :
@@ -204,13 +175,12 @@
       : '';
 
     return `
-      <article class="essence-card${hasDetail ? ' has-detail' : ''}${expanded ? ' open' : ''}" data-key="${escapeHtml(key)}" style="--type-color:${color}">
+      <article class="essence-card${hasDetail ? ' has-detail' : ''}${expanded ? ' open' : ''}" data-key="${escapeHtml(key)}">
         <div class="card-top">
           <div>
             <div class="card-heading">
               <h3 class="card-name">${escapeHtml(e.name)}</h3>
               ${e.isNew ? `<span class="new-badge">${escapeHtml(tr('newBadge'))}</span>` : ''}
-              <span class="card-types">${typeBadges}</span>
             </div>
             ${e.section ? `<div class="card-section">${escapeHtml(e.section)}</div>` : ''}
           </div>
@@ -258,7 +228,6 @@
       ? runSearch(searchInput.value)
       : essences.slice().sort((a,b) => a.name.localeCompare(b.name));
     if (favView) list = list.filter(e => favorites.has(e.name));
-    if (filterType.size) list = list.filter(e => typesOfE(e).some(t => filterType.has(t)));
     if (filterSection.size) list = list.filter(e => filterSection.has(e.section));
     if (filterTier) list = list.filter(e => hasTier(e, filterTier));
     return list;
@@ -272,13 +241,10 @@
       tier = `<button class="filter-chip active tier" type="button" data-tier-clear title="${escapeHtml(tr('tierClear'))}" aria-label="${escapeHtml(tr('tierClear') + ' (' + chip + ')')}"><span>${escapeHtml(chip)}</span><span class="chip-close" aria-hidden="true">×</span></button><span class="filter-sep"></span>`;
     }
     const fav = `<button class="filter-chip fav${favView?' active':''}" type="button" data-filter="fav" aria-pressed="${favView}">${favView?ICONS.favOn:ICONS.favOff}<span>${escapeHtml(tr('favFilter'))}${favorites.size?` (${favorites.size})`:''}</span></button>`;
-    const types = TYPE_KEYS.map(t =>
-      `<button class="filter-chip${filterType.has(t)?' active':''}" type="button" data-type="${t}" aria-pressed="${filterType.has(t)}">${typeIcon[t]}<span>${escapeHtml(tr(typeLabelKey[t]))}</span></button>`
-    ).join('');
     const sections = SECTIONS.map(sec =>
       `<button class="filter-chip${filterSection.has(sec)?' active':''}" type="button" data-section="${escapeHtml(sec)}" aria-pressed="${filterSection.has(sec)}">${escapeHtml(sectionLabel(sec))}</button>`
     ).join('');
-    filterBar.innerHTML = tier + fav + '<span class="filter-sep"></span>' + types + '<span class="filter-sep"></span>' + sections;
+    filterBar.innerHTML = tier + fav + '<span class="filter-sep"></span>' + sections;
   }
 
   function render(){
@@ -317,11 +283,10 @@
   }
 
   filterBar.addEventListener('click', (ev) => {
-    const c = ev.target.closest('[data-filter],[data-type],[data-section],[data-tier-clear]');
+    const c = ev.target.closest('[data-filter],[data-section],[data-tier-clear]');
     if (!c) return;
     if (c.hasAttribute('data-tier-clear')){ filterTier = null; }
     else if (c.hasAttribute('data-filter')){ favView = !favView; }
-    else if (c.hasAttribute('data-type')){ const t = c.getAttribute('data-type'); filterType.has(t) ? filterType.delete(t) : filterType.add(t); }
     else if (c.hasAttribute('data-section')){ const s = c.getAttribute('data-section'); filterSection.has(s) ? filterSection.delete(s) : filterSection.add(s); }
     lastRandom = null;
     render();
@@ -358,7 +323,7 @@
   resultsEl.addEventListener('click', (ev) => {
     if (ev.target.closest('[data-clear-all]')){
       searchInput.value = ''; favView = false;
-      filterType.clear(); filterSection.clear(); filterTier = null;
+      filterSection.clear(); filterTier = null;
       lastRandom = null; render(); searchInput.focus();
       return;
     }
@@ -382,19 +347,12 @@
     if (caretBtn) caretBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
   });
 
-  const RANDOM_POOLS = {
-    all: () => true,
-    weapon: e => (e.type||'').includes('weapon'),
-    spell: e => (e.type||'').includes('spell')
-  };
   const REROLL_BTNS = [
-    ['all', 'randomEssence', ICONS.star],
-    ['weapon', 'randomWeapon', ICONS.weapon],
-    ['spell', 'randomSpell', ICONS.spell]
+    ['all', 'randomEssence', ICONS.star]
   ];
 
   function pickRandom(key){
-    const pool = essences.filter(RANDOM_POOLS[key] || RANDOM_POOLS.all);
+    const pool = essences;
     if (!pool.length) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];
     lastRandom = key;
@@ -405,8 +363,6 @@
   }
 
   document.getElementById('random-btn').addEventListener('click', () => pickRandom('all'));
-  document.getElementById('surprise-btn').addEventListener('click', () => pickRandom('weapon'));
-  document.getElementById('surprise-spell-btn').addEventListener('click', () => pickRandom('spell'));
 
   // ---- theme toggle (dark / light) ----
   const THEME_KEY = 'minewind-theme';

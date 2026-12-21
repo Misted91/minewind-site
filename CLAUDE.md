@@ -60,6 +60,11 @@ sert le dossier. Pas d'étape de compilation.
   des globals (`window.__MINEWIND_DATA__`, `window.__STRINGS__`). Garder des
   `<script>` classiques pour rester compatible `file://`. Ne pas introduire
   `import`/`export` sans passer le site sous serveur HTTP.
+- **Type d'essence non affiché** (décision d'Aurélien le 2026-12-21) :
+  weapon/armor/spell ne s'affichent nulle part dans l'UI (ni badges, ni
+  filtres, ni boutons aléatoires par type, ni méta Trade, ni code couleur).
+  Le champ `type` de `data.js` reste interne : logique Loadout par
+  emplacement, validation Trade. Ne pas réintroduire l'affichage sans demande.
 - **Langue** : site en anglais uniquement (pas de sélecteur). Les
   noms/descriptions d'essences restent tels quels. Les valeurs de légende sont
   stockées en français dans `data.js` ; `strings.js` fournit `orLess` /

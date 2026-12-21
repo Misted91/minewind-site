@@ -28,12 +28,6 @@
     var d = window.__MINEWIND_DATA__;
     return (d && d.essences) || [];
   }
-  function sigil(type){
-    var t = (type || '').split(',')[0];
-    if (t === 'armor') return 'var(--sigil-armor)';
-    if (t === 'weapon') return 'var(--sigil-weapon)';
-    return 'var(--sigil-spell)';
-  }
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
@@ -114,7 +108,7 @@
     var q = norm(query);
     menu.innerHTML = curOpts.map(function(e, i){
       return '<div class="esspick-opt" role="option" data-i="' + i + '">' +
-               '<span class="esspick-dot" style="background:' + sigil(e.type) + '"></span>' +
+               '<span class="esspick-dot"></span>' +
                '<span class="esspick-name">' + mark(e.name, q) + '</span>' +
                '<span class="esspick-sec">' + escapeHtml((e.section || '').replace(/ Key Essences?$/i, '')) + '</span>' +
              '</div>';

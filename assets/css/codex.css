@@ -313,7 +313,7 @@
 .detail-clip{ overflow:hidden; min-height:0; visibility:hidden; transition: visibility 0s linear 0.4s; }
 .essence-card.open .detail-clip{ visibility:visible; transition-delay:0s; }
 
-/* ---------- Filter bar (type / section / favorites) ---------- */
+/* ---------- Filter bar (section / favorites) ---------- */
 .filter-bar{
   display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px;
   margin:0 0 8px;
@@ -376,7 +376,6 @@
   letter-spacing:-0.01em;
   line-height:1.3;
 }
-.card-types{ display:inline-flex; gap:5px; }
 .new-badge{
   font-family: var(--font-mono);
   font-size:var(--text-xs);

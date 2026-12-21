@@ -5,8 +5,6 @@ window.__STRINGS__ = {
   docTitle: 'Codex of Essences — Minewind',
   title: 'Codex of Essences',
   randomEssence: 'Random essence',
-  randomWeapon: 'A random weapon',
-  randomSpell: 'A random spell',
   rerollLabel: 'Re-roll:',
   footer1: 'Data extracted from Minewind price & description files — {n} essences listed.',
   essencesWord: 'essences',
@@ -28,9 +26,6 @@ window.__STRINGS__ = {
   levelWord: 'Level',
   flipDetails: 'Details',
   flipBack: 'Back',
-  typeSpell: 'Spell',
-  typeWeapon: 'Weapon',
-  typeArmor: 'Armor',
   orLess: 'or less',
   notTraded: 'Not yet traded',
   favTitle: 'Add / remove from favorites',
@@ -59,7 +54,7 @@ window.__STRINGS__ = {
     },
     essence: {
       title: 'Essences',
-      body: 'Essences are green books that grant powers. You apply them to armor or weapons using an anvil.'
+      body: 'Essences are green books that grant powers. You apply them to your gear using an anvil.'
     },
     dura: {
       title: 'Durability',

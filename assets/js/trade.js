@@ -271,8 +271,7 @@
 
     if (e) {
       card.appendChild(el('p', 'trade-card-meta',
-        (e.section || '').replace(/ Key Essences?$/i, '') +
-        (e.type ? ' · ' + e.type.replace(',', ' / ') : '')));
+        (e.section || '').replace(/ Key Essences?$/i, '')));
     }
 
     var priceRow = el('div', 'trade-price-row');

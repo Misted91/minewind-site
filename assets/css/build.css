@@ -334,7 +334,7 @@ html[data-theme="light"] .esspick-menu{
   transition: background 0.1s ease;
 }
 .esspick-opt.active{ background: var(--accent-soft); }
-.esspick-dot{ flex:none; width:8px; height:8px; border-radius:50%; }
+.esspick-dot{ flex:none; width:8px; height:8px; border-radius:50%; background:var(--accent); }
 .esspick-name{
   flex:1; min-width:0;
   font-size:14px; color: var(--text-dim);

@@ -29,10 +29,7 @@
   --gold-bright:#f4d38c;
 
   /* ---- Sigils par type d'essence ---- */
-  --sigil-spell:#a68bff;      /* sort — arcane */
-  --sigil-weapon:#ef6f63;     /* arme — braise */
-  --sigil-armor:#57cd8f;      /* armure — jade */
-  /* ---- Couleurs d'état (ne pas réutiliser les sigils de type pour ça) ---- */
+  /* ---- Couleurs d'état ---- */
   --danger:#ef6b6f;           /* erreurs, actions destructives, expiration */
   --success:#57cd8f;          /* confirmations, validation, badge vérifié */
   --warning:#e8a13a;          /* maintenance serveur, états intermédiaires */
@@ -96,9 +93,6 @@ html[data-theme="light"]{
   --accent-line: rgba(183,132,42,0.40);
   --gold-bright:#7d5813;
 
-  --sigil-spell:#6d4ce0;
-  --sigil-weapon:#c23a30;     /* ≥4.5:1 sur blanc (petits libellés) */
-  --sigil-armor:#177245;      /* ≥4.5:1 sur blanc (petits libellés) */
   --danger:#ae2a30;
   --success:#0f6a37;
   --warning:#9a5b00;
@@ -226,9 +220,4 @@ button{
   display:inline-block;
   vertical-align:-0.14em;
   flex:none;
-}
-.type-badge{
-  display:inline-flex;
-  align-items:center;
-  font-size:15px;
 }

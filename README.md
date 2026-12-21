@@ -33,7 +33,7 @@ minewind-site/
 │     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
 │     ├─ changelog.js       onglet Changelog (liste + recherche)
 │     ├─ blocks-data.js     catalogue infinity blocks (481 blocs, 32 catégories, source swrd.io)
-│     ├─ blocks.js          onglet Blocks (recherche + filtre catégorie)
+│     ├─ blocks.js          onglet Blocks (recherche + filtres catégorie/tier de prix)
 │     ├─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
 │     ├─ trade.js           annonces Trade (Supabase public.listings)
 │     └─ server-status.js   statut serveur Minewind via api.mcsrvstat.us (60 s)
@@ -86,7 +86,12 @@ Update procedure:
 
 Source: https://swrd.io/guides/infinity-blocks/ (community catalog,
 transcribed 2026-12-22). Data lives in `assets/js/blocks-data.js`:
-481 blocks in 32 categories, names only — no prices (the community
-price spreadsheet was not transcribed). The file is append-only: add
+481 blocks in 32 categories. Prices are indicative community tiers
+from the "Infinity Block price chart by DjX and Patchika" spreadsheet
+(AAA = 7s ... C = at most 32 dragon eggs; 1s = 64 dragon eggs),
+transcribed 2026-12-22: 335 blocks have a spreadsheet tier, 120 more
+use its generic slab/stairs (20-32 dragon eggs) and wall (25-32)
+rules, and 26 have no price yet. Spreadsheet rows for blocks outside
+the catalog are not shown. The file is append-only: add
 new blocks at the end of their category, never reorder. In game, the
 blocks come from the Malphas Key, opened at `/warp auction-house`.

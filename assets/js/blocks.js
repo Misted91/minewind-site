@@ -1,11 +1,16 @@
 /* blocks.js — Blocks tab: Infinity Block catalog (blocks-data.js),
-   search by name + category filter, sections per category. Names only. */
+   search by name + category/tier filters, sections per category.
+   Prices are community tiers (DjX & Patchika spreadsheet) with a
+   generic slab/stairs/wall fallback; unpriced blocks show no price. */
 (function () {
   'use strict';
   var root = document.getElementById('blocks-inner');
   if (!root) return;
   var data = window.__BLOCKS__ || { categories: [] };
   var categories = data.categories || [];
+  var legend = data.tierLegend || [];
+  var tierValue = {};
+  legend.forEach(function (r) { tierValue[r.tier] = r.value; });
   var total = categories.reduce(function (n, c) { return n + c.blocks.length; }, 0);
 
   function esc(s) {
@@ -13,18 +18,33 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  function nameOf(b) { return typeof b === 'string' ? b : b.name; }
 
-  var options = '<option value="">All categories</option>' + categories.map(function (c) {
+  var catOptions = '<option value="">All categories</option>' + categories.map(function (c) {
     return '<option value="' + esc(c.name) + '">' + esc(c.name) + ' (' + c.blocks.length + ')</option>';
   }).join('');
+  var tierOptions = '<option value="">All tiers</option>' + legend.map(function (r) {
+    return '<option value="' + esc(r.tier) + '">' + esc(r.tier) + ' — ' + esc(r.value) + '</option>';
+  }).join('') + '<option value="generic">Slabs / stairs / walls</option>' +
+    '<option value="none">No price yet</option>';
+
+  var legendHtml = legend.map(function (r) {
+    return '<span class="blocks-legend-item"><span class="blocks-tier">' + esc(r.tier) +
+      '</span> ' + esc(r.value) + '</span>';
+  }).join('') +
+    '<span class="blocks-legend-item">Slabs &amp; stairs 20–32 dragon eggs</span>' +
+    '<span class="blocks-legend-item">Walls 25–32 dragon eggs</span>';
 
   root.innerHTML =
     '<div class="view-head"><div class="view-head-main">' +
       '<h2 class="view-title">Infinity Blocks</h2>' +
       '<p class="view-intro">Every block the Malphas Key can give, opened at ' +
-      '<code>/warp auction-house</code>. Community catalog — names only, no prices yet. ' +
-      'Catalog transcribed from <a href="' + esc(data.source || 'https://swrd.io/guides/infinity-blocks/') +
-      '" target="_blank" rel="noopener">swrd.io</a>.</p>' +
+      '<code>/warp auction-house</code>. Catalog transcribed from <a href="' +
+      esc(data.source || 'https://swrd.io/guides/infinity-blocks/') +
+      '" target="_blank" rel="noopener">swrd.io</a>; prices are indicative community ' +
+      'tiers from the <a href="' + esc(data.priceSource || '#') +
+      '" target="_blank" rel="noopener">Infinity Block price chart by DjX and Patchika</a> ' +
+      '(1s = 1 stack = 64 dragon eggs).</p>' +
     '</div></div>' +
     '<div class="blocks-controls">' +
       '<div class="search-shell blocks-search"><div class="search-frame">' +
@@ -32,25 +52,48 @@
         '<input type="search" id="blocks-search-input" placeholder="Oak planks, quartz, coral…" aria-label="Search infinity blocks" autocomplete="off" spellcheck="false" enterkeyhint="search">' +
         '<span class="search-count" id="blocks-count" aria-live="polite"></span>' +
       '</div></div>' +
-      '<select class="blocks-cat-select" id="blocks-cat" aria-label="Filter by category">' + options + '</select>' +
+      '<select class="blocks-cat-select" id="blocks-cat" aria-label="Filter by category">' + catOptions + '</select>' +
+      '<select class="blocks-cat-select blocks-tier-select" id="blocks-tier" aria-label="Filter by price tier">' + tierOptions + '</select>' +
     '</div>' +
+    '<div class="blocks-legend" aria-label="Price tier legend">' + legendHtml + '</div>' +
     '<div id="blocks-list"></div>';
 
   var list = root.querySelector('#blocks-list');
   var input = root.querySelector('#blocks-search-input');
   var select = root.querySelector('#blocks-cat');
+  var tierSelect = root.querySelector('#blocks-tier');
   var count = root.querySelector('#blocks-count');
+
+  function priceHtml(b) {
+    if (b.tier) {
+      return '<span class="block-price"><span class="blocks-tier">' + esc(b.tier) +
+        '</span> <span class="block-price-value">' + esc(tierValue[b.tier] || '') + '</span></span>';
+    }
+    if (b.genericPrice) {
+      return '<span class="block-price block-price-generic">' + esc(b.genericPrice) + '</span>';
+    }
+    return '<span class="block-price block-price-none" aria-label="No price yet">—</span>';
+  }
+
+  function matchesTier(b, tier) {
+    if (!tier) return true;
+    if (tier === 'generic') return !!b.genericPrice;
+    if (tier === 'none') return !b.tier && !b.genericPrice;
+    return b.tier === tier;
+  }
 
   function render() {
     var q = (input.value || '').trim().toLowerCase();
     var words = q ? q.split(/\s+/) : [];
     var cat = select.value;
+    var tier = tierSelect.value;
     var shown = 0;
     var html = categories.map(function (c) {
       if (cat && c.name !== cat) return '';
       var blocks = c.blocks.filter(function (b) {
+        if (!matchesTier(b, tier)) return false;
         if (!words.length) return true;
-        var hay = (b + ' ' + c.name).toLowerCase();
+        var hay = (nameOf(b) + ' ' + c.name).toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
       if (!blocks.length) return '';
@@ -59,7 +102,8 @@
         '<h3 class="blocks-cat-title">' + esc(c.name) +
         ' <span class="blocks-cat-count">' + blocks.length + '</span></h3>' +
         '<div class="blocks-grid">' + blocks.map(function (b) {
-          return '<div class="block-tile">' + esc(b) + '</div>';
+          return '<div class="block-tile"><span class="block-name">' + esc(nameOf(b)) +
+            '</span>' + priceHtml(b) + '</div>';
         }).join('') + '</div></section>';
     }).join('');
     count.textContent = shown === total
@@ -72,6 +116,7 @@
       if (clear) clear.addEventListener('click', function () {
         input.value = '';
         select.value = '';
+        tierSelect.value = '';
         render();
         input.focus();
       });
@@ -82,5 +127,6 @@
 
   input.addEventListener('input', render);
   select.addEventListener('change', render);
+  tierSelect.addEventListener('change', render);
   render();
 })();

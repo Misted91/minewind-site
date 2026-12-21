@@ -52,11 +52,16 @@ sert le dossier. Pas d'étape de compilation.
     les dates/`id`, prépendre les nouvelles entrées, bumper `updated` et le
     cache-busting, republier ; rien de nouveau = rien changer.
   - `blocks-data.js` / `blocks.js` : onglet Blocks, catalogue des
-    infinity blocks (481 blocs, 32 catégories, noms uniquement, aucun
-    prix) transcrit le 2026-12-22 depuis le catalogue communautaire
-    https://swrd.io/guides/infinity-blocks/. **Append-only** comme les
-    autres données : ajouter en fin de catégorie, ne jamais réordonner.
-    En jeu : Malphas Key ouverte à `/warp auction-house`.
+    infinity blocks (481 blocs, 32 catégories) transcrit le 2026-12-22
+    depuis le catalogue communautaire
+    https://swrd.io/guides/infinity-blocks/, prix communautaires
+    indicatifs du tableur « Infinity Block price chart by DjX and
+    Patchika » transcrit le même jour (tiers AAA=7s … C=≤32 dragon
+    eggs, 1s=64 ; 335 tiers spécifiques, 120 prix génériques
+    slabs/stairs 20–32 et walls 25–32, 26 sans prix ; les lignes du
+    tableur hors catalogue 481 ne sont pas affichées). **Append-only**
+    comme les autres données : ajouter en fin de catégorie, ne jamais
+    réordonner. En jeu : Malphas Key ouverte à `/warp auction-house`.
 - `csv/` : sources brutes (`prices`, `aliases`, `explanations`) ayant servi à
   produire `data.js`.
 - `README.md` : doc utilisateur de la structure.

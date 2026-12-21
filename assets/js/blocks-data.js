@@ -1,652 +1,2115 @@
 /* blocks-data.js — Infinity Block catalog (481 blocks, 32 categories).
-   Source: community catalog at https://swrd.io/guides/infinity-blocks/
-   transcribed 2026-12-22. Names and categories only; no prices.
+   Catalog source: community catalog at https://swrd.io/guides/infinity-blocks/
+   transcribed 2026-12-22. Prices: community spreadsheet
+   "Infinity Block price chart by DjX and Patchika" (priceSource below),
+   transcribed 2026-12-22; tier legend AAA=7s ... C=<=32 dragon eggs.
+   Blocks without a spreadsheet row fall back to its generic rules
+   (slabs/stairs 20-32 dragon eggs, walls 25-32) in genericPrice;
+   the rest have no price. No price is invented.
    APPEND-ONLY: never reorder or insert in the middle of a category —
    add new blocks at the end of their category (or a new category at
    the end) so any future index-based references stay valid. */
 window.__BLOCKS__ = {
-  source: 'https://swrd.io/guides/infinity-blocks/',
-  updated: '2026-12-22',
-  categories:   [
+  "source": "https://swrd.io/guides/infinity-blocks/",
+  "updated": "2026-12-22",
+  "priceSource": "https://docs.google.com/spreadsheets/d/1oQQdgtUN_ew87snt1bE3UBAmUBDESP96eShynjfpbj8/edit?pli=1&gid=0#gid=0",
+  "priceSourceName": "Infinity Block price chart by DjX and Patchika",
+  "priceUpdated": "2026-12-22",
+  "tierLegend": [
+    {
+      "tier": "AAA",
+      "value": "7s"
+    },
+    {
+      "tier": "AA",
+      "value": "6s"
+    },
+    {
+      "tier": "A",
+      "value": "5s"
+    },
+    {
+      "tier": "BBB",
+      "value": "4s"
+    },
+    {
+      "tier": "BB",
+      "value": "3s"
+    },
+    {
+      "tier": "B",
+      "value": "2s"
+    },
+    {
+      "tier": "CC",
+      "value": "1s–1.5s"
+    },
+    {
+      "tier": "C",
+      "value": "≤32 dragon eggs"
+    }
+  ],
+  "genericPrices": {
+    "slabsStairs": "20–32 dragon eggs",
+    "walls": "25–32 dragon eggs"
+  },
+  "categories": [
     {
       "name": "Wood",
       "blocks": [
-        "Oak Leaves",
-        "Oak Log",
-        "Oak Wood",
-        "Stripped Oak Log",
-        "Stripped Oak Wood",
-        "Oak Planks",
-        "Oak Stairs",
-        "Oak Slab",
-        "Oak Fence",
-        "Acacia Leaves",
-        "Acacia Log",
-        "Acacia Wood",
-        "Stripped Acacia Log",
-        "Stripped Acacia Wood",
-        "Acacia Planks",
-        "Acacia Stairs",
-        "Acacia Slab",
-        "Acacia Fence",
-        "Birch Leaves",
-        "Birch Log",
-        "Birch Wood",
-        "Stripped Birch Log",
-        "Stripped Birch Wood",
-        "Birch Planks",
-        "Birch Stairs",
-        "Birch Slab",
-        "Birch Fence",
-        "Dark Oak Leaves",
-        "Dark Oak Log",
-        "Dark Oak Wood",
-        "Stripped Dark Oak Log",
-        "Stripped Dark Oak Wood",
-        "Dark Oak Planks",
-        "Dark Oak Stairs",
-        "Dark Oak Slab",
-        "Dark Oak Fence",
-        "Jungle Leaves",
-        "Jungle Log",
-        "Jungle Wood",
-        "Stripped Jungle Log",
-        "Stripped Jungle Wood",
-        "Jungle Planks",
-        "Jungle Stairs",
-        "Jungle Slab",
-        "Jungle Fence",
-        "Mangrove Leaves",
-        "Mangrove Log",
-        "Mangrove Wood",
-        "Stripped Mangrove Log",
-        "Stripped Mangrove Wood",
-        "Mangrove Planks",
-        "Mangrove Stairs",
-        "Mangrove Slab",
-        "Mangrove Fence",
-        "Spruce Leaves",
-        "Spruce Log",
-        "Spruce Wood",
-        "Stripped Spruce Log",
-        "Stripped Spruce Wood",
-        "Spruce Planks",
-        "Spruce Stairs",
-        "Spruce Slab",
-        "Spruce Fence",
-        "Cherry Leaves",
-        "Cherry Log",
-        "Cherry Wood",
-        "Stripped Cherry Log",
-        "Stripped Cherry Wood",
-        "Cherry Planks",
-        "Cherry Stairs",
-        "Cherry Slab",
-        "Cherry Fence",
-        "Warped Wart Block",
-        "Warped Stem",
-        "Warped Hyphae",
-        "Stripped Warped Stem",
-        "Stripped Warped Hyphae",
-        "Warped Planks",
-        "Warped Stairs",
-        "Warped Slab",
-        "Warped Fence",
-        "Nether Wart Block",
-        "Crimson Stem",
-        "Crimson Hyphae",
-        "Stripped Crimson Stem",
-        "Stripped Crimson Hyphae",
-        "Crimson Planks",
-        "Crimson Stairs",
-        "Crimson Slab",
-        "Crimson Fence"
+        {
+          "name": "Oak Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Oak Log",
+          "tier": "B"
+        },
+        {
+          "name": "Oak Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Oak Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Oak Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Oak Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Oak Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Oak Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Oak Fence"
+        },
+        {
+          "name": "Acacia Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Acacia Log",
+          "tier": "B"
+        },
+        {
+          "name": "Acacia Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Acacia Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Acacia Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Acacia Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Acacia Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Acacia Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Acacia Fence"
+        },
+        {
+          "name": "Birch Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Birch Log",
+          "tier": "B"
+        },
+        {
+          "name": "Birch Wood",
+          "tier": "B"
+        },
+        {
+          "name": "Stripped Birch Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Birch Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Birch Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Birch Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Birch Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Birch Fence"
+        },
+        {
+          "name": "Dark Oak Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Dark Oak Log",
+          "tier": "B"
+        },
+        {
+          "name": "Dark Oak Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Dark Oak Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Dark Oak Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Dark Oak Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Dark Oak Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Dark Oak Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Dark Oak Fence"
+        },
+        {
+          "name": "Jungle Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Jungle Log",
+          "tier": "B"
+        },
+        {
+          "name": "Jungle Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Jungle Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Jungle Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Jungle Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Jungle Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Jungle Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Jungle Fence"
+        },
+        {
+          "name": "Mangrove Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Mangrove Log",
+          "tier": "B"
+        },
+        {
+          "name": "Mangrove Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Mangrove Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Mangrove Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Mangrove Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Mangrove Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mangrove Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mangrove Fence"
+        },
+        {
+          "name": "Spruce Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Spruce Log",
+          "tier": "B"
+        },
+        {
+          "name": "Spruce Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Spruce Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Spruce Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Spruce Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Spruce Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Spruce Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Spruce Fence"
+        },
+        {
+          "name": "Cherry Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Cherry Log",
+          "tier": "B"
+        },
+        {
+          "name": "Cherry Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Cherry Log",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Cherry Wood",
+          "tier": "CC"
+        },
+        {
+          "name": "Cherry Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Cherry Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cherry Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cherry Fence"
+        },
+        {
+          "name": "Warped Wart Block",
+          "tier": "C"
+        },
+        {
+          "name": "Warped Stem",
+          "tier": "CC"
+        },
+        {
+          "name": "Warped Hyphae",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Warped Stem",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Warped Hyphae",
+          "tier": "CC"
+        },
+        {
+          "name": "Warped Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Warped Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Warped Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Warped Fence"
+        },
+        {
+          "name": "Nether Wart Block",
+          "tier": "C"
+        },
+        {
+          "name": "Crimson Stem",
+          "tier": "CC"
+        },
+        {
+          "name": "Crimson Hyphae",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Crimson Stem",
+          "tier": "CC"
+        },
+        {
+          "name": "Stripped Crimson Hyphae",
+          "tier": "CC"
+        },
+        {
+          "name": "Crimson Planks",
+          "tier": "CC"
+        },
+        {
+          "name": "Crimson Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Crimson Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Crimson Fence"
+        }
       ]
     },
     {
       "name": "Terracotta",
       "blocks": [
-        "Terracotta",
-        "White Terracotta",
-        "Light Gray Terracotta",
-        "Gray Terracotta",
-        "Black Terracotta",
-        "Brown Terracotta",
-        "Red Terracotta",
-        "Orange Terracotta",
-        "Yellow Terracotta",
-        "Lime Terracotta",
-        "Green Terracotta",
-        "Cyan Terracotta",
-        "Light Blue Terracotta",
-        "Blue Terracotta",
-        "Purple Terracotta",
-        "Magenta Terracotta",
-        "Pink Terracotta"
+        {
+          "name": "Terracotta"
+        },
+        {
+          "name": "White Terracotta",
+          "tier": "BB"
+        },
+        {
+          "name": "Light Gray Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Gray Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Black Terracotta",
+          "tier": "BB"
+        },
+        {
+          "name": "Brown Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Red Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Orange Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Yellow Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Lime Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Green Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Cyan Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Light Blue Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Blue Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Purple Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Magenta Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Pink Terracotta",
+          "tier": "B"
+        }
       ]
     },
     {
       "name": "Glazed Terracotta",
       "blocks": [
-        "White Glazed Terracotta",
-        "Light Gray Glazed Terracotta",
-        "Gray Glazed Terracotta",
-        "Black Glazed Terracotta",
-        "Brown Glazed Terracotta",
-        "Red Glazed Terracotta",
-        "Orange Glazed Terracotta",
-        "Yellow Glazed Terracotta",
-        "Lime Glazed Terracotta",
-        "Green Glazed Terracotta",
-        "Cyan Glazed Terracotta",
-        "Light Blue Glazed Terracotta",
-        "Blue Glazed Terracotta",
-        "Purple Glazed Terracotta",
-        "Magenta Glazed Terracotta",
-        "Pink Glazed Terracotta"
+        {
+          "name": "White Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Light Gray Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Gray Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Black Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Brown Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Red Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Orange Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Yellow Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Lime Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Green Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Cyan Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Light Blue Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Blue Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Purple Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Magenta Glazed Terracotta",
+          "tier": "B"
+        },
+        {
+          "name": "Pink Glazed Terracotta",
+          "tier": "B"
+        }
       ]
     },
     {
       "name": "Glass",
       "blocks": [
-        "Glass",
-        "White Stained Glass",
-        "Light Gray Stained Glass",
-        "Gray Stained Glass",
-        "Black Stained Glass",
-        "Brown Stained Glass",
-        "Red Stained Glass",
-        "Orange Stained Glass",
-        "Yellow Stained Glass",
-        "Lime Stained Glass",
-        "Green Stained Glass",
-        "Cyan Stained Glass",
-        "Light Blue Stained Glass",
-        "Blue Stained Glass",
-        "Purple Stained Glass",
-        "Magenta Stained Glass",
-        "Pink Stained Glass",
-        "Tinted Glass"
+        {
+          "name": "Glass",
+          "tier": "BB"
+        },
+        {
+          "name": "White Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Light Gray Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Gray Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Black Stained Glass",
+          "tier": "B"
+        },
+        {
+          "name": "Brown Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Red Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Orange Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Yellow Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Lime Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Green Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Cyan Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Light Blue Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Blue Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Purple Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Magenta Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Pink Stained Glass",
+          "tier": "CC"
+        },
+        {
+          "name": "Tinted Glass",
+          "tier": "B"
+        }
       ]
     },
     {
       "name": "Glass Panes",
       "blocks": [
-        "Glass Pane",
-        "White Stained Glass Pane",
-        "Light Gray Stained Glass Pane",
-        "Gray Stained Glass Pane",
-        "Black Stained Glass Pane",
-        "Brown Stained Glass Pane",
-        "Red Stained Glass Pane",
-        "Orange Stained Glass Pane",
-        "Yellow Stained Glass Pane",
-        "Lime Stained Glass Pane",
-        "Green Stained Glass Pane",
-        "Cyan Stained Glass Pane",
-        "Light Blue Stained Glass Pane",
-        "Blue Stained Glass Pane",
-        "Purple Stained Glass Pane",
-        "Magenta Stained Glass Pane",
-        "Pink Stained Glass Pane"
+        {
+          "name": "Glass Pane",
+          "tier": "CC"
+        },
+        {
+          "name": "White Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Light Gray Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Gray Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Black Stained Glass Pane",
+          "tier": "CC"
+        },
+        {
+          "name": "Brown Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Red Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Orange Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Yellow Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Lime Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Green Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Cyan Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Light Blue Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Blue Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Purple Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Magenta Stained Glass Pane",
+          "tier": "C"
+        },
+        {
+          "name": "Pink Stained Glass Pane",
+          "tier": "C"
+        }
       ]
     },
     {
       "name": "Concrete",
       "blocks": [
-        "White Concrete",
-        "Light Gray Concrete",
-        "Gray Concrete",
-        "Black Concrete",
-        "Brown Concrete",
-        "Red Concrete",
-        "Orange Concrete",
-        "Yellow Concrete",
-        "Lime Concrete",
-        "Green Concrete",
-        "Cyan Concrete",
-        "Light Blue Concrete",
-        "Blue Concrete",
-        "Purple Concrete",
-        "Magenta Concrete",
-        "Pink Concrete"
+        {
+          "name": "White Concrete",
+          "tier": "BB"
+        },
+        {
+          "name": "Light Gray Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Gray Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Black Concrete",
+          "tier": "BB"
+        },
+        {
+          "name": "Brown Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Red Concrete",
+          "tier": "BB"
+        },
+        {
+          "name": "Orange Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Yellow Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Lime Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Green Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Cyan Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Light Blue Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Blue Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Purple Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Magenta Concrete",
+          "tier": "B"
+        },
+        {
+          "name": "Pink Concrete",
+          "tier": "B"
+        }
       ]
     },
     {
       "name": "Concrete Powder",
       "blocks": [
-        "White Concrete Powder",
-        "Light Gray Concrete Powder",
-        "Gray Concrete Powder",
-        "Black Concrete Powder",
-        "Brown Concrete Powder",
-        "Red Concrete Powder",
-        "Orange Concrete Powder",
-        "Yellow Concrete Powder",
-        "Lime Concrete Powder",
-        "Green Concrete Powder",
-        "Cyan Concrete Powder",
-        "Light Blue Concrete Powder",
-        "Blue Concrete Powder",
-        "Purple Concrete Powder",
-        "Magenta Concrete Powder",
-        "Pink Concrete Powder"
+        {
+          "name": "White Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Light Gray Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Gray Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Black Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Brown Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Red Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Orange Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Yellow Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Lime Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Green Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Cyan Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Light Blue Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Blue Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Purple Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Magenta Concrete Powder",
+          "tier": "CC"
+        },
+        {
+          "name": "Pink Concrete Powder",
+          "tier": "CC"
+        }
       ]
     },
     {
       "name": "Wool",
       "blocks": [
-        "White Wool",
-        "Light Gray Wool",
-        "Gray Wool",
-        "Black Wool",
-        "Brown Wool",
-        "Red Wool",
-        "Orange Wool",
-        "Yellow Wool",
-        "Lime Wool",
-        "Green Wool",
-        "Cyan Wool",
-        "Light Blue Wool",
-        "Blue Wool",
-        "Purple Wool",
-        "Magenta Wool",
-        "Pink Wool"
+        {
+          "name": "White Wool",
+          "tier": "BB"
+        },
+        {
+          "name": "Light Gray Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Gray Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Black Wool",
+          "tier": "BB"
+        },
+        {
+          "name": "Brown Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Red Wool",
+          "tier": "BB"
+        },
+        {
+          "name": "Orange Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Yellow Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Lime Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Green Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Cyan Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Light Blue Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Blue Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Purple Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Magenta Wool",
+          "tier": "B"
+        },
+        {
+          "name": "Pink Wool",
+          "tier": "B"
+        }
       ]
     },
     {
       "name": "Stone & Stone Brick",
       "blocks": [
-        "Stone",
-        "Stone Stairs",
-        "Stone Slab",
-        "Smooth Stone",
-        "Smooth Stone Slab",
-        "Stone Bricks",
-        "Cracked Stone Bricks",
-        "Chiseled Stone Bricks",
-        "Stone Brick Stairs",
-        "Stone Brick Slab",
-        "Stone Brick Wall",
-        "Mossy Stone Bricks",
-        "Mossy Stone Brick Stairs",
-        "Mossy Stone Brick Slab",
-        "Mossy Stone Brick Wall",
-        "Tuff"
+        {
+          "name": "Stone",
+          "tier": "B"
+        },
+        {
+          "name": "Stone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Stone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Smooth Stone",
+          "tier": "B"
+        },
+        {
+          "name": "Smooth Stone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Stone Bricks",
+          "tier": "AA"
+        },
+        {
+          "name": "Cracked Stone Bricks",
+          "tier": "AA"
+        },
+        {
+          "name": "Chiseled Stone Bricks",
+          "tier": "AA"
+        },
+        {
+          "name": "Stone Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Stone Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Stone Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Mossy Stone Bricks",
+          "tier": "AA"
+        },
+        {
+          "name": "Mossy Stone Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mossy Stone Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mossy Stone Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Tuff",
+          "tier": "CC"
+        }
       ]
     },
     {
       "name": "Cobblestone",
       "blocks": [
-        "Cobblestone",
-        "Cobblestone Stairs",
-        "Cobblestone Slab",
-        "Cobblestone Wall",
-        "Mossy Cobblestone",
-        "Mossy Cobblestone Stairs",
-        "Mossy Cobblestone Slab",
-        "Mossy Cobblestone Wall"
+        {
+          "name": "Cobblestone",
+          "tier": "CC"
+        },
+        {
+          "name": "Cobblestone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cobblestone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cobblestone Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Mossy Cobblestone",
+          "tier": "CC"
+        },
+        {
+          "name": "Mossy Cobblestone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mossy Cobblestone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mossy Cobblestone Wall",
+          "genericPrice": "25–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "Diorite",
       "blocks": [
-        "Diorite",
-        "Diorite Stairs",
-        "Diorite Slab",
-        "Diorite Wall",
-        "Polished Diorite",
-        "Polished Diorite Stairs",
-        "Polished Diorite Slab"
+        {
+          "name": "Diorite",
+          "tier": "CC"
+        },
+        {
+          "name": "Diorite Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Diorite Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Diorite Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Polished Diorite",
+          "tier": "CC"
+        },
+        {
+          "name": "Polished Diorite Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Diorite Slab",
+          "genericPrice": "20–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "Granite",
       "blocks": [
-        "Granite",
-        "Granite Stairs",
-        "Granite Slab",
-        "Granite Wall",
-        "Polished Granite",
-        "Polished Granite Stairs",
-        "Polished Granite Slab"
+        {
+          "name": "Granite",
+          "tier": "CC"
+        },
+        {
+          "name": "Granite Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Granite Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Granite Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Polished Granite",
+          "tier": "CC"
+        },
+        {
+          "name": "Polished Granite Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Granite Slab",
+          "genericPrice": "20–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "Andesite",
       "blocks": [
-        "Andesite",
-        "Andesite Stairs",
-        "Andesite Slab",
-        "Andesite Wall",
-        "Polished Andesite",
-        "Polished Andesite Stairs",
-        "Polished Andesite Slab"
+        {
+          "name": "Andesite",
+          "tier": "CC"
+        },
+        {
+          "name": "Andesite Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Andesite Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Andesite Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Polished Andesite",
+          "tier": "CC"
+        },
+        {
+          "name": "Polished Andesite Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Andesite Slab",
+          "genericPrice": "20–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "Mud & Brick",
       "blocks": [
-        "Packed Mud",
-        "Mud Bricks",
-        "Mud Brick Stairs",
-        "Mud Brick Slab",
-        "Mud Brick Wall",
-        "Bricks",
-        "Brick Stairs",
-        "Brick Slab",
-        "Brick Wall"
+        {
+          "name": "Packed Mud",
+          "tier": "CC"
+        },
+        {
+          "name": "Mud Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "Mud Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mud Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Mud Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "End Stone & Purpur",
       "blocks": [
-        "End Stone",
-        "End Stone Bricks",
-        "End Stone Brick Stairs",
-        "End Stone Brick Slab",
-        "End Stone Brick Wall",
-        "Purpur Block",
-        "Purpur Pillar",
-        "Purpur Stairs",
-        "Purpur Slab"
+        {
+          "name": "End Stone",
+          "tier": "CC"
+        },
+        {
+          "name": "End Stone Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "End Stone Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "End Stone Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "End Stone Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Purpur Block",
+          "tier": "B"
+        },
+        {
+          "name": "Purpur Pillar",
+          "tier": "B"
+        },
+        {
+          "name": "Purpur Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Purpur Slab",
+          "genericPrice": "20–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "Deepslate",
       "blocks": [
-        "Deepslate",
-        "Chiseled Deepslate",
-        "Reinforced Deepslate",
-        "Cobbled Deepslate",
-        "Cobbled Deepslate Stairs",
-        "Cobbled Deepslate Slab",
-        "Cobbled Deepslate Wall",
-        "Polished Deepslate",
-        "Polished Deepslate Stairs",
-        "Polished Deepslate Slab",
-        "Polished Deepslate Wall",
-        "Deepslate Bricks",
-        "Cracked Deepslate Bricks",
-        "Deepslate Brick Stairs",
-        "Deepslate Brick Slab",
-        "Deepslate Brick Wall",
-        "Deepslate Tiles",
-        "Cracked Deepslate Tiles",
-        "Deepslate Tile Stairs",
-        "Deepslate Tile Slab",
-        "Deepslate Tile Wall",
-        "Sculk"
+        {
+          "name": "Deepslate",
+          "tier": "CC"
+        },
+        {
+          "name": "Chiseled Deepslate",
+          "tier": "AA"
+        },
+        {
+          "name": "Reinforced Deepslate",
+          "tier": "BBB"
+        },
+        {
+          "name": "Cobbled Deepslate",
+          "tier": "CC"
+        },
+        {
+          "name": "Cobbled Deepslate Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cobbled Deepslate Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cobbled Deepslate Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Polished Deepslate",
+          "tier": "CC"
+        },
+        {
+          "name": "Polished Deepslate Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Deepslate Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Deepslate Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Deepslate Bricks",
+          "tier": "AA"
+        },
+        {
+          "name": "Cracked Deepslate Bricks",
+          "tier": "AA"
+        },
+        {
+          "name": "Deepslate Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Deepslate Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Deepslate Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Deepslate Tiles",
+          "tier": "AA"
+        },
+        {
+          "name": "Cracked Deepslate Tiles",
+          "tier": "AA"
+        },
+        {
+          "name": "Deepslate Tile Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Deepslate Tile Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Deepslate Tile Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Sculk",
+          "tier": "CC"
+        }
       ]
     },
     {
       "name": "Blackstone & Basalt",
       "blocks": [
-        "Blackstone",
-        "Gilded Blackstone",
-        "Blackstone Stairs",
-        "Blackstone Slab",
-        "Blackstone Wall",
-        "Polished Blackstone",
-        "Chiseled Polished Blackstone",
-        "Polished Blackstone Stairs",
-        "Polished Blackstone Slab",
-        "Polished Blackstone Wall",
-        "Polished Blackstone Bricks",
-        "Cracked Polished Blackstone Bricks",
-        "Polished Blackstone Brick Stairs",
-        "Polished Blackstone Brick Slab",
-        "Polished Blackstone Brick Wall",
-        "Basalt",
-        "Smooth Basalt",
-        "Polished Basalt"
+        {
+          "name": "Blackstone",
+          "tier": "B"
+        },
+        {
+          "name": "Gilded Blackstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Blackstone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Blackstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Blackstone Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Polished Blackstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Chiseled Polished Blackstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Polished Blackstone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Blackstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Blackstone Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Polished Blackstone Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "Cracked Polished Blackstone Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "Polished Blackstone Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Blackstone Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Polished Blackstone Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Basalt",
+          "tier": "CC"
+        },
+        {
+          "name": "Smooth Basalt",
+          "tier": "CC"
+        },
+        {
+          "name": "Polished Basalt",
+          "tier": "CC"
+        }
       ]
     },
     {
       "name": "Quartz",
       "blocks": [
-        "Block of Quartz",
-        "Quartz Stairs",
-        "Quartz Slab",
-        "Smooth Quartz",
-        "Smooth Quartz Stairs",
-        "Smooth Quartz Slab",
-        "Chiseled Quartz Block",
-        "Quartz Bricks",
-        "Quartz Pillar"
+        {
+          "name": "Block of Quartz",
+          "tier": "BBB"
+        },
+        {
+          "name": "Quartz Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Quartz Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Smooth Quartz",
+          "tier": "AAA"
+        },
+        {
+          "name": "Smooth Quartz Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Smooth Quartz Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Quartz Block",
+          "tier": "BB"
+        },
+        {
+          "name": "Quartz Bricks",
+          "tier": "BBB"
+        },
+        {
+          "name": "Quartz Pillar",
+          "tier": "BBB"
+        }
       ]
     },
     {
       "name": "Prismarine",
       "blocks": [
-        "Prismarine",
-        "Prismarine Stairs",
-        "Prismarine Slab",
-        "Prismarine Wall",
-        "Prismarine Bricks",
-        "Prismarine Brick Stairs",
-        "Prismarine Brick Slab",
-        "Dark Prismarine",
-        "Dark Prismarine Stairs",
-        "Dark Prismarine Slab"
+        {
+          "name": "Prismarine",
+          "tier": "B"
+        },
+        {
+          "name": "Prismarine Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Prismarine Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Prismarine Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Prismarine Bricks",
+          "tier": "B"
+        },
+        {
+          "name": "Prismarine Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Prismarine Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Dark Prismarine",
+          "tier": "B"
+        },
+        {
+          "name": "Dark Prismarine Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Dark Prismarine Slab",
+          "genericPrice": "20–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "Nether Blocks",
       "blocks": [
-        "Nether Bricks",
-        "Cracked Nether Bricks",
-        "Chiseled Nether Bricks",
-        "Nether Brick Stairs",
-        "Nether Brick Slab",
-        "Nether Brick Wall",
-        "Nether Brick Fence",
-        "Red Nether Bricks",
-        "Red Nether Brick Stairs",
-        "Red Nether Brick Slab",
-        "Red Nether Brick Wall",
-        "Netherrack",
-        "Crimson Nylium",
-        "Warped Nylium",
-        "Soul Sand",
-        "Soul Soil",
-        "Ancient Debris",
-        "Magma Block",
-        "Respawn Anchor",
-        "Obsidian",
-        "Crying Obsidian"
+        {
+          "name": "Nether Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "Cracked Nether Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "Chiseled Nether Bricks"
+        },
+        {
+          "name": "Nether Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Nether Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Nether Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Nether Brick Fence"
+        },
+        {
+          "name": "Red Nether Bricks",
+          "tier": "CC"
+        },
+        {
+          "name": "Red Nether Brick Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Nether Brick Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Nether Brick Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Netherrack",
+          "tier": "CC"
+        },
+        {
+          "name": "Crimson Nylium",
+          "tier": "CC"
+        },
+        {
+          "name": "Warped Nylium",
+          "tier": "CC"
+        },
+        {
+          "name": "Soul Sand",
+          "tier": "CC"
+        },
+        {
+          "name": "Soul Soil",
+          "tier": "CC"
+        },
+        {
+          "name": "Ancient Debris",
+          "tier": "AAA"
+        },
+        {
+          "name": "Magma Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Respawn Anchor"
+        },
+        {
+          "name": "Obsidian"
+        },
+        {
+          "name": "Crying Obsidian"
+        }
       ]
     },
     {
       "name": "Sandstone",
       "blocks": [
-        "Sandstone",
-        "Sandstone Stairs",
-        "Sandstone Slab",
-        "Sandstone Wall",
-        "Smooth Sandstone",
-        "Smooth Sandstone Stairs",
-        "Smooth Sandstone Slab",
-        "Cut Sandstone",
-        "Cut Sandstone Slab",
-        "Chiseled Sandstone",
-        "Sand",
-        "Red Sandstone",
-        "Red Sandstone Stairs",
-        "Red Sandstone Slab",
-        "Red Sandstone Wall",
-        "Smooth Red Sandstone",
-        "Smooth Red Sandstone Stairs",
-        "Smooth Red Sandstone Slab",
-        "Cut Red Sandstone",
-        "Cut Red Sandstone Slab",
-        "Chiseled Red Sandstone",
-        "Red Sand"
+        {
+          "name": "Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Sandstone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Sandstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Sandstone Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Smooth Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Smooth Sandstone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Smooth Sandstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cut Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Cut Sandstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Sand"
+        },
+        {
+          "name": "Red Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Red Sandstone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Sandstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Red Sandstone Wall",
+          "genericPrice": "25–32 dragon eggs"
+        },
+        {
+          "name": "Smooth Red Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Smooth Red Sandstone Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Smooth Red Sandstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cut Red Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Cut Red Sandstone Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Chiseled Red Sandstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Red Sand"
+        }
       ]
     },
     {
       "name": "Copper",
       "blocks": [
-        "Block of Copper",
-        "Cut Copper",
-        "Cut Copper Stairs",
-        "Cut Copper Slab",
-        "Waxed Block of Copper",
-        "Waxed Cut Copper",
-        "Waxed Cut Copper Stairs",
-        "Waxed Cut Copper Slab",
-        "Oxidized Copper",
-        "Oxidized Cut Copper",
-        "Oxidized Cut Copper Stairs",
-        "Oxidized Cut Copper Slab",
-        "Waxed Oxidized Copper",
-        "Waxed Oxidized Cut Copper",
-        "Waxed Oxidized Cut Copper Stairs",
-        "Waxed Oxidized Cut Copper Slab"
+        {
+          "name": "Block of Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Cut Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Cut Copper Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Cut Copper Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Waxed Block of Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Waxed Cut Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Waxed Cut Copper Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Waxed Cut Copper Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Oxidized Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Oxidized Cut Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Oxidized Cut Copper Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Oxidized Cut Copper Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Waxed Oxidized Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Waxed Oxidized Cut Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Waxed Oxidized Cut Copper Stairs",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Waxed Oxidized Cut Copper Slab",
+          "genericPrice": "20–32 dragon eggs"
+        }
       ]
     },
     {
       "name": "Ores",
       "blocks": [
-        "Coal Ore",
-        "Deepslate Coal Ore",
-        "Iron Ore",
-        "Deepslate Iron Ore",
-        "Copper Ore",
-        "Deepslate Copper Ore",
-        "Gold Ore",
-        "Deepslate Gold Ore",
-        "Emerald Ore",
-        "Deepslate Emerald Ore",
-        "Diamond Ore",
-        "Deepslate Diamond Ore",
-        "Lapis Lazuli Ore",
-        "Deepslate Lapis Lazuli Ore",
-        "Redstone Ore",
-        "Deepslate Redstone Ore",
-        "Nether Quartz Ore",
-        "Nether Gold Ore"
+        {
+          "name": "Coal Ore",
+          "tier": "B"
+        },
+        {
+          "name": "Deepslate Coal Ore",
+          "tier": "B"
+        },
+        {
+          "name": "Iron Ore",
+          "tier": "B"
+        },
+        {
+          "name": "Deepslate Iron Ore",
+          "tier": "B"
+        },
+        {
+          "name": "Copper Ore",
+          "tier": "B"
+        },
+        {
+          "name": "Deepslate Copper Ore",
+          "tier": "CC"
+        },
+        {
+          "name": "Gold Ore",
+          "tier": "B"
+        },
+        {
+          "name": "Deepslate Gold Ore",
+          "tier": "B"
+        },
+        {
+          "name": "Emerald Ore",
+          "tier": "A"
+        },
+        {
+          "name": "Deepslate Emerald Ore",
+          "tier": "A"
+        },
+        {
+          "name": "Diamond Ore",
+          "tier": "AAA"
+        },
+        {
+          "name": "Deepslate Diamond Ore",
+          "tier": "AA"
+        },
+        {
+          "name": "Lapis Lazuli Ore",
+          "tier": "BB"
+        },
+        {
+          "name": "Deepslate Lapis Lazuli Ore",
+          "tier": "BB"
+        },
+        {
+          "name": "Redstone Ore",
+          "tier": "BB"
+        },
+        {
+          "name": "Deepslate Redstone Ore",
+          "tier": "BB"
+        },
+        {
+          "name": "Nether Quartz Ore",
+          "tier": "BB"
+        },
+        {
+          "name": "Nether Gold Ore"
+        }
       ]
     },
     {
       "name": "Mineral Blocks",
       "blocks": [
-        "Block of Raw Iron",
-        "Block of Raw Gold",
-        "Block of Raw Copper",
-        "Block of Iron",
-        "Block of Gold",
-        "Block of Lapis Lazuli",
-        "Block of Diamond",
-        "Block of Emerald",
-        "Block of Redstone",
-        "Block of Coal"
+        {
+          "name": "Block of Raw Iron",
+          "tier": "BB"
+        },
+        {
+          "name": "Block of Raw Gold",
+          "tier": "A"
+        },
+        {
+          "name": "Block of Raw Copper",
+          "tier": "B"
+        },
+        {
+          "name": "Block of Iron",
+          "tier": "A"
+        },
+        {
+          "name": "Block of Gold",
+          "tier": "AA"
+        },
+        {
+          "name": "Block of Lapis Lazuli",
+          "tier": "BB"
+        },
+        {
+          "name": "Block of Diamond",
+          "tier": "A"
+        },
+        {
+          "name": "Block of Emerald",
+          "tier": "A"
+        },
+        {
+          "name": "Block of Redstone",
+          "tier": "B"
+        },
+        {
+          "name": "Block of Coal",
+          "tier": "B"
+        }
       ]
     },
     {
       "name": "Earth & Growth",
       "blocks": [
-        "Dirt",
-        "Coarse Dirt",
-        "Rooted Dirt",
-        "Farmland",
-        "Grass Block",
-        "Podzol",
-        "Dirt Path",
-        "Mycelium",
-        "Mud",
-        "Gravel",
-        "Clay",
-        "Moss Block",
-        "Azalea Leaves",
-        "Flowering Azalea Leaves",
-        "Muddy Mangrove Roots",
-        "Mangrove Roots"
+        {
+          "name": "Dirt",
+          "tier": "CC"
+        },
+        {
+          "name": "Coarse Dirt",
+          "tier": "CC"
+        },
+        {
+          "name": "Rooted Dirt",
+          "tier": "CC"
+        },
+        {
+          "name": "Farmland",
+          "tier": "BB"
+        },
+        {
+          "name": "Grass Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Podzol",
+          "tier": "B"
+        },
+        {
+          "name": "Dirt Path",
+          "tier": "BB"
+        },
+        {
+          "name": "Mycelium",
+          "tier": "B"
+        },
+        {
+          "name": "Mud",
+          "tier": "CC"
+        },
+        {
+          "name": "Gravel",
+          "tier": "CC"
+        },
+        {
+          "name": "Clay",
+          "tier": "B"
+        },
+        {
+          "name": "Moss Block"
+        },
+        {
+          "name": "Azalea Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Flowering Azalea Leaves",
+          "tier": "CC"
+        },
+        {
+          "name": "Muddy Mangrove Roots"
+        },
+        {
+          "name": "Mangrove Roots"
+        }
       ]
     },
     {
       "name": "Natural Materials",
       "blocks": [
-        "Red Mushroom Block",
-        "Brown Mushroom Block",
-        "Mushroom Stem",
-        "Bone Block",
-        "Dried Kelp Block",
-        "Hay Bale",
-        "Melon",
-        "Pumpkin",
-        "Carved Pumpkin",
-        "Jack o'Lantern",
-        "Dripstone Block",
-        "Calcite",
-        "Block of Amethyst"
+        {
+          "name": "Red Mushroom Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Brown Mushroom Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Mushroom Stem",
+          "tier": "CC"
+        },
+        {
+          "name": "Bone Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Dried Kelp Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Hay Bale",
+          "tier": "CC"
+        },
+        {
+          "name": "Melon",
+          "tier": "CC"
+        },
+        {
+          "name": "Pumpkin",
+          "tier": "CC"
+        },
+        {
+          "name": "Carved Pumpkin",
+          "tier": "CC"
+        },
+        {
+          "name": "Jack o'Lantern",
+          "tier": "CC"
+        },
+        {
+          "name": "Dripstone Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Calcite",
+          "tier": "CC"
+        },
+        {
+          "name": "Block of Amethyst",
+          "tier": "BB"
+        }
       ]
     },
     {
       "name": "Ice & Snow",
       "blocks": [
-        "Ice",
-        "Snow Block",
-        "Packed Ice",
-        "Blue Ice"
+        {
+          "name": "Ice",
+          "tier": "CC"
+        },
+        {
+          "name": "Snow Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Packed Ice",
+          "tier": "CC"
+        },
+        {
+          "name": "Blue Ice",
+          "tier": "B"
+        }
       ]
     },
     {
       "name": "Coral",
       "blocks": [
-        "Tube Coral Block",
-        "Brain Coral Block",
-        "Horn Coral Block",
-        "Bubble Coral Block",
-        "Fire Coral Block"
+        {
+          "name": "Tube Coral Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Brain Coral Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Horn Coral Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Bubble Coral Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Fire Coral Block",
+          "tier": "CC"
+        }
       ]
     },
     {
       "name": "Organic & Hive",
       "blocks": [
-        "Slime Block",
-        "Honey Block",
-        "Honeycomb Block",
-        "Bee Nest",
-        "Beehive"
+        {
+          "name": "Slime Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Honey Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Honeycomb Block"
+        },
+        {
+          "name": "Bee Nest",
+          "tier": "CC"
+        },
+        {
+          "name": "Beehive",
+          "tier": "CC"
+        }
       ]
     },
     {
       "name": "Redstone & Mechanics",
       "blocks": [
-        "Target Block",
-        "Note Block",
-        "Observer",
-        "Piston",
-        "Sticky Piston",
-        "Daylight Detector"
+        {
+          "name": "Target Block"
+        },
+        {
+          "name": "Note Block",
+          "tier": "CC"
+        },
+        {
+          "name": "Observer",
+          "tier": "CC"
+        },
+        {
+          "name": "Piston",
+          "tier": "CC"
+        },
+        {
+          "name": "Sticky Piston",
+          "tier": "CC"
+        },
+        {
+          "name": "Daylight Detector"
+        }
       ]
     },
     {
       "name": "Light Sources",
       "blocks": [
-        "Pearlescent Froglight",
-        "Verdant Froglight",
-        "Ochre Froglight",
-        "Sea Lantern",
-        "Glowstone",
-        "Shroomlight",
-        "Redstone Lamp",
-        "End Rod"
+        {
+          "name": "Pearlescent Froglight",
+          "tier": "BB"
+        },
+        {
+          "name": "Verdant Froglight",
+          "tier": "BB"
+        },
+        {
+          "name": "Ochre Froglight",
+          "tier": "BB"
+        },
+        {
+          "name": "Sea Lantern",
+          "tier": "CC"
+        },
+        {
+          "name": "Glowstone",
+          "tier": "CC"
+        },
+        {
+          "name": "Shroomlight",
+          "tier": "B"
+        },
+        {
+          "name": "Redstone Lamp",
+          "tier": "CC"
+        },
+        {
+          "name": "End Rod",
+          "tier": "CC"
+        }
       ]
     },
     {
       "name": "Utility Blocks",
       "blocks": [
-        "Smithing Table",
-        "Loom",
-        "Lodestone",
-        "Composter",
-        "Sponge",
-        "Bookshelf",
-        "Petrified Oak Slab",
-        "Chain",
-        "Iron Bars"
+        {
+          "name": "Smithing Table",
+          "tier": "CC"
+        },
+        {
+          "name": "Loom",
+          "tier": "CC"
+        },
+        {
+          "name": "Lodestone",
+          "tier": "B"
+        },
+        {
+          "name": "Composter",
+          "tier": "CC"
+        },
+        {
+          "name": "Sponge",
+          "tier": "B"
+        },
+        {
+          "name": "Bookshelf",
+          "tier": "CC"
+        },
+        {
+          "name": "Petrified Oak Slab",
+          "genericPrice": "20–32 dragon eggs"
+        },
+        {
+          "name": "Chain"
+        },
+        {
+          "name": "Iron Bars",
+          "tier": "B"
+        }
       ]
     }
   ]

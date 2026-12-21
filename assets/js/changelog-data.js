@@ -4,8 +4,22 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-20',
+  updated: '2026-12-21',
   entries: [
+    {
+      id: '2026-12-20-damage-cooldown-and-fixes',
+      date: '2026-12-20',
+      title: 'Damage cooldown & fixes',
+      summary: 'Lava and fast repeated hits no longer bypass the damage cooldown, your PvP tag now survives relogs, plus a round of fixes.',
+      points: [
+        'Lava no longer ignores the damage cooldown (it could kill within a second), and fast repeated hits no longer slip past it either.',
+        'Your PvP tag now stays when you relog or get kicked.',
+        'Relaunched arrows (Falken Blitz, Chain Shot, Bow of Aion, parry, reflect) no longer fly sideways; Falken Blitz now fires a multishot crossbow\'s side arrows too.',
+        'Free-For-All now rewards players who joined spawn after it started, event results show in the right order, and Polymorph no longer makes creatures and shopkeepers disappear.',
+        'Faster server restarts and some lag spikes fixed.',
+        'Fixes: kicks for "Invalid move player packet received", Eye of Zeus / Limp String / Fall Damage Amplifier staying on after death, Dead Recycling\'s risen mobs dying right after a healing potion, an off-hand Proof of Valor using up the whole stack, some players locked out by a saved-data check, some chests that could not be opened, some Knockback Immunity essences not working.'
+      ]
+    },
     {
       id: '2026-12-19-26-3-update-and-fixes',
       date: '2026-12-19',

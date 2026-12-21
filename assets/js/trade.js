@@ -72,9 +72,17 @@
   function cloud() { return window.MinewindCloud || null; }
   function client() { var c = cloud(); return c && c.getClient ? c.getClient() : null; }
   function user() { var c = cloud(); return c && c.getUser ? c.getUser() : null; }
+  // Discord dropped discriminators in 2023, but OAuth still returns
+  // "name#0" for migrated accounts. Strip an all-zeros suffix (#0,
+  // #0000) for display, copying and storage; keep a non-zero
+  // discriminator (#1234) untouched, it would still be part of how
+  // that account is reached.
+  function cleanDiscordName(name) {
+    return String(name == null ? '' : name).replace(/#0+$/, '') || 'Discord user';
+  }
   function discordName(u) {
     var meta = (u && u.user_metadata) || {};
-    return meta.user_name || meta.name || meta.full_name || 'Discord user';
+    return cleanDiscordName(meta.user_name || meta.name || meta.full_name || 'Discord user');
   }
   // One Trade name per account, chosen in the Trade tab. Stored in
   // localStorage and mirrored to the cloud document by cloud.js
@@ -100,8 +108,11 @@
   // Names shown on a card. seller_discord may be absent until the
   // 2026-12-21 migration runs: fall back to seller_name alone.
   function listingNames(l) {
-    var trade = l.seller_name || 'Discord user';
-    var discord = l.seller_discord || trade;
+    // Existing rows may still store "name#0": clean at read time.
+    // A Trade name cannot contain '#', so a seller_name with a #0
+    // suffix is a legacy Discord name and is cleaned the same way.
+    var trade = cleanDiscordName(l.seller_name || 'Discord user');
+    var discord = cleanDiscordName(l.seller_discord || trade);
     return { trade: trade, discord: discord, same: norm(trade) === norm(discord) };
   }
   function norm(s) {
@@ -206,7 +217,7 @@
 
   function visibleListings() {
     var source = mineOnly ? mine.slice() : listings.slice();
-    var q = norm(search);
+    var q = norm(search.trim().replace(/#0+$/, ''));
     if (q) {
       source = source.filter(function (l) {
         var e = essenceAt(l.essence_index);

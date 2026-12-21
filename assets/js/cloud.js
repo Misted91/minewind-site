@@ -321,7 +321,10 @@
       return;
     }
     var meta = user.user_metadata || {};
-    var name = meta.full_name || meta.name || meta.user_name || user.email || 'Account';
+    // Discord OAuth still returns "name#0" for migrated accounts;
+    // discriminators are gone since 2023, so drop an all-zeros suffix.
+    var name = (meta.full_name || meta.name || meta.user_name || user.email || 'Account')
+      .replace(/#0+$/, '');
     var btn = el('button', 'cloud-btn');
     btn.type = 'button';
     btn.title = 'Signed in as ' + name + ' — click to sign out';

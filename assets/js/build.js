@@ -679,6 +679,7 @@
   const talentsView = document.getElementById('talents-view');
   const changelogView = document.getElementById('changelog-view');
   const tradeView = document.getElementById('trade-view');
+  const blocksView = document.getElementById('blocks-view');
   let built = false;
   function setTab(tab){
     codexView.hidden = tab !== 'codex';
@@ -686,6 +687,7 @@
     if (talentsView) talentsView.hidden = tab !== 'talents';
     if (changelogView) changelogView.hidden = tab !== 'changelog';
     if (tradeView) tradeView.hidden = tab !== 'trade';
+    if (blocksView) blocksView.hidden = tab !== 'blocks';
     tabs.querySelectorAll('.tab').forEach(b => {
       const on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('active', on);
@@ -743,7 +745,7 @@
   let savedTab = null;
   try { savedTab = localStorage.getItem(TAB_KEY); } catch(e){}
   const talentsLink = /[#&]t=/.test(location.hash || '');
-  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'trade' || savedTab === 'talents' || savedTab === 'changelog') ? savedTab : 'codex');
+  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'trade' || savedTab === 'talents' || savedTab === 'changelog' || savedTab === 'blocks') ? savedTab : 'codex');
 
 
 })();

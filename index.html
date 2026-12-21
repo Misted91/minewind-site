@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Minewind Codex of Essences: price tiers, effects, loadout planner, essence trade listings, Warrior / Rogue / Wizard talents and patch changelog.">
+<meta name="description" content="Minewind Codex of Essences: price tiers, effects, loadout planner, essence trade listings, infinity block catalog, Warrior / Rogue / Wizard talents and patch changelog.">
 <meta name="theme-color" content="#0a0b0e">
 <title>Codex of Essences — Minewind</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4a543' d='M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z'/%3E%3C/svg%3E">
@@ -16,8 +16,9 @@
 <link rel="stylesheet" href="assets/css/codex.css?v=20261221e">
 <link rel="stylesheet" href="assets/css/build.css?v=20261221e">
 <link rel="stylesheet" href="assets/css/talents.css?v=20261218g">
-<link rel="stylesheet" href="assets/css/responsive.css?v=20261219d">
+<link rel="stylesheet" href="assets/css/responsive.css?v=20261222a">
 <link rel="stylesheet" href="assets/css/changelog.css?v=20261218j">
+<link rel="stylesheet" href="assets/css/blocks.css?v=20261222a">
 <link rel="stylesheet" href="assets/css/cloud.css?v=20261218k">
 <link rel="stylesheet" href="assets/css/server-status.css?v=20261219b">
 <link rel="stylesheet" href="assets/css/trade.css?v=20261221c">
@@ -34,7 +35,7 @@
     var saved = null;
     try { saved = localStorage.getItem('minewind-tab'); } catch (e) {}
     var tab = /[#&]t=/.test(location.hash) ? 'talents' : /[#&]s=/.test(location.hash) ? 'build' : saved;
-    document.documentElement.setAttribute('data-tab', (tab === 'build' || tab === 'trade' || tab === 'talents' || tab === 'changelog') ? tab : 'codex');
+    document.documentElement.setAttribute('data-tab', (tab === 'build' || tab === 'trade' || tab === 'talents' || tab === 'changelog' || tab === 'blocks') ? tab : 'codex');
   } catch (e) {}
 </script>
 </head>
@@ -57,6 +58,7 @@
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Site sections">
     <button class="tab active" type="button" role="tab" id="tab-codex" aria-controls="codex-view" aria-selected="true" data-tab="codex">Codex</button>
+    <button class="tab" type="button" role="tab" id="tab-blocks" aria-controls="blocks-view" aria-selected="false" data-tab="blocks">Blocks</button>
     <button class="tab" type="button" role="tab" id="tab-build" aria-controls="build-view" aria-selected="false" data-tab="build">Loadout</button>
     <button class="tab" type="button" role="tab" id="tab-trade" aria-controls="trade-view" aria-selected="false" data-tab="trade">Trade</button>
     <button class="tab" type="button" role="tab" id="tab-talents" aria-controls="talents-view" aria-selected="false" data-tab="talents">Talents</button>
@@ -94,6 +96,10 @@
 
   </div><!-- /codex-view -->
 
+  <div id="blocks-view" role="tabpanel" aria-labelledby="tab-blocks" hidden>
+    <div id="blocks-inner"></div>
+  </div>
+
   <div id="build-view" role="tabpanel" aria-labelledby="tab-build" hidden>
     <div id="build-inner"></div>
   </div>
@@ -121,14 +127,16 @@
 <script src="assets/js/data.js?v=20261217a"></script>
 <script src="assets/js/strings.js?v=20261221g"></script>
 <script src="assets/js/esspicker.js?v=20261221e"></script>
-<script src="assets/js/selectpick.js?v=20261219d"></script>
+<script src="assets/js/selectpick.js?v=20261222a"></script>
 <script src="assets/js/codex.js?v=20261221h"></script>
-<script src="assets/js/build.js?v=20261221h"></script>
+<script src="assets/js/build.js?v=20261222a"></script>
 <script src="assets/js/talents-data.js?v=20261218l"></script>
 <script src="assets/js/talents-effects.js?v=20261218e"></script>
 <script src="assets/js/talents.js?v=20261221h"></script>
 <script src="assets/js/changelog-data.js?v=20261221a"></script>
 <script src="assets/js/changelog.js?v=20261218i"></script>
+<script src="assets/js/blocks-data.js?v=20261222a"></script>
+<script src="assets/js/blocks.js?v=20261222a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <script src="assets/js/cloud.js?v=20261221g"></script>
 <script src="assets/js/trade.js?v=20261221e"></script>

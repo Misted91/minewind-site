@@ -1,0 +1,67 @@
+/* blocks.css — Blocks tab: Infinity Block catalog, sections + name tiles */
+
+.blocks-controls{
+  display:flex; flex-wrap:wrap; gap:12px; align-items:stretch;
+  margin-bottom:24px;
+}
+.blocks-search{ flex:1 1 280px; min-width:0; margin:0; }
+#blocks-search-input{
+  flex:1 1 auto; width:100%; min-width:0;
+  background:transparent; border:none; outline:none;
+  color:var(--text); font-family:var(--font-sans);
+  font-size:16px; /* ≥16px : pas de zoom auto iOS au focus */
+  padding:14px 0; text-overflow:ellipsis;
+}
+#blocks-search-input::placeholder{ color:var(--text-dim); opacity:1; }
+.blocks-search .search-frame{ min-width:0; }
+.blocks-search .search-count{ flex:none; }
+
+.blocks-cat-select{
+  flex:0 1 240px; min-width:0; min-height:var(--target);
+  padding:8px 12px; font-size:16px;
+  color:var(--text); background:var(--panel-2);
+  border:1px solid var(--control-border); border-radius:var(--radius);
+  font-family:var(--font-sans);
+}
+
+.blocks-section{ margin-bottom:28px; }
+.blocks-cat-title{
+  display:flex; align-items:baseline; gap:10px;
+  font-size:var(--text-lg); font-weight:700; color:var(--text);
+  margin:0 0 12px; padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.blocks-cat-count{
+  font-family:var(--font-mono); font-size:var(--text-sm); font-weight:600;
+  color:var(--accent-text);
+}
+
+.blocks-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap:8px;
+}
+.block-tile{
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:10px; padding:12px 14px;
+  font-size:15px; font-weight:500; color:var(--text);
+  overflow-wrap:break-word;
+}
+
+.blocks-empty{
+  text-align:center; color:var(--text-dim); padding:40px 16px;
+  border:1px dashed var(--border-strong); border-radius:var(--radius-lg);
+}
+.blocks-clear{
+  min-height:var(--target); padding:8px 20px; margin-top:12px;
+  border:0; border-radius:10px; cursor:pointer;
+  background:var(--accent); color:var(--on-accent);
+  font-family:var(--font-sans); font-size:15px; font-weight:600;
+}
+
+@media (max-width: 640px){
+  .blocks-search .search-frame{ gap:8px; padding:0 12px; }
+  .blocks-search .search-count{ padding:4px 6px; }
+  .blocks-cat-select{ flex:1 1 100%; }
+  .blocks-grid{ grid-template-columns:repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+}

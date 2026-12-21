@@ -16,6 +16,7 @@ minewind-site/
 │  │  ├─ build.css           onglet Équipement : sets, slots, âmes, liste d'achat
 │  │  ├─ talents.css         onglet Talents : planificateur Warrior/Rogue/Wizard
 │  │  ├─ changelog.css       onglet Changelog : patch notes résumés
+│  │  ├─ blocks.css          onglet Blocks : catalogue des infinity blocks
 │  │  ├─ responsive.css      media queries + préférences de mouvement
 │  │  ├─ cloud.css           barre compte / indicateur de sauvegarde cloud
 │  │  └─ server-status.css   pastille de statut du serveur (en-tête)
@@ -31,6 +32,8 @@ minewind-site/
 │     └─ talents.js         planificateur de talents (31 points, partage par lien)
 │     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
 │     ├─ changelog.js       onglet Changelog (liste + recherche)
+│     ├─ blocks-data.js     catalogue infinity blocks (481 blocs, 32 catégories, source swrd.io)
+│     ├─ blocks.js          onglet Blocks (recherche + filtre catégorie)
 │     ├─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
 │     ├─ trade.js           annonces Trade (Supabase public.listings)
 │     └─ server-status.js   statut serveur Minewind via api.mcsrvstat.us (60 s)
@@ -42,10 +45,10 @@ minewind-site/
 Les fichiers sont de simples `<script>`/`<link>` (pas d'ES modules, pour
 fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 
-- **CSS** : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status → trade` (cascade).
+- **CSS** : `base → chrome → codex → build → talents → responsive → changelog → blocks → cloud → server-status → trade` (cascade).
 - **JS** : `data` puis `strings` puis `esspicker`,
   `selectpick`, `codex`, `build`, `talents-data`, `talents`,
-  `changelog-data`, `changelog`,
+  `changelog-data`, `changelog`, `blocks-data`, `blocks`,
   puis le client Supabase (CDN épinglé), `cloud` (compte + sauvegarde cloud,
   clé publishable publique uniquement, RLS côté Supabase), `trade`
   (annonces d'essences : lecture publique, publication réservée aux comptes
@@ -78,3 +81,12 @@ Update procedure:
    balance numbers exact), prepend it, bump `updated` and the
    `changelog-data.js?v=` cache-busting suffix in `index.html`.
 4. Republish (push to `main`); if nothing is new, change nothing.
+
+## Infinity Blocks
+
+Source: https://swrd.io/guides/infinity-blocks/ (community catalog,
+transcribed 2026-12-22). Data lives in `assets/js/blocks-data.js`:
+481 blocks in 32 categories, names only — no prices (the community
+price spreadsheet was not transcribed). The file is append-only: add
+new blocks at the end of their category, never reorder. In game, the
+blocks come from the Malphas Key, opened at `/warp auction-house`.

@@ -18,6 +18,7 @@ sert le dossier. Pas d'étape de compilation.
   - `build.css` : onglet Équipement (sets, slots, âmes, liste d'achat)
   - `talents.css` : onglet Talents (planificateur Warrior/Rogue/Wizard)
   - `changelog.css` : onglet Changelog (patch notes)
+  - `blocks.css` : onglet Blocks (catalogue infinity blocks)
   - `responsive.css` : media queries + reduced-motion
   - `cloud.css` : barre compte / indicateur cloud (en flux, au-dessus du hero)
   - `server-status.css` : pastille de statut serveur dans la barre d'en-tête
@@ -34,7 +35,7 @@ sert le dossier. Pas d'étape de compilation.
     (`.lvl-select`, `.soul-count`, `.talent-tag-select`).
   - `codex.js` : logique onglet Codex (recherche, cartes, thème, guide).
   - `build.js` : logique onglet Équipement (sets multiples, slots, liste d'achat).
-    Gère aussi la barre d'onglets globale (Codex/Loadout/Trade/Talents/Changelog).
+    Gère aussi la barre d'onglets globale (Codex/Blocks/Loadout/Trade/Talents/Changelog).
   - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard) ;
   `talents-effects.js` : effets quantifiés curés par talent pour le résumé des stats
   (les talents absents ou flagués `special` sont listés en effets spéciaux),
@@ -50,6 +51,12 @@ sert le dossier. Pas d'étape de compilation.
     mise à jour automatique dans README.md (« Changelog updates ») : comparer
     les dates/`id`, prépendre les nouvelles entrées, bumper `updated` et le
     cache-busting, republier ; rien de nouveau = rien changer.
+  - `blocks-data.js` / `blocks.js` : onglet Blocks, catalogue des
+    infinity blocks (481 blocs, 32 catégories, noms uniquement, aucun
+    prix) transcrit le 2026-12-22 depuis le catalogue communautaire
+    https://swrd.io/guides/infinity-blocks/. **Append-only** comme les
+    autres données : ajouter en fin de catégorie, ne jamais réordonner.
+    En jeu : Malphas Key ouverte à `/warp auction-house`.
 - `csv/` : sources brutes (`prices`, `aliases`, `explanations`) ayant servi à
   produire `data.js`.
 - `README.md` : doc utilisateur de la structure.
@@ -112,9 +119,9 @@ sert le dossier. Pas d'étape de compilation.
 
 ## Ordre de chargement (à préserver)
 
-- CSS : `base → chrome → codex → build → talents → responsive → changelog → cloud → server-status → trade`.
+- CSS : `base → chrome → codex → build → talents → responsive → changelog → blocks → cloud → server-status → trade`.
 - JS : `data → strings → esspicker → selectpick → codex →
-  build → talents-data → talents → changelog-data → changelog → client Supabase (CDN épinglé) → cloud → trade → server-status`. `esspicker.js` **doit** venir avant `build.js` (qui
+  build → talents-data → talents → changelog-data → changelog → blocks-data → blocks → client Supabase (CDN épinglé) → cloud → trade → server-status`. `esspicker.js` **doit** venir avant `build.js` (qui
   enregistre son filtre via `window.EssPicker`).
 
 ## Pas de tests / lint / CI

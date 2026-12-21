@@ -123,8 +123,8 @@
       });
   }
   function pushNow() {
-    if (!user || !ready) return Promise.resolve();
-    if (!navigator.onLine) { setStatus('error', 'Offline'); return Promise.resolve(); }
+    if (!user || !ready) return Promise.resolve(false);
+    if (!navigator.onLine) { setStatus('error', 'Offline'); return Promise.resolve(false); }
     setStatus('syncing', 'Syncing…');
     var doc = collectLocal();
     var hash = canonical(doc);
@@ -138,10 +138,12 @@
         if (res.error) throw res.error;
         writeMeta(hash, res.data && res.data.updated_at);
         setStatus('saved', 'Saved');
+        return true;
       })
       .catch(function () {
         // offline, paused project, …: local copy is safe, retry on next change
         setStatus('error', navigator.onLine ? 'Cloud unavailable' : 'Offline');
+        return false;
       });
   }
   function schedulePush() {
@@ -160,6 +162,33 @@
       var cloudDoc = row && row.data && Object.keys(row.data).length ? row.data : null;
       var cloudHash = cloudDoc ? canonical(cloudDoc) : null;
 
+      // A shared talent link (#t=...) opened this session: the recipient
+      // asked for that allocation, so it wins for the talents field only.
+      // Merge it into the account save (loadout/favorites/preferences stay
+      // the account's) instead of the two-saves conflict modal, which could
+      // silently drop the shared build.
+      var sharedImport = null;
+      try {
+        sharedImport = sessionStorage.getItem('minewind-shared-import');
+        if (sharedImport) sessionStorage.removeItem('minewind-shared-import');
+      } catch (e) {}
+      if (sharedImport === 'talents' && cloudDoc && !isEmptyDoc(cloudDoc)) {
+        var merged = {};
+        Object.keys(cloudDoc).forEach(function (k) { merged[k] = cloudDoc[k]; });
+        merged.talents = local.talents;
+        var localRest = {}, cloudRest = {};
+        Object.keys(local).forEach(function (k) { if (k !== 'talents') localRest[k] = local[k]; });
+        Object.keys(cloudDoc).forEach(function (k) { if (k !== 'talents') cloudRest[k] = cloudDoc[k]; });
+        var restDiffers = canonical(localRest) !== canonical(cloudRest);
+        applyCloud(merged);
+        ready = true;
+        return pushNow().then(function (pushed) {
+          // Reload only when the merge reached the account and the other
+          // fields changed under the rendered UI; on push failure stay put
+          // (talents are already shown, next sync retries the merge push).
+          if (pushed && restDiffers) location.reload();
+        });
+      }
       if (!cloudDoc || isEmptyDoc(cloudDoc)) {
         // cloud empty: import this device's data
         ready = true;
@@ -411,6 +440,8 @@
         setStatus('syncing', 'Syncing…');
         return reconcile(false);
       }
+      // Signed out: a shared-link flag must not linger into a later sign-in.
+      try { sessionStorage.removeItem('minewind-shared-import'); } catch (e) {}
     }).catch(function () { /* stay signed out, local mode */ });
     client.auth.onAuthStateChange(function (event, session) {
       if (event === 'SIGNED_IN' && session && session.user && (!user || user.id !== session.user.id)) {

@@ -203,15 +203,31 @@
   function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
 
   // A shared link (#t=...) replaces the saved allocation, like the build tab.
-  (function importFromHash(){
+  // Runs at load AND on hashchange: pasting/clicking a shared link while the
+  // site is already open only changes the hash (no reload), so without the
+  // listener the link silently did nothing. The session flag tells cloud.js
+  // this allocation came from a shared link, so sign-in reconciliation merges
+  // it into the account save instead of asking / overwriting it.
+  var importedClass = null; // class with most points in a shared link
+  function importFromHash(){
     var m = (location.hash || '').match(/[#&]t=([^&]+)/);
-    if (!m) return;
-    var imported = decode(decodeURIComponent(m[1]));
-    if (!imported) return;
+    if (!m) return false;
+    var imported;
+    try { imported = decode(decodeURIComponent(m[1])); } catch (e) { return false; }
+    if (!imported) return false;
     state = imported;
+    // Open the class that actually holds the shared points: landing on an
+    // empty Warrior board for a 31-point Rogue build looks like a failed import.
+    importedClass = CLASSES.reduce(function(best, cls){
+      return classPoints(state, cls) > classPoints(state, best) ? cls : best;
+    }, CLASSES[0]);
+    if (!classPoints(state, importedClass)) importedClass = null;
     save();
+    try { sessionStorage.setItem('minewind-shared-import', 'talents'); } catch (e) {}
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  })();
+    return true;
+  }
+  importFromHash();
 
   var query = '';
   var activeTag = '';
@@ -224,6 +240,10 @@
     var savedClass = localStorage.getItem(CLASS_KEY);
     if (CLASSES.indexOf(savedClass) >= 0) activeClass = savedClass;
   } catch (e) {}
+  if (importedClass){
+    activeClass = importedClass;
+    try { localStorage.setItem(CLASS_KEY, activeClass); } catch (e) {}
+  }
   function setClass(cls){
     if (CLASSES.indexOf(cls) < 0) return;
     activeClass = cls;
@@ -516,15 +536,19 @@
     document.getElementById('talent-share').addEventListener('click', function(ev){
       var url = location.origin + location.pathname + '#t=' + encode(state);
       var btn = ev.currentTarget;
+      // Put the link in the address bar too (replaceState: no hashchange, so
+      // it is not re-imported), so copying the URL by hand also shares it.
+      try { history.replaceState(null, '', '#t=' + encode(state)); } catch (e) {}
       var done = function(){
         var orig = tr('talents.share');
         btn.textContent = tr('talents.shareCopied');
         setTimeout(function(){ btn.textContent = orig; }, 1600);
       };
+      var manual = function(){ prompt(tr('talents.shareManual'), url); };
       if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(done, function(){ prompt(tr('talents.shareCopied'), url); });
+        navigator.clipboard.writeText(url).then(done, manual);
       } else {
-        prompt(tr('talents.shareCopied'), url);
+        manual();
       }
     });
   }
@@ -609,6 +633,17 @@
 
   document.addEventListener('tabchange', function(ev){
     if (ev.detail === 'talents' && !built) render();
+  });
+  // Shared link opened while the site is already open in this tab: only the
+  // hash changes, the page does not reload — import it and show the tab.
+  window.addEventListener('hashchange', function(){
+    if (!importFromHash()) return;
+    message = '';
+    selected = null;
+    if (importedClass && importedClass !== activeClass) setClass(importedClass);
+    var tabBtn = document.getElementById('tab-talents');
+    if (tabBtn && document.documentElement.getAttribute('data-tab') !== 'talents') tabBtn.click();
+    if (!built) render(); else renderDynamic();
   });
   // build.js may already have opened this tab before this script loaded (shared link / saved tab)
   if (document.documentElement.getAttribute('data-tab') === 'talents') render();

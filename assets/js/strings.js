@@ -104,6 +104,7 @@ window.__STRINGS__ = {
     resetConfirm: 'Reset all your talents?',
     share: 'Share',
     shareCopied: 'Link copied!',
+    shareManual: 'Copy this link to share your talents:',
     source: 'Data transcribed from in-game screenshots (Origin update, December 2026).',
     resetInfo: 'In game, “Forget all talents” refunds every point, free once per hour.',
     blockedTier: '{name} is in Tier {tier}, locked: you need {p} points spent in {cls} first (you have {n}).',

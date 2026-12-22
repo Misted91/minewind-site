@@ -277,6 +277,8 @@
     var priceRow = el('div', 'trade-price-row');
     var formatted = formatPrice(l.price_eggs);
     var priceText = el('span', 'trade-price', formatted.main);
+    var refEss=essences()[l.essence_index]; var refTier=refEss&&refEss.prices?String(refEss.prices[l.essence_level-1]||'').trim():'';
+    if(refTier) priceText.style.setProperty('--tier','var(--tier-'+refTier.toLowerCase()+')');
     if (formatted.equiv) {
       priceText.appendChild(el('span', 'trade-price-equiv', ' (' + formatted.equiv + ')'));
     }
@@ -341,7 +343,7 @@
     if (!listEl) return;
     listEl.innerHTML = '';
     if (!loaded) {
-      listEl.appendChild(el('p', 'trade-empty', 'Loading listings…'));
+      var sk=el('div','trade-grid trade-skeleton');sk.setAttribute('aria-label','Loading listings');for(var i=0;i<6;i++)sk.appendChild(el('div','trade-card skeleton-card'));listEl.appendChild(sk);
       return;
     }
     if (loadError) {
@@ -607,7 +609,6 @@
     head.appendChild(main);
     root.appendChild(head);
 
-    root.appendChild(publishForm());
 
     var toolbar = el('div', 'trade-toolbar');
     var searchInput = el('input', 'trade-input trade-search');
@@ -656,6 +657,11 @@
 
     listEl = el('div', 'trade-list');
     root.appendChild(listEl);
+    var sellDetails=el('details','trade-sell-details');
+    var sellSummary=el('summary','trade-sell-summary','Sell an essence');
+    sellDetails.appendChild(sellSummary);
+    sellDetails.appendChild(publishForm());
+    root.appendChild(sellDetails);
     renderList();
   }
 

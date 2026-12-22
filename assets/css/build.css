@@ -398,6 +398,7 @@ html[data-theme="light"] .esspick-menu{
   animation: esspickIn 0.14s cubic-bezier(.2,.7,.3,1);
   -webkit-overflow-scrolling:touch;
 }
+.selpick-menu[hidden]{ display:none; }
 html[data-theme="light"] .selpick-menu{
   box-shadow: 0 4px 12px -6px rgba(20,20,40,0.16), 0 18px 44px -22px rgba(20,20,40,0.28);
 }

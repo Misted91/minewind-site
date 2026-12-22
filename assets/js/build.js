@@ -625,11 +625,23 @@
     }
   });
 
+  // Add from the essence picker, exactly once. esspicker.js dispatches a
+  // synthetic `change`; the re-render then removes the still-focused input,
+  // which makes the browser fire a second, native `change` synchronously
+  // during renderBuild(). Without this guard that re-entrant event added the
+  // same essence again at the next free tier (Haste I, then a hidden Haste II
+  // revealed by the next render). Only the currently open picker may add, and
+  // it is closed before rendering, so the native echo is ignored.
+  function pickEssence(input){
+    const slot = input.getAttribute('data-slot');
+    if (!openPicker || openPicker.type !== 'essence' || openPicker.slot !== slot) return;
+    if (addEssence(slot, input.value)){ openPicker = null; renderBuild(); }
+  }
+
   buildView.addEventListener('change', (ev) => {
     const t = ev.target;
     if (t.classList.contains('ess-input')){
-      const slot = t.getAttribute('data-slot');
-      if (addEssence(slot, t.value)){ openPicker = null; renderBuild(); }
+      pickEssence(t);
       return;
     }
     if (t.classList.contains('lvl-select')){
@@ -667,8 +679,7 @@
   buildView.addEventListener('keydown', (ev) => {
     if (ev.key === 'Enter' && ev.target.classList.contains('ess-input')){
       ev.preventDefault();
-      const slot = ev.target.getAttribute('data-slot');
-      if (addEssence(slot, ev.target.value)){ openPicker = null; renderBuild(); }
+      pickEssence(ev.target);
     } else if (ev.key === 'Escape' && openPicker){
       openPicker = null; renderBuild();
     }

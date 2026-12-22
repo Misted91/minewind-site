@@ -118,7 +118,7 @@ html[data-theme="light"]{
 html,body{margin:0;padding:0;}
 html{
   overflow-x:clip;                 /* jamais de scroll horizontal parasite */
-  scroll-padding-top:128px;        /* le focus n'est pas caché sous le menu sticky Talents (WCAG 2.4.11) */
+  scroll-padding-top:128px;        /* le focus n'est pas caché sous la barre d'onglets sticky ni le résumé Talents (WCAG 2.4.11) */
   -webkit-text-size-adjust:100%;
   scrollbar-gutter:stable;         /* la gouttière est toujours réservée : aucun saut
                                       de mise en page quand la scrollbar apparaît/disparaît
@@ -214,7 +214,7 @@ img, svg{ max-width:100%; }
 /* No blue tap-flash / weird text selection on long-press for tappable UI */
 *{ -webkit-tap-highlight-color: transparent; }
 .essence-card, .fav-btn, .filter-chip, .tab, .theme-toggle,
-.random-btn, .reroll-btn, .legend-item, .guide-toggle, .set-tab,
+.random-btn, .reroll-btn, .legend-item, .set-tab,
 button{
   -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
 }

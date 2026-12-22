@@ -163,7 +163,7 @@ select option{ background:var(--panel); color:var(--text); }
   .chip-x{ width:var(--target); height:var(--target); font-size:19px; }
   .talent-step{ width:var(--target); height:var(--target); }
   .tab, .add-chip, .set-tab, .set-add, .build-reset, .reroll-btn, .random-btn,
-  .soul-opt, .guide-toggle, .legend-item{ min-height:var(--target); }
+  .soul-opt, .legend-item{ min-height:var(--target); }
   .lvl-select, .soul-count{ min-height:var(--target); }
   .ess-chip, .soul-chip{ min-height:52px; }
   .own-check{ width:24px; height:24px; }

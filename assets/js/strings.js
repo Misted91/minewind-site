@@ -35,7 +35,6 @@ window.__STRINGS__ = {
   originNote: "Origin (Tempest Part III, December 2026): all 24 essences are now listed. Most are not traded yet; a few level III prices have been observed. Effects of the newest ones are not documented yet. The Origin key drops from powerful monsters and wild treasures, or comes from Monster Waves, voting or the store.",
   originSource: "Official Origin page",
   favEmpty: 'No favorites yet. Click the star on an essence to add it.',
-  guideTitle: 'Beginner guide',
   tierShow: 'Show the {n} essences in tier {tier}',
   tierNone: 'No essence in this tier yet',
   tierChip: 'Tier {tier}',
@@ -43,25 +42,6 @@ window.__STRINGS__ = {
   themeToLight: 'Switch to light theme',
   themeToDark: 'Switch to dark theme',
   removeItem: 'Remove {name}',
-  guide: {
-    money: {
-      title: 'Currency',
-      intro: 'On the server, the currency is dragon eggs.',
-      rows: [
-        ['1d', '1 dragon egg'],
-        ['1s', '1 stack = 64 dragon eggs'],
-        ['1sh', '1 shegg = 1 shulker full of dragon eggs = 64 × 27 = 1,728 dragon eggs']
-      ]
-    },
-    essence: {
-      title: 'Essences',
-      body: 'Essences are green books that grant powers. You apply them to your gear using an anvil.'
-    },
-    dura: {
-      title: 'Durability',
-      body: 'Custom gear or gear with an essence is unbreakable: its durability stops at 1 and never drops below.'
-    }
-  },
   build: {
     newSet: 'New set',
     share: 'Share',

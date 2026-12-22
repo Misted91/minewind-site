@@ -41,7 +41,7 @@ sert le dossier. Pas d'étape de compilation.
     `build.js` y enregistre `filters.build` (essences éligibles à un slot).
   - `selectpick.js` : dropdown stylé partagé pour les `<select>` natifs
     (`.lvl-select`, `.soul-count`, `.talent-tag-select`).
-  - `codex.js` : logique onglet Codex (recherche, cartes, thème, guide).
+  - `codex.js` : logique onglet Codex (recherche, cartes, thème).
   - `build.js` : logique onglet Équipement (sets multiples, slots, liste d'achat).
     Gère aussi la barre d'onglets globale (Codex/Blocks/Loadout/Trade/Talents/Changelog).
   - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard) ;

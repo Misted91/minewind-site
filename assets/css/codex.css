@@ -2,7 +2,7 @@
    codex.css — Codex tab: search, legend, random/re-roll, essence cards
    ========================================================================== */
 
-/* One content column for the whole tab: search, filters, legend, guide and
+/* One content column for the whole tab: search, filters, legend and
    result cards all share the same width and left/right edges. */
 #codex-view{ max-width:720px; margin:0 auto; }
 
@@ -141,83 +141,6 @@
 .random-btn:hover{ color: var(--text); border-color: var(--accent); background: var(--panel-2); }
 .random-btn .ico{ color: var(--text-faint); }
 .random-btn:hover .ico{ color: var(--accent-text); }
-
-/* ---------- Beginner guide ---------- */
-.guide{
-  margin: 28px 0 0;
-}
-.guide-toggle{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:100%;
-  font-family: var(--font-sans);
-  font-size:14px;
-  font-weight:500;
-  color: var(--text-dim);
-  background: var(--panel);
-  border:1px solid var(--border-strong);
-  border-radius: var(--radius);
-  min-height:48px;
-  padding:12px 16px;
-  cursor:pointer;
-  transition: all 0.15s ease;
-}
-.guide-toggle:hover{ color: var(--text); border-color: var(--border-strong); background: var(--panel-2); }
-.guide-body:not([hidden]){ animation: fadeRise 0.3s ease both; }
-.guide-toggle .ico{ width:15px; height:15px; color: var(--text-faint); }
-.guide-caret{ transition: transform 0.2s ease; color: var(--text-faint); }
-.guide-toggle.open .guide-caret{ transform: rotate(180deg); }
-
-.guide-body{
-  display:grid;
-  gap:8px;
-  margin-top:8px;
-}
-.guide-body[hidden]{ display:none; }
-.guide-item{
-  background: var(--panel);
-  border:1px solid var(--border);
-  border-radius: var(--radius);
-  padding:16px 18px;
-}
-.guide-item-title{
-  font-size:15px;
-  font-weight:600;
-  color: var(--text);
-  margin-bottom:8px;
-}
-.guide-item-body{
-  margin:0;
-  font-size:14.5px;
-  line-height:1.65;
-  color: var(--text-dim);
-  max-width:68ch;
-}
-.guide-rows{
-  display:grid;
-  gap:6px;
-  margin-top:12px;
-}
-.guide-row{
-  display:flex;
-  align-items:baseline;
-  gap:12px;
-  font-family: var(--font-mono);
-  font-size:12.5px;
-}
-.guide-key{
-  flex:none;
-  min-width:44px;
-  text-align:center;
-  color: var(--accent-text);
-  font-weight:600;
-  background: var(--accent-soft);
-  border-radius:6px;
-  padding:3px 7px;
-}
-.guide-val{ color: var(--text-dim); line-height:1.5; }
 
 /* ---------- Re-roll bar (keep rolling without clearing the search) ---------- */
 .reroll-bar{
@@ -529,10 +452,9 @@
 
 /* Grand écran : le Codex suit la colonne élargie, cartes en 2 colonnes
    (alignées en haut, une carte ouverte ne pousse pas sa voisine),
-   guide en 2 colonnes aussi. La recherche et les filtres s'étendent. */
+   La recherche et les filtres s'étendent. */
 @media (min-width: 1100px){
   #codex-view{ max-width:none; }
   #results{ display:grid; grid-template-columns:1fr 1fr; align-items:start; }
   #results .empty-state, #results .section-note{ grid-column:1 / -1; }
-  .guide-body{ grid-template-columns:1fr 1fr; align-items:start; }
 }

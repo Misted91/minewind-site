@@ -23,7 +23,7 @@ minewind-site/
 │  └─ js/
 │     ├─ data.js            données des essences (280, Origin 24/24 ; append-only)
 │     ├─ strings.js         chaînes d'interface (anglais uniquement, window.__STRINGS__)
-│     ├─ codex.js           logique de l'onglet Codex (recherche, cartes, thème, guide)
+│     ├─ codex.js           logique de l'onglet Codex (recherche, cartes, thème)
 │     ├─ build.js           logique de l'onglet Équipement (sets, slots, liste d'achat)
 │     ├─ esspicker.js       combobox autocomplete partagé (essences)
 │     ├─ selectpick.js      dropdown stylé partagé pour les <select>

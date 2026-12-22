@@ -98,14 +98,21 @@ html[data-tab]:not([data-tab="codex"]) .meta-line{ margin-top:0; }
 html[data-tab]:not([data-tab="codex"]) #codex-view{ display:none; }
 
 /* ---------- Tabs ---------- */
+/* Sticky (demande d'Aurélien 2026-12-22) : la barre reste collée en haut
+   pendant le scroll, sur tous les onglets. Fond opaque (le contenu défile
+   dessous sans transparaître), z-index au-dessus du contenu et du résumé
+   Talents (30) mais sous les menus/modales/popups (60/70). */
 .tabs{
+  position:sticky;
+  top:8px;
+  z-index:40;
   display:flex;
   justify-content:center;
   gap:4px;
   width:max-content;
   max-width:100%;
   margin:0 auto 32px;
-  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  background: var(--panel);
   border:1px solid var(--border-strong);
   border-radius:14px;
   padding:4px;

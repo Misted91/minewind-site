@@ -22,7 +22,7 @@
     { hours: 168, label: '7 days' }
   ];
   var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
-  // Price units from the Codex beginner guide: the currency is dragon eggs,
+  // Price units (see the Codex legend): the currency is dragon eggs,
   // 1s = 1 stack = 64 eggs, 1sh = 1 shegg = 1,728 eggs. Listings always
   // store the canonical price_eggs integer; s/sh are input/display only.
   var UNITS = [

@@ -14,7 +14,9 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
 .talent-head .view-intro{ font-size:13px; }
 
 /* ---------- Sticky class menu + counters ---------- */
-#talent-summary{ position:sticky; top:8px; z-index:30; }
+/* Sous la barre d'onglets sticky (top 8 + ~54px) : le résumé se colle
+   juste en dessous, jamais caché derrière. */
+#talent-summary{ position:sticky; top:70px; z-index:30; }
 .talent-summary{
   display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px;
   background:var(--panel); border:1px solid var(--border-strong); border-radius:var(--radius);
@@ -359,7 +361,7 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
   html[data-tab="talents"] .tabs{ margin-bottom:6px; padding:3px; }
   html[data-tab="talents"] .tab{ min-height:40px; padding:6px 12px; }
   .talent-head{ display:none; }
-  #talent-summary{ top:4px; }
+  #talent-summary{ top:62px; } /* barre d'onglets compacte : 8 + 48 + 6 de jeu */
   .talent-summary{ padding:5px; margin-bottom:6px; gap:6px; flex-wrap:nowrap; }
   .talent-class-tabs{ gap:5px; flex:1 1 auto; min-width:0; }
   .talent-class-tab{ min-height:40px; padding:4px 2px; gap:4px; min-width:0; }

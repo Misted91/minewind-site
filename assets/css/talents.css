@@ -3,11 +3,10 @@
    détail au clic, résumé des stats en dessous.
    ========================================================================== */
 
-/* Le titre du hero fait doublon avec celui de l'onglet : on le masque ici
-   pour que le plateau tienne sur un écran. Les autres onglets inchangés. */
-html[data-tab="talents"] header.hero{ display:none; }
-html[data-tab="talents"] .wrap{ padding-top:32px; }
-html[data-tab="talents"] .tabs{ margin-bottom:16px; }
+/* Ligne meta masquée ici pour que le plateau tienne sur un écran.
+   Les autres onglets inchangés. */
+html[data-tab="talents"] .meta-line{ display:none; }
+html[data-tab="talents"] .wrap{ padding-top:16px; }
 
 .talent-head{ margin-bottom:12px; align-items:center; }
 .talent-head .view-title{ font-size:var(--text-lg); margin:0; }
@@ -306,7 +305,6 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
 .talent-source{ margin-top:20px; font-size:13px; line-height:1.7; color:var(--text-dim); text-align:center; }
 
 @media (max-width:640px){
-  html[data-tab="talents"] .wrap{ padding-top:64px; } /* corner controls */
   .talent-head .view-intro{ display:none; }
   .talent-class-tabs{ flex:1 1 auto; }
   .talent-class-tab{ gap:4px; padding:6px 4px; }
@@ -346,22 +344,14 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
    tuiles 46px de haut. Le résumé des stats suit sous le plateau. */
 @media (max-width:640px){
   html[data-tab="talents"] .wrap{ padding:6px 12px 64px; }
-  html[data-tab="talents"] .cloud-bar{
-    flex-wrap:nowrap; margin:0 0 4px; padding-left:52px; gap:6px;
-  }
-  html[data-tab="talents"] .server-status{
-    flex:1 1 auto; min-width:0; padding:4px 10px;
-  }
+  html[data-tab="talents"] .topbar{ margin-bottom:6px; padding:3px; }
+  html[data-tab="talents"] .server-status{ padding:4px 10px; }
   html[data-tab="talents"] .server-status-text{
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
-  html[data-tab="talents"] .cloud-status{ flex:none; }
-  html[data-tab="talents"] .cloud-btn{ padding:0 10px; }
-  html[data-tab="talents"] .theme-toggle{ top:6px; left:12px; }
-  html[data-tab="talents"] .tabs{ margin-bottom:6px; padding:3px; }
   html[data-tab="talents"] .tab{ min-height:40px; padding:6px 12px; }
   .talent-head{ display:none; }
-  #talent-summary{ top:62px; } /* barre d'onglets compacte : 8 + 48 + 6 de jeu */
+  #talent-summary{ top:104px; } /* barre supérieure 2 lignes : 8 + ~90 + jeu */
   .talent-summary{ padding:5px; margin-bottom:6px; gap:6px; flex-wrap:nowrap; }
   .talent-class-tabs{ gap:5px; flex:1 1 auto; min-width:0; }
   .talent-class-tab{ min-height:40px; padding:4px 2px; gap:4px; min-width:0; }

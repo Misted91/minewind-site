@@ -38,7 +38,7 @@ select option{ background:var(--panel); color:var(--text); }
 
 /* ---------- Tablets / small laptops ---------- */
 @media (max-width: 760px){
-  .wrap{ padding: 64px 16px 80px; }
+  .wrap{ padding: 12px 16px 80px; }
   .slots{ grid-template-columns: repeat(auto-fit, minmax(min(256px,100%),1fr)); }
 }
 
@@ -58,37 +58,19 @@ select option{ background:var(--panel); color:var(--text); }
 
 /* ---------- Phones ---------- */
 @media (max-width: 600px){
-  .wrap{ padding: 64px 16px 72px; }
+  .wrap{ padding: 12px 16px 72px; }
 
-  /* corner controls keep their 44px targets — they sit above the hero */
-  .theme-toggle{ top:12px; left:12px; }
 
-  /* hero: the decorative emblem goes, so the search starts higher */
-  header.hero{ margin: 16px 0 24px; }
-  .hero-emblem{ display:none; }
-  .eyebrow{ margin-bottom:12px; }
-  .subtitle{ font-size:15px; }
   .meta-line{ line-height:1.6; }
 
-  /* tabs: one swipeable row. The labels (Codex…Changelog) cannot share
-     360-412px without crushing the text, so the bar scrolls sideways
-     inside itself — the page never does. The active tab is scrolled
-     into view by build.js (setTab). */
+  /* tabs: one swipeable row (second row of the top bar, see below).
+     The active tab is scrolled into view by build.js (setTab). */
   .tabs{
-    display:flex;
     justify-content:flex-start;
-    width:100%;
-    max-width:100%;
-    min-width:0;
-    margin-bottom:24px;
-    overflow-x:auto;
-    overflow-y:hidden;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
     scroll-padding:0 8px;
+    mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
-  .tabs::-webkit-scrollbar{ display:none; }
-  .tabs{ mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent); -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .tab{
     flex:0 0 auto;
     padding:8px 16px;
@@ -129,9 +111,20 @@ select option{ background:var(--panel); color:var(--text); }
   .buy-slot{ display:none; }
 }
 
+/* ---------- Top bar: two rows when one line cannot fit ----------
+   Theme + server pill + Saved + Discord name keep the first row
+   (name never truncated); the 6 tabs take a full-width swipeable
+   second row inside the same sticky bar. */
+@media (max-width: 900px){
+  .topbar{ flex-wrap:wrap; row-gap:4px; }
+  .theme-toggle{ order:1; }
+  .cloud-bar{ order:2; margin-left:auto; }
+  .tabs{ order:3; flex:1 1 100%; }
+}
+
 /* ---------- Very small phones ---------- */
 @media (max-width: 400px){
-  .wrap{ padding: 64px 12px 64px; }
+  .wrap{ padding: 12px 12px 64px; }
   .tab{ padding:8px 13px; }
 
   /* essence chip wraps: name on its own line, select + × below */

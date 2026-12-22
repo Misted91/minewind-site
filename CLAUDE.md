@@ -12,7 +12,7 @@ sert le dossier. Pas d'étape de compilation.
   garde `data-tab` à jour.
 - `assets/css/` — styles découpés par responsabilité :
   - `base.css` : variables (`:root`), thèmes clair/sombre, reset, layout, icônes
-  - `chrome.css` : bouton thème, hero (compact hors Codex
+  - `chrome.css` : bouton thème, ligne meta (masquée sur Talents
     via `html[data-tab]`), onglets, en-tête commun des onglets (`.view-head`), footer
   - `codex.css` : onglet Codex (recherche, légende, boutons aléatoires, cartes)
   - `build.css` : onglet Équipement (sets, slots, âmes, liste d'achat)
@@ -20,7 +20,7 @@ sert le dossier. Pas d'étape de compilation.
   - `changelog.css` : onglet Changelog (patch notes)
   - `blocks.css` : onglet Blocks (catalogue infinity blocks)
   - `responsive.css` : media queries + reduced-motion
-  - `cloud.css` : barre compte / indicateur cloud (en flux, au-dessus du hero)
+  - `cloud.css` : barre compte / indicateur cloud (en flux, au-dessus de la ligne meta)
   - `server-status.css` : pastille de statut serveur dans la barre d'en-tête
   - `trade.css` : onglet Trade (annonces d'essences entre joueurs)
 - `assets/js/`

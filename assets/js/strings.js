@@ -3,7 +3,6 @@
 // fallbacks for any older cached data.
 window.__STRINGS__ = {
   docTitle: 'Codex of Essences — Minewind',
-  title: 'Codex of Essences',
   randomEssence: 'Random essence',
   rerollLabel: 'Re-roll:',
   footer1: 'Data extracted from Minewind price & description files — {n} essences listed.',

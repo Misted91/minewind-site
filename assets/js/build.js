@@ -705,7 +705,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;   // roving focus: Tab enters the bar, arrows move inside it
     });
-    // drives the compact hero on the tool tabs (chrome.css); also set before paint in index.html
+    // drives per-tab chrome (meta line hidden on Talents); also set before paint in index.html
     document.documentElement.setAttribute('data-tab', tab);
     try { localStorage.setItem(TAB_KEY, tab); } catch(e){}
     // mobile: the tab bar scrolls sideways — keep the active tab visible

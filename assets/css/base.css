@@ -226,7 +226,7 @@ button{
   min-width:0;
   max-width: 880px;
   margin: 0 auto;
-  padding: var(--space-7) var(--space-5) 96px;
+  padding: 16px var(--space-5) 96px;
 }
 /* Grand écran : la colonne s'élargit par paliers (880px laissait ~520px
    de vide de chaque côté à 1920). Les vues à texte long se bornent

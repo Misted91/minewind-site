@@ -443,7 +443,9 @@
     var wrap = document.querySelector('.wrap');
     if (!wrap) return;
     barEl = el('div', 'cloud-bar');
-    wrap.insertBefore(barEl, wrap.firstChild);
+    var topbar = document.getElementById('topbar');
+    if (topbar) topbar.appendChild(barEl);
+    else wrap.insertBefore(barEl, wrap.firstChild);
 
     // test hook / graceful degradation when the CDN is unreachable
     client = window.__SUPABASE_CLIENT__ ||

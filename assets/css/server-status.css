@@ -68,3 +68,8 @@
   0%, 100%{ opacity:0.35; }
   50%{ opacity:1; }
 }
+
+/* Narrow desktop: keep the count, drop the words (full text in title). */
+@media (max-width:1100px){
+  .server-status-suffix{ display:none; }
+}

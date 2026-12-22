@@ -2,24 +2,18 @@
    cloud.css — account sign-in + cloud save indicator (Supabase)
    ========================================================================== */
 
-/* In-flow header row (not an absolute overlay): the sync status and the
-   account button own their line above the hero, so they can never sit on
-   top of the centred tab bar — whatever the hero height or account name.
-   The negative top margin lifts the row level with the theme toggle
-   (wrap padding-top is 48px, toggle sits at 22px); padding-left keeps
-   clear of that toggle, and wrapping drops the status to its own line
-   instead of overflowing on narrow screens. */
+/* Right cluster of the top bar (chrome.css .topbar): server pill
+   (inserted first by server-status.js), Saved status, account button.
+   Never wraps: on phones the whole cluster moves to the bar's first
+   row and the tabs take the second (responsive.css). */
 .cloud-bar{
-  position:relative;
-  z-index:3;
+  flex:none;
   display:flex;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
   justify-content:flex-end;
   align-items:center;
-  gap:var(--space-1) var(--space-2);
+  gap:var(--space-2);
   min-height:var(--target);
-  margin:-24px 0 var(--space-2);
-  padding-left:60px;
 }
 .cloud-status{
   flex:none;
@@ -153,27 +147,9 @@
 }
 .cloud-error[hidden]{ display:none; }
 
-/* Talents tab: hero hidden and wrap padding-top cut to 32px
-   (talents.css) — that is what used to slide the tab bar up under the
-   old absolute cloud bar. Lift less so the row stays level with the
-   theme toggle instead of clipping off the top on tablets. */
-@media (min-width:561px){
-  html[data-tab="talents"] .cloud-bar{ margin-top:-10px; }
-}
-
-/* Tablets: wrap padding-top grows to 64px (responsive.css), so lift the
-   row further to stay level with the theme toggle. */
-@media (max-width:760px){
-  .cloud-bar{ margin-top:-42px; }
-}
-
 @media (max-width:560px){
-  /* wrap padding-top 64px, theme toggle at 12px: row starts at 12px too.
-     The status stays visible in every state — it has its own line now,
-     wrapping under the account button if the name is long. */
-  .cloud-bar{ margin:-52px 0 var(--space-1); padding-left:56px; gap:6px; }
+  .cloud-bar{ gap:6px; }
   .cloud-btn{ padding:0 10px; }
-  .cloud-name{ max-width:96px; }
   .cloud-backdrop{ align-items:flex-end; padding:var(--space-3); }
   .cloud-modal{ width:100%; max-height:min(72dvh, 640px); }
 }

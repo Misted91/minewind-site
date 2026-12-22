@@ -29,14 +29,25 @@
   var inFlight = false;
   var lastAttempt = 0;
 
-  function setState(state, text) {
+  function setState(state, text, suffix) {
     if (!pill) return;
     pill.dataset.state = state;
+    var full = text + (suffix || '');
     // Only touch the live region when the wording actually changes, so
-    // screen readers are not spammed by identical refreshes.
-    if (text !== currentText) {
-      currentText = text;
-      textEl.textContent = text;
+    // screen readers are not spammed by identical refreshes. The suffix
+    // (" players online") is its own span so CSS can drop the words on
+    // narrow desktops and keep just the count; title keeps the full text.
+    if (full !== currentText) {
+      currentText = full;
+      textEl.textContent = '';
+      textEl.appendChild(document.createTextNode(text));
+      if (suffix) {
+        var s = document.createElement('span');
+        s.className = 'server-status-suffix';
+        s.textContent = suffix;
+        textEl.appendChild(s);
+      }
+      pill.title = 'Minewind server status (minewind.com) — ' + full;
     }
   }
 
@@ -76,7 +87,7 @@
       setState('unavailable', 'Status unavailable');
       return;
     }
-    setState('online', players + (players === 1 ? ' player online' : ' players online'));
+    setState('online', String(players), players === 1 ? ' player online' : ' players online');
   }
 
   function refresh(force) {
@@ -140,11 +151,9 @@
         if (!bar.contains(pill)) bar.insertBefore(pill, bar.firstChild);
       }).observe(bar, { childList: true });
     } else {
-      // Cloud bar missing (should not happen): fall back to above the hero.
+      // Cloud bar missing (should not happen): fall back to the top.
       var wrap = document.querySelector('.wrap');
-      var hero = document.querySelector('header.hero');
-      if (wrap && hero) wrap.insertBefore(pill, hero);
-      else if (wrap) wrap.insertBefore(pill, wrap.firstChild);
+      if (wrap) wrap.insertBefore(pill, wrap.firstChild);
     }
 
     refresh(true);

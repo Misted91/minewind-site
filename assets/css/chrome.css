@@ -1,14 +1,30 @@
 /* ==========================================================================
-   chrome.css — page chrome: theme toggle, hero, tabs,
+   chrome.css — page chrome: theme toggle, meta line, tabs,
    shared tab header, footer
    ========================================================================== */
 
-/* ---------- Floating controls (theme) ---------- */
+/* ---------- Top bar: theme | tabs | server pill + Saved + account ----
+   One sticky bar (Aurélien, 2026-12-22): everything on the same line on
+   desktop; on phones the tabs drop to a second row inside the same bar
+   so the Discord name and touch targets are never crushed. Opaque
+   background, z-index above content and the Talents summary (30),
+   below menus/modals/popups (60/70). */
+.topbar{
+  position:sticky;
+  top:8px;
+  z-index:40;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 10px;
+  padding:4px;
+  background: var(--panel);
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+  box-shadow: var(--shadow-sm);
+}
 .theme-toggle{
-  position:absolute;
-  top:22px;
-  left:24px;
-  z-index:3;
+  flex:none;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -24,56 +40,16 @@
 .theme-toggle:hover{ color: var(--accent-text); border-color: var(--accent-line); }
 .theme-toggle .ico{ width:17px; height:17px; }
 
-/* ---------- Hero ---------- */
-header.hero{
-  position:relative;
-  text-align:center;
-  margin: 10px 0 28px;
-}
-
-/* sigil décoratif, statique et discret */
-.hero-emblem{
-  width:36px;
-  height:36px;
-  margin:0 auto 10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color: var(--accent);
-}
-.hero-emblem .ico{ width:30px; height:30px; }
-
-.eyebrow{
-  font-family: var(--font-mono);
-  font-size:var(--text-xs);
-  font-weight:600;
-  letter-spacing:0.18em;
-  text-transform:uppercase;
-  color: var(--accent-text);
-  margin-bottom:8px;
-  padding-left:0.18em; /* compensate final letter-spacing for optical centering */
-}
-h1.title{
-  font-family: var(--font-display);
-  font-size: clamp(30px, 5vw, 44px);
-  font-weight:700;
-  letter-spacing:0.01em;
-  line-height:1.1;
-  margin:0 0 10px;
-  color: var(--text); /* plein, pas de dégradé : titre lu d'un coup d'œil */
-}
-.subtitle{
-  color: var(--text-dim);
-  font-size:var(--text-base);
-  max-width:56ch;
-  margin:0 auto;
-  line-height:1.6;
-}
+/* ---------- Meta line (essence count, price date, links) ----------
+   The hero block was removed at Aurélien's request (2026-12-22); only
+   this compact line stays above the sticky tab bar. Hidden on Talents
+   (talents.css) so the board keeps fitting one phone screen. */
 .meta-line{
   font-family: var(--font-mono);
   font-size:var(--text-xs);
   color: var(--text-dim);
-  margin-top:12px;
+  text-align:center;
+  margin:0 0 14px;
 }
 .meta-line a{ display:inline-flex; align-items:center; min-height:var(--target); padding:0 6px; color: var(--text-dim); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
 .meta-seg{ white-space:nowrap; }
@@ -83,41 +59,22 @@ h1.title{
 }
 .meta-line a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-line); }
 
-/* Slim hero on the tool tabs (Loadout / Changelog; Talents hides
-   it entirely): the repeated title only describes the Codex, so just the meta
-   line (essence count, price date, trade discord link) stays, on one line,
-   and the tool content starts higher. Codex keeps the full hero.
-   <html data-tab> is set before paint (index.html) and kept in sync by build.js. */
-html[data-tab]:not([data-tab="codex"]) header.hero{ margin: 0 0 10px; }
-html[data-tab]:not([data-tab="codex"]) .hero-emblem,
-html[data-tab]:not([data-tab="codex"]) .eyebrow,
-html[data-tab]:not([data-tab="codex"]) .subtitle,
-html[data-tab]:not([data-tab="codex"]) h1.title{ display:none; }
-html[data-tab]:not([data-tab="codex"]) .meta-line{ margin-top:0; }
 /* don't flash the Codex while the saved tab is being restored */
 html[data-tab]:not([data-tab="codex"]) #codex-view{ display:none; }
 
-/* ---------- Tabs ---------- */
-/* Sticky (demande d'Aurélien 2026-12-22) : la barre reste collée en haut
-   pendant le scroll, sur tous les onglets. Fond opaque (le contenu défile
-   dessous sans transparaître), z-index au-dessus du contenu et du résumé
-   Talents (30) mais sous les menus/modales/popups (60/70). */
+/* ---------- Tabs (centre of the top bar) ---------- */
 .tabs{
-  position:sticky;
-  top:8px;
-  z-index:40;
+  flex:1 1 auto;
+  min-width:0;
   display:flex;
   justify-content:center;
   gap:4px;
-  width:max-content;
-  max-width:100%;
-  margin:0 auto 32px;
-  background: var(--panel);
-  border:1px solid var(--border-strong);
-  border-radius:14px;
-  padding:4px;
-  box-shadow: var(--shadow-sm);
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
 }
+.tabs::-webkit-scrollbar{ display:none; }
 .tab{
   position:relative;
   font-family: var(--font-sans);
@@ -128,7 +85,7 @@ html[data-tab]:not([data-tab="codex"]) #codex-view{ display:none; }
   border:0;
   border-radius:10px;
   min-height:var(--target);
-  padding:8px 20px;
+  padding:8px 14px;
   cursor:pointer;
   white-space:nowrap;
   transition: color 0.15s ease, background 0.2s ease, transform 0.12s ease;

@@ -94,3 +94,7 @@
 @media (max-width: 640px){
   .blocks-tier-select{ flex:1 1 100%; }
 }
+
+.blocks-tier{color:var(--tier,var(--accent-text))}
+.block-tile{border-color:color-mix(in srgb,var(--tier,var(--border)) 35%,var(--border));background:color-mix(in srgb,var(--tier,transparent) 7%,var(--panel))}
+.blocks-cat-title{font-family:var(--font-display);font-weight:600}

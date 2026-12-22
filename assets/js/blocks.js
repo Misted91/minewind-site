@@ -29,7 +29,7 @@
     '<option value="none">No price yet</option>';
 
   var legendHtml = legend.map(function (r) {
-    return '<span class="blocks-legend-item"><span class="blocks-tier">' + esc(r.tier) +
+    return '<span class="blocks-legend-item" style="--tier:var(--tier-'+r.tier.toLowerCase()+')"><span class="blocks-tier">' + esc(r.tier) +
       '</span> ' + esc(r.value) + '</span>';
   }).join('') +
     '<span class="blocks-legend-item">Slabs &amp; stairs 20–32 dragon eggs</span>' +
@@ -67,7 +67,7 @@
 
   function priceHtml(b) {
     if (b.tier) {
-      return '<span class="block-price"><span class="blocks-tier">' + esc(b.tier) +
+      return '<span class="block-price" style="--tier:var(--tier-'+b.tier.toLowerCase()+')"><span class="blocks-tier">' + esc(b.tier) +
         '</span> <span class="block-price-value">' + esc(tierValue[b.tier] || '') + '</span></span>';
     }
     if (b.genericPrice) {
@@ -83,12 +83,13 @@
     return b.tier === tier;
   }
 
+  var limit=180;
   function render() {
     var q = (input.value || '').trim().toLowerCase();
     var words = q ? q.split(/\s+/) : [];
     var cat = select.value;
     var tier = tierSelect.value;
-    var shown = 0;
+    var shown = 0; var rendered = 0;
     var html = categories.map(function (c) {
       if (cat && c.name !== cat) return '';
       var blocks = c.blocks.filter(function (b) {
@@ -98,11 +99,11 @@
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
       if (!blocks.length) return '';
-      shown += blocks.length;
+      shown += blocks.length; var visible = blocks.slice(0, Math.max(0, limit-rendered)); rendered += visible.length; if(!visible.length) return '';
       return '<section class="blocks-section" aria-label="' + esc(c.name) + '">' +
         '<h3 class="blocks-cat-title">' + esc(c.name) +
         ' <span class="blocks-cat-count">' + blocks.length + '</span></h3>' +
-        '<div class="blocks-grid">' + blocks.map(function (b) {
+        '<div class="blocks-grid">' + visible.map(function (b) {
           return '<div class="block-tile"><span class="block-name">' + esc(nameOf(b)) +
             (b.isNew ? ' <span class="new-badge">New</span>' : '') +
             '</span>' + priceHtml(b) + '</div>';
@@ -124,11 +125,11 @@
       });
       return;
     }
-    list.innerHTML = html;
+    list.innerHTML = html + (rendered<shown ? '<div class="show-all-row"><p>'+rendered+' of '+shown+' shown</p><button type="button" class="show-all-btn" id="blocks-more">Show more</button></div>' : ''); var more=list.querySelector('#blocks-more'); if(more) more.addEventListener('click',function(){limit+=240;render();});
   }
 
-  input.addEventListener('input', render);
-  select.addEventListener('change', render);
-  tierSelect.addEventListener('change', render);
+  input.addEventListener('input', function(){limit=180;render();});
+  select.addEventListener('change', function(){limit=180;render();});
+  tierSelect.addEventListener('change', function(){limit=180;render();});
   render();
 })();

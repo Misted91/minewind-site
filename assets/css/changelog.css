@@ -75,3 +75,7 @@
 /* Lecture longue : même sur grand écran, les entrées restent à une
    largeur de lecture confortable, centrées dans la colonne élargie. */
 #changelog-view{ max-width:860px; margin:0 auto; }
+
+.cl-title{font-family:var(--font-display);font-weight:600}
+.cl-summary-head{cursor:pointer;min-height:44px}
+.cl-summary-head::marker{color:var(--accent-text)}

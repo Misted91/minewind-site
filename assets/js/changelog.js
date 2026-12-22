@@ -58,20 +58,20 @@
       if (clear) clear.addEventListener('click', function () { input.value = ''; render(''); input.focus(); });
       return;
     }
-    list.innerHTML = shown.map(function (e) {
+    list.innerHTML = shown.map(function (e, idx) {
       var points = (e.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
       var link = e.url
         ? ' <a class="cl-entry-link" href="' + esc(e.url) + '" target="_blank" rel="noopener">Official page</a>'
         : '';
-      return '<article class="cl-entry" data-id="' + esc(e.id) + '">' +
+      return '<details class="cl-entry" data-id="' + esc(e.id) + '"' + ((q||idx<3)?' open':'') + '><summary class="cl-summary-head">' +
         '<div class="cl-entry-head">' +
           '<time class="cl-date" datetime="' + esc(e.date) + '">' + esc(fmtDate(e.date)) + '</time>' +
           (isNew(e.date) ? '<span class="cl-new">New</span>' : '') +
         '</div>' +
-        '<h3 class="cl-title">' + esc(e.title) + '</h3>' +
+        '<h3 class="cl-title">' + esc(e.title) + '</h3></summary>' +
         (e.summary ? '<p class="cl-summary">' + esc(e.summary) + link + '</p>' : '') +
         (points ? '<ul class="cl-points">' + points + '</ul>' : '') +
-      '</article>';
+      '</details>';
     }).join('');
   }
 

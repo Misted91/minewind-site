@@ -387,3 +387,5 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
   .talent-tag-select{ flex-basis:124px; }
   .talent-class-tab-pts{ display:none; } /* le total /31 reste, les pts par classe sont dans le résumé */
 }
+
+.talent-recap-title,.talent-detail-name{font-family:var(--font-display);font-weight:600}

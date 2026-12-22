@@ -26,7 +26,7 @@
 
   root.innerHTML =
     '<div class="view-head"><div class="view-head-main">' +
-      '<h2 class="view-title">Changelog</h2>' +
+      '<h1 class="view-title">Changelog</h1>' +
       '<p class="view-intro">Minewind updates and balance changes, summarized from the official changelog. ' +
       'Newest first — check here after a patch to see what got buffed or nerfed.</p>' +
     '</div><div class="view-head-aside">' +

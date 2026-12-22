@@ -519,7 +519,7 @@
     buildInner.innerHTML = `
       <div class="view-head">
         <div class="view-head-main">
-          <h2 class="view-title">${escapeHtml(tr('build.heading'))}</h2>
+          <h1 class="view-title">${escapeHtml(tr('build.heading'))}</h2>
           <p class="view-intro">${escapeHtml(tr('build.intro'))}</p>
         </div>
       </div>

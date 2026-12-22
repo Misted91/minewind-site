@@ -37,7 +37,7 @@
 
   root.innerHTML =
     '<div class="view-head"><div class="view-head-main">' +
-      '<h2 class="view-title">Infinity Blocks</h2>' +
+      '<h1 class="view-title">Infinity Blocks</h1>' +
       '<p class="view-intro">Every block the Malphas Key can give, opened at ' +
       '<code>/warp auction-house</code>. Blocks marked <span class="new-badge">New</span> ' +
       'are the 150 added on 19 December 2026. Catalog transcribed from <a href="' +

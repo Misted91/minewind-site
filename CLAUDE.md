@@ -24,7 +24,15 @@ sert le dossier. Pas d'étape de compilation.
   - `server-status.css` : pastille de statut serveur dans la barre d'en-tête
   - `trade.css` : onglet Trade (annonces d'essences entre joueurs)
 - `assets/js/`
-  - `data.js` : données des essences. **Généré** — ne pas éditer à la main.
+  - `data.js` : données des essences (280, dont les 24 Origin complètes
+    depuis le 2026-12-22 ; prix communautaires indicatifs du tableur
+    « Official Minewind Essence Price Charts (ChristieBot) » mis à jour le
+    13.12.2026, tiers Z/X/SSS…CCC/CC/C/TBD, CC = ≤32 dragon eggs,
+    C = ≤16). **Append-only** : liens de partage Loadout et annonces Trade
+    encodent par index, ne jamais réordonner ni insérer au milieu ; les
+    nouvelles essences vont en fin de tableau. Les 18 Origin ajoutées le
+    2026-12-22 ont une description neutre (« effect not documented yet »)
+    et un type déduit du nom, à corriger quand les effets seront connus.
   - `strings.js` : chaînes d'UI en anglais (site anglais uniquement, décision
     d'Aurélien le 2026-12-18) ; remplit `window.__STRINGS__`.
   - `esspicker.js` : combobox autocomplete stylé partagé, branché sur tout
@@ -83,9 +91,9 @@ sert le dossier. Pas d'étape de compilation.
   Le champ `type` de `data.js` reste interne : logique Loadout par
   emplacement, validation Trade. Ne pas réintroduire l'affichage sans demande.
 - **Langue** : site en anglais uniquement (pas de sélecteur). Les
-  noms/descriptions d'essences restent tels quels. Les valeurs de légende sont
-  stockées en français dans `data.js` ; `strings.js` fournit `orLess` /
-  `notTraded` pour traduire ces fragments.
+  noms/descriptions d'essences restent tels quels. Les valeurs de légende
+  de `data.js` sont en anglais depuis le 2026-12-22 ; `strings.js` garde
+  `orLess` / `notTraded` en repli pour d'anciennes données en cache.
 - **Cache-busting** : les URLs d'assets portent `?v=AAAAMMJJx`. Incrémenter ce
   suffixe (dans `index.html`) à chaque modif d'un fichier pour forcer le
   rechargement navigateur. `legal.html` charge aussi `base.css` : y reporter la

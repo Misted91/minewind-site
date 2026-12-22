@@ -25,11 +25,14 @@
 
   // ---- meta line ----
   function renderMeta(){
+    const source = meta.priceSource
+      ? ` · <a href="${escapeHtml(meta.priceSource)}" target="_blank" rel="noopener" title="${escapeHtml(meta.priceSourceName || '')}">${escapeHtml(tr('metaPriceSource'))}</a>`
+      : '';
     document.getElementById('meta-line').innerHTML =
-      `${meta.totalEssences} ${escapeHtml(tr('essencesWord'))} · ${escapeHtml(tr('metaUpdated'))} ${meta.updated} · <a href="${meta.discord}" target="_blank" rel="noopener">${escapeHtml(tr('metaDiscord'))}</a>`;
+      `${meta.totalEssences} ${escapeHtml(tr('essencesWord'))} · ${escapeHtml(tr('metaUpdated'))} ${meta.updated}${source} · <a href="${meta.discord}" target="_blank" rel="noopener">${escapeHtml(tr('metaDiscord'))}</a>`;
   }
 
-  // ---- legend (values are stored in French in data.js; translate the fragments) ----
+  // ---- legend (English values in data.js; French fragments kept as fallback) ----
   function translateLegend(value){
     if (value === 'Pas encore échangé') return tr('notTraded');
     return value.replace('ou moins', tr('orLess'));

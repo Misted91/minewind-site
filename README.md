@@ -21,7 +21,7 @@ minewind-site/
 │  │  ├─ cloud.css           barre compte / indicateur de sauvegarde cloud
 │  │  └─ server-status.css   pastille de statut du serveur (en-tête)
 │  └─ js/
-│     ├─ data.js            données des essences (généré — ne pas éditer à la main)
+│     ├─ data.js            données des essences (280, Origin 24/24 ; append-only)
 │     ├─ strings.js         chaînes d'interface (anglais uniquement, window.__STRINGS__)
 │     ├─ codex.js           logique de l'onglet Codex (recherche, cartes, thème, guide)
 │     ├─ build.js           logique de l'onglet Équipement (sets, slots, liste d'achat)
@@ -60,6 +60,18 @@ fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
   (pastille joueurs en ligne / maintenance / hors ligne dans l'en-tête, via
   l'API publique mcsrvstat.us, rafraîchie toutes les 60 s ; aucune donnée
   personnelle envoyée).
+
+## Essence prices
+
+Source: "Official Minewind Essence Price Charts (ChristieBot)" community
+spreadsheet (updated 13 December 2026), transcribed 2026-12-22.
+`assets/js/data.js` holds 280 essences, including all 24 Origin essences
+(the 18 newest appended at the end with a New badge; their effects are not
+documented yet and most prices are TBD). Prices are indicative community
+tiers (Z = bidding wars, X = 1-2 sheggs, SSS = 15s-26s ... CCC = 1s or
+less, CC = at most 32 dragon eggs, C = at most 16 dragon eggs).
+The file is append-only: share links and Trade listings encode essences by
+index, so never reorder or insert in the middle.
 
 ## Cache busting
 

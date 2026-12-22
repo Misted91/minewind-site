@@ -1,6 +1,6 @@
 // English UI strings (the site is English-only). Essence/talent data stays as-is.
-// Legend values are stored in French in data.js, so `orLess` / `notTraded`
-// translate those fragments.
+// Legend values in data.js are English; `orLess` / `notTraded` remain as
+// fallbacks for any older cached data.
 window.__STRINGS__ = {
   docTitle: 'Codex of Essences — Minewind',
   title: 'Codex of Essences',
@@ -13,6 +13,7 @@ window.__STRINGS__ = {
   unpricedOnly: 'Not priced yet',
   metaUpdated: 'prices updated',
   metaDiscord: 'trade discord',
+  metaPriceSource: 'price chart',
   resultOne: '1 result',
   resultMany: '{n} results',
   emptyMsg: 'No essence bears this name in the codex.',
@@ -31,7 +32,7 @@ window.__STRINGS__ = {
   favTitle: 'Add / remove from favorites',
   favFilter: 'Favorites',
   newBadge: "New",
-  originNote: "Origin (Tempest Part III, December 2026): 6 of 24 essences have been revealed, the rest are yours to find. No prices observed yet. The Origin key drops from powerful monsters and wild treasures, or comes from Monster Waves, voting or the store.",
+  originNote: "Origin (Tempest Part III, December 2026): all 24 essences are now listed. Most are not traded yet; a few level III prices have been observed. Effects of the newest ones are not documented yet. The Origin key drops from powerful monsters and wild treasures, or comes from Monster Waves, voting or the store.",
   originSource: "Official Origin page",
   favEmpty: 'No favorites yet. Click the star on an essence to add it.',
   guideTitle: 'Beginner guide',

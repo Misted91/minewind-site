@@ -46,12 +46,13 @@
     new Set((e.prices || []).map(p => (p || '').trim()).filter(p => tierValue[p] != null))
       .forEach(t => { tierCount[t] = (tierCount[t] || 0) + 1; });
   });
+  function tierStyle(t){return `style="--tier:var(--tier-${String(t).toLowerCase()})"`;}
   function renderLegend(){
     legendGrid.innerHTML = tierLegend.map(row => {
       const n = tierCount[row.tier] || 0;
       const label = n ? fmt(tr('tierShow'), {n: n, tier: row.tier}) : tr('tierNone');
       return `
-      <button class="legend-item" type="button" data-tier="${escapeHtml(row.tier)}" title="${escapeHtml(label)}"${n ? '' : ' disabled'}>
+      <button class="legend-item" type="button" ${tierStyle(row.tier)} data-tier="${escapeHtml(row.tier)}" title="${escapeHtml(label)}"${n ? '' : ' disabled'}>
         <span class="legend-tier">${escapeHtml(row.tier)}</span>
         <span class="legend-value">${escapeHtml(translateLegend(row.value))}</span>
       </button>`;
@@ -66,6 +67,7 @@
   essences.forEach(e => {
     const haystack = [e.name, ...(e.aliases||[])].map(norm).join(' | ');
     e.__search = haystack;
+    e.__effect = norm(e.description||'');
     e.__nameNorm = norm(e.name);
   });
 
@@ -92,7 +94,8 @@
     .sort((a,b) => SECTION_ORDER.indexOf(sectionLabel(a)) - SECTION_ORDER.indexOf(sectionLabel(b)));
   const filterSection = new Set();
   let favView = false;
-  let filterTier = null; // price tier picked in the legend (e.g. "SS"), or null
+  let filterTier = null;
+  let sortMode='name'; let showAll=false; // price tier picked in the legend (e.g. "SS"), or null
   function hasTier(e, tier){ return (e.prices || []).some(p => (p || '').trim() === tier); }
   function anyFilter(){ return filterSection.size || favView || filterTier; }
 
@@ -120,7 +123,7 @@
       const mapped = tierValue[trimmed];
       if (mapped != null){
         const match = trimmed === filterTier ? ' match' : '';
-        return `<div class="price-pill filled${match}" title="${escapeHtml(trimmed)}"><span class="lvl-label">${levelLabels[i]}</span><span class="lvl-value">${escapeHtml(translateLegend(mapped))}</span></div>`;
+        return `<div class="price-pill filled${match}" ${tierStyle(trimmed)} data-tier="${escapeHtml(trimmed)}"><span class="lvl-label">${levelLabels[i]}</span><span class="lvl-value">${escapeHtml(trimmed)} · ${escapeHtml(translateLegend(mapped))}</span></div>`;
       }
       // long free-text values (rare anomalies) get their own note styling
       if (trimmed.length > 10){
@@ -218,6 +221,7 @@
       else if (e.__search.split(' | ').some(a => a === q)) score = 85;
       else if (e.__search.split(' | ').some(a => a.startsWith(q))) score = 75;
       else if (e.__search.includes(q)) score = 50;
+      else if (e.__effect.includes(q)) score = 30;
       if (score > 0) scored.push([score, e]);
     }
     scored.sort((a,b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
@@ -225,6 +229,8 @@
   }
 
   // apply active filters/favorites on top of a base list (search results, or all essences when browsing)
+  const TIER_RANK={C:1,CC:2,CCC:3,B:4,BB:5,BBB:6,A:7,AA:8,AAA:9,S:10,SS:11,SSS:12,X:13,Z:14,TBD:15};
+  function priceRank(e){const r=(e.prices||[]).map(p=>TIER_RANK[(p||'').trim()]).filter(Boolean);return r.length?Math.max(...r):99;}
   function currentList(){
     let list = searchInput.value.trim()
       ? runSearch(searchInput.value)
@@ -232,6 +238,9 @@
     if (favView) list = list.filter(e => favorites.has(e.name));
     if (filterSection.size) list = list.filter(e => filterSection.has(e.section));
     if (filterTier) list = list.filter(e => hasTier(e, filterTier));
+    if(sortMode==='price-asc') list.sort((a,b)=>priceRank(a)-priceRank(b)||a.name.localeCompare(b.name));
+    else if(sortMode==='price-desc') list.sort((a,b)=>priceRank(b)-priceRank(a)||a.name.localeCompare(b.name));
+    else if(!searchInput.value.trim()) list.sort((a,b)=>{const d=SECTION_ORDER.indexOf(sectionLabel(a.section||''))-SECTION_ORDER.indexOf(sectionLabel(b.section||''));return d||a.name.localeCompare(b.name);});
     return list;
   }
 
@@ -254,13 +263,7 @@
     const hasQ = !!searchInput.value.trim();
     const idle = !hasQ && !anyFilter();
     searchCount.classList.toggle('is-idle', idle);
-    if (idle){
-      idlePanel.style.display = '';
-      resultsEl.innerHTML = '';
-      searchCount.textContent = `${essences.length} ${tr('essencesWord')}`;
-      return;
-    }
-    idlePanel.style.display = 'none';
+    idlePanel.style.display = idle ? '' : 'none';
     const matches = currentList();
     searchCount.textContent = matches.length === 1 ? tr('resultOne') : fmt(tr('resultMany'), {n: matches.length});
 
@@ -276,12 +279,13 @@
       return;
     }
 
-    const capped = matches.slice(0, 120);
+    const capped = showAll ? matches : matches.slice(0, 120);
     const bar = lastRandom ? rerollBar() : '';
     const originNote = filterSection.has('Origin Key Essences')
       ? `<div class="section-note">${escapeHtml(tr('originNote'))} <a href="https://minewind.com/origin/" target="_blank" rel="noopener">${escapeHtml(tr('originSource'))}</a></div>`
       : '';
-    resultsEl.innerHTML = bar + originNote + capped.map(renderCard).join('');
+    const more = (!showAll && matches.length>capped.length) ? `<div class="show-all-row"><p>${capped.length} of ${matches.length} shown</p><button class="show-all-btn" type="button" data-show-all>Show all</button></div>` : '';
+    resultsEl.innerHTML = bar + originNote + capped.map(renderCard).join('') + more;
   }
 
   filterBar.addEventListener('click', (ev) => {
@@ -290,7 +294,7 @@
     if (c.hasAttribute('data-tier-clear')){ filterTier = null; }
     else if (c.hasAttribute('data-filter')){ favView = !favView; }
     else if (c.hasAttribute('data-section')){ const s = c.getAttribute('data-section'); filterSection.has(s) ? filterSection.delete(s) : filterSection.add(s); }
-    lastRandom = null;
+    lastRandom = null; showAll=false;
     render();
   });
 
@@ -320,9 +324,10 @@
     return `<div class="reroll-bar"><span class="reroll-label">${escapeHtml(tr('rerollLabel'))}</span>${btns}</div>`;
   }
 
-  searchInput.addEventListener('input', () => { lastRandom = null; render(); });
+  searchInput.addEventListener('input', () => { lastRandom = null; showAll=false; render(); });
 
   resultsEl.addEventListener('click', (ev) => {
+    if (ev.target.closest('[data-show-all]')){ showAll=true; render(); return; }
     if (ev.target.closest('[data-clear-all]')){
       searchInput.value = ''; favView = false;
       filterSection.clear(); filterTier = null;
@@ -390,6 +395,15 @@
   });
   applyTheme();
 
+  const sortSel=document.getElementById('codex-sort');
+  if(sortSel) sortSel.addEventListener('change',()=>{sortMode=sortSel.value;showAll=false;render();});
+  // Prices panel: same legend, accessible from every tab
+  const pricesBtn=document.getElementById('prices-btn'), pricesPanel=document.getElementById('prices-panel'), pricesGrid=document.getElementById('prices-grid');
+  function renderPrices(){ if(pricesGrid) pricesGrid.innerHTML=tierLegend.map(row=>`<button class="legend-item" type="button" ${tierStyle(row.tier)} data-price-tier="${escapeHtml(row.tier)}"><span class="legend-tier">${escapeHtml(row.tier)}</span><span class="legend-value">${escapeHtml(translateLegend(row.value))}</span></button>`).join(''); }
+  function setPrices(open){ if(!pricesPanel)return; pricesPanel.hidden=!open; pricesBtn.setAttribute('aria-expanded',open?'true':'false'); if(open) document.getElementById('prices-close').focus(); else pricesBtn.focus(); }
+  if(pricesBtn){ pricesBtn.addEventListener('click',()=>setPrices(pricesPanel.hidden)); document.getElementById('prices-close').addEventListener('click',()=>setPrices(false));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pricesPanel.hidden)setPrices(false);});
+    pricesGrid.addEventListener('click',e=>{const b=e.target.closest('[data-price-tier]');if(!b)return;filterTier=b.getAttribute('data-price-tier');showAll=false;setPrices(false);const t=document.getElementById('tab-codex');if(t)t.click();render();}); }
   // ---- init ----
   function init(){
     // drop data saved by removed features (language switcher, Inventory tab)
@@ -400,7 +414,7 @@
     if (footerLine) footerLine.textContent = fmt(tr('footer1'), {n: essences.length});
     applyTheme();
     renderMeta();
-    renderLegend();
+    renderLegend(); renderPrices();
     render();
   }
 

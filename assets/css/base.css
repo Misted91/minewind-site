@@ -27,6 +27,22 @@
   --accent-line: rgba(227,180,94,0.42);
   --gold: var(--accent);      /* alias legacy utilisé comme fallback JS */
   --gold-bright:#f4d38c;
+  /* Échelle des paliers de prix (AA sur panneau sombre) */
+  --tier-c:#9aa3ad;
+  --tier-cc:#a8b8a2;
+  --tier-ccc:#8fce7a;
+  --tier-b:#5fd0c5;
+  --tier-bb:#4fc3e8;
+  --tier-bbb:#5aa9ff;
+  --tier-a:#8b93ff;
+  --tier-aa:#b07fff;
+  --tier-aaa:#d97bff;
+  --tier-s:#ff7ac3;
+  --tier-ss:#ff6b9d;
+  --tier-sss:#ff5f6d;
+  --tier-x:#ff9f43;
+  --tier-z:#ffd166;
+  --tier-tbd:#8a8f9a;
 
   /* ---- Sigils par type d'essence ---- */
   /* ---- Couleurs d'état ---- */
@@ -97,6 +113,21 @@ html[data-theme="light"]{
   --accent-soft: rgba(15,98,87,0.11);
   --accent-line: rgba(15,98,87,0.42);
   --gold-bright:#7a5200;
+  --tier-c:#5b6670;
+  --tier-cc:#556b4c;
+  --tier-ccc:#2f7a1e;
+  --tier-b:#0b6e63;
+  --tier-bb:#0b6a8a;
+  --tier-bbb:#145fc0;
+  --tier-a:#3f46c8;
+  --tier-aa:#6d28c9;
+  --tier-aaa:#9d1fb8;
+  --tier-s:#c2187a;
+  --tier-ss:#c2185b;
+  --tier-sss:#b71c2e;
+  --tier-x:#a85b00;
+  --tier-z:#8a6100;
+  --tier-tbd:#5d6670;
 
   --danger:#a51f2d;
   --success:#0c6634;

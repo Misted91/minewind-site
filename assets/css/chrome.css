@@ -142,3 +142,12 @@ footer::before{
 }
 footer a{ display:inline-flex; align-items:center; min-height:var(--target); padding:0 6px; color: var(--text-dim); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
 footer a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-line); }
+
+.prices-btn{flex:none;min-height:var(--target);padding:8px 12px;border-radius:12px;border:1px solid var(--border-strong);background:var(--panel-2);color:var(--text);font-weight:600;cursor:pointer}
+.prices-btn:hover{border-color:var(--accent-line);color:var(--accent-text)}
+.prices-panel{position:sticky;top:76px;z-index:55;background:var(--panel);border:1px solid var(--border-strong);border-radius:var(--radius);padding:16px;margin:0 0 14px;box-shadow:var(--shadow-lg)}
+.prices-panel[hidden]{display:none}
+.prices-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.prices-head h2{font-family:var(--font-display);font-size:var(--text-xl);margin:0}
+.prices-close{width:44px;height:44px;border-radius:10px;border:1px solid var(--border-strong);background:var(--panel-2);color:var(--text);font-size:22px;cursor:pointer}
+@media(max-width:900px){.prices-panel{top:124px}.prices-btn{padding:8px 10px}}

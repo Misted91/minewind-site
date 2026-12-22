@@ -57,9 +57,18 @@
     var r = curSel.getBoundingClientRect();
     var mh = menu.offsetHeight;
     var below = window.innerHeight - r.bottom;
-    menu.style.minWidth = r.width + 'px';
+    // Menu is at least as wide as its button, and never a dangling sliver:
+    // narrow buttons (soul count ×3, 55px) get a 96px menu centred on them.
+    // When the content needs more room than the button (long level labels,
+    // category names), the menu right-aligns on the button instead of
+    // hanging past its right edge.
+    menu.style.minWidth = Math.max(r.width, 96) + 'px';
     var mw = menu.offsetWidth;
-    menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8)) + 'px';
+    var left;
+    if (mw <= r.width + 1) left = r.left;
+    else if (r.width < 96) left = r.left + (r.width - mw) / 2;
+    else left = r.right - mw;
+    menu.style.left = Math.max(8, Math.min(left, window.innerWidth - mw - 8)) + 'px';
     // flip above the field if there isn't room below
     if (below < mh + 8 && r.top > below){
       menu.style.top = (r.top - mh - 4) + 'px';

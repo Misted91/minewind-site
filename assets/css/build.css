@@ -389,6 +389,7 @@ html[data-theme="light"] .esspick-menu{
   z-index:70;
   max-height:280px;
   overflow-y:auto;
+  display:flex; flex-direction:column; gap:2px;
   padding:5px;
   background: var(--panel);
   border:1px solid var(--border-strong);
@@ -402,8 +403,9 @@ html[data-theme="light"] .selpick-menu{
 }
 .selpick-opt{
   display:flex; align-items:center; gap:8px;
+  flex:none;
   min-height:var(--target);
-  padding:8px 12px;
+  padding:8px 10px;
   border-radius:8px;
   font-family: var(--font-mono);
   font-size:13px;
@@ -414,7 +416,7 @@ html[data-theme="light"] .selpick-menu{
 }
 .selpick-opt.active{ background: var(--accent-soft); color: var(--text); }
 .selpick-txt{ flex:1; }
-.selpick-check{ flex:none; color: var(--accent-text); opacity:0; font-size:12px; }
+.selpick-check{ flex:none; width:14px; text-align:center; color: var(--accent-text); opacity:0; font-size:12px; }
 .selpick-opt.selected .selpick-txt{ color: var(--accent-text); }
 .selpick-opt.selected .selpick-check{ opacity:1; }
 /* the native select, highlighted while its styled menu is open */

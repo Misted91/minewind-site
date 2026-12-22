@@ -24,7 +24,7 @@ html[data-theme="light"] select.soul-count,
 html[data-theme="light"] select.talent-tag-select,
 html[data-theme="light"] select.trade-select,
 html[data-theme="light"] select.blocks-cat-select{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d564a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233f525d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 select.lvl-select:hover,
 select.soul-count:hover, select.talent-tag-select:hover, select.trade-select:hover, select.blocks-cat-select:hover{ border-color:var(--accent-line); }

@@ -385,7 +385,10 @@
     }).join('');
     var head = '<summary class="talent-recap-head"><span class="talent-recap-title">' + escapeHtml(tr('talents.summaryTitle')) + '</span>' +
       '<span class="talent-recap-classes">' + perClass +
-      '<span class="talent-recap-class total">' + escapeHtml(tr('talents.spent')) + ' <strong>' + total + ' / ' + MAX_POINTS + '</strong></span></span></summary>';
+      '<span class="talent-recap-class total">' + escapeHtml(tr('talents.spent')) + ' <strong>' + total + ' / ' + MAX_POINTS + '</strong></span></span>' +
+      // Reset lives in the recap head (compact board prototype): the head
+      // row above the board is gone on phones, so the 7 tiers fit one screen.
+      '<button class="build-reset danger talent-reset" type="button" id="talent-reset">' + escapeHtml(tr('talents.reset')) + '</button></summary>';
     if (!total) return '<details class="talent-recap" open>' + head +
       '<p class="talent-recap-empty">' + escapeHtml(tr('talents.noStats')) + '</p></details>';
     var stats = agg.stats.map(function(s){
@@ -513,16 +516,13 @@
     inner.innerHTML =
       '<div class="view-head talent-head"><div class="view-head-main">' +
       '<h2 class="view-title">' + escapeHtml(tr('talents.heading')) + '</h2>' +
-      '<p class="view-intro">' + escapeHtml(tr('talents.tapHint')) + '</p></div>' +
-      '<div class="view-head-aside">' +
-      '<button class="build-reset accent" type="button" id="talent-share">' + escapeHtml(tr('talents.share')) + '</button>' +
-      '<button class="build-reset danger" type="button" id="talent-reset">' + escapeHtml(tr('talents.reset')) + '</button>' +
-      '</div></div>' +
+      '<p class="view-intro">' + escapeHtml(tr('talents.tapHint')) + '</p></div></div>' +
       '<div id="talent-summary"></div>' +
       '<div class="talent-controls">' +
       '<input type="search" id="talent-search" class="talent-search" placeholder="' + escapeHtml(tr('talents.search')) + '"' +
       ' aria-label="' + escapeHtml(tr('talents.search')) + '" autocomplete="off" spellcheck="false" enterkeyhint="search" value="' + escapeHtml(query) + '">' +
       '<select id="talent-tag" class="talent-tag-select" aria-label="' + escapeHtml(tr('talents.allTags')) + '">' + tagOptions + '</select>' +
+      '<button class="build-reset accent talent-share" type="button" id="talent-share" aria-label="' + escapeHtml(tr('talents.share')) + '"><span class="talent-share-label">' + escapeHtml(tr('talents.share')) + '</span></button>' +
       '</div>' +
       '<div id="talent-classes"></div>' +
       '<div id="talent-recap"></div>' +
@@ -539,13 +539,6 @@
       activeTag = ev.target.value;
       renderDynamic();
     });
-    document.getElementById('talent-reset').addEventListener('click', function(){
-      if (!confirm(tr('talents.resetConfirm'))) return;
-      state = emptyState();
-      message = '';
-      save();
-      renderDynamic();
-    });
     document.getElementById('talent-share').addEventListener('click', function(ev){
       var url = location.origin + location.pathname + '#t=' + encode(state);
       var btn = ev.currentTarget;
@@ -554,9 +547,9 @@
       lastShareHash = encode(state);
       try { history.replaceState(null, '', '#t=' + encode(state)); } catch (e) {}
       var done = function(){
-        var orig = tr('talents.share');
+        var orig = btn.innerHTML;
         btn.textContent = tr('talents.shareCopied');
-        setTimeout(function(){ btn.textContent = orig; }, 1600);
+        setTimeout(function(){ btn.innerHTML = orig; }, 1600);
       };
       var manual = function(){ prompt(tr('talents.shareManual'), url); };
       if (navigator.clipboard && navigator.clipboard.writeText){
@@ -578,6 +571,18 @@
   var inner = document.getElementById('talents-inner');
   if (inner){
     inner.addEventListener('click', function(ev){
+      // Reset sits in the recap <summary>, rebuilt on every renderDynamic:
+      // delegate, and stop the click from toggling the <details>.
+      if (ev.target.closest('#talent-reset')){
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!confirm(tr('talents.resetConfirm'))) return;
+        state = emptyState();
+        message = '';
+        save();
+        renderDynamic();
+        return;
+      }
       if (ev.target.closest('[data-close]')){
         ev.stopPropagation();
         selected = null; message = ''; renderDynamic(); return;

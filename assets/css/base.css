@@ -70,41 +70,46 @@
   --scroll-thumb-hover: var(--accent-line);
 }
 
-/* ---------- Light theme (parchemin) ---------- */
+/* ---------- Light theme (encre ardoise) ----------
+   Pas de crème + doré générique : papier ardoise froid, encre bleu-vert,
+   accent sarcelle profond pour les états actifs ; l'ambre ne subsiste
+   que comme --gold-bright (coûts), en écho à l'or du thème sombre.
+   Contrastes vérifiés : texte ≥12,7:1, dim ≥6,5:1, faint ≥5,2:1,
+   accent-text ≥7,5:1 sur toutes les surfaces ; blanc sur accent 7,2:1. */
 html[data-theme="light"]{
-  --bg:#f7f4ee;
-  --bg-2:#efeae0;
-  --panel:#ffffff;
-  --panel-2:#f4f0e8;
-  --panel-3:#ece6d9;
-  --border: rgba(40,32,18,0.17);
-  --border-strong: rgba(40,32,18,0.32);
-  --control-border: rgba(40,32,18,0.52); /* ≥3:1 vs panels (WCAG 1.4.11) */
-  --hairline: rgba(40,32,18,0.06);
+  --bg:#e8edf0;
+  --bg-2:#dbe3e8;
+  --panel:#fcfdfd;
+  --panel-2:#edf2f4;
+  --panel-3:#dfe7eb;
+  --border: rgba(21,36,44,0.17);
+  --border-strong: rgba(21,36,44,0.34);
+  --control-border: rgba(21,36,44,0.55); /* ≥3:1 vs panels (WCAG 1.4.11) */
+  --hairline: rgba(21,36,44,0.07);
 
-  --text:#1d1a15;
-  --text-dim:#5d564a;
-  --text-faint:#6b6458;
+  --text:#15242c;
+  --text-dim:#3f525d;
+  --text-faint:#4d606b;
 
-  --accent:#b7842a;
-  --accent-text:#7d5813;
-  --on-accent:#1d1a15;
-  --accent-soft: rgba(183,132,42,0.12);
-  --accent-line: rgba(183,132,42,0.40);
-  --gold-bright:#7d5813;
+  --accent:#0f6257;
+  --accent-text:#0a4f46;
+  --on-accent:#ffffff;
+  --accent-soft: rgba(15,98,87,0.11);
+  --accent-line: rgba(15,98,87,0.42);
+  --gold-bright:#7a5200;
 
-  --danger:#ae2a30;
-  --success:#0f6a37;
-  --warning:#9a5b00;
+  --danger:#a51f2d;
+  --success:#0c6634;
+  --warning:#8a5200;
 
-  --shadow-sm: 0 1px 2px rgba(60,50,30,0.06);
-  --shadow: 0 1px 3px rgba(60,50,30,0.10);
-  --shadow-lg: 0 8px 32px -14px rgba(60,50,30,0.25);
+  --shadow-sm: 0 1px 2px rgba(21,36,44,0.07);
+  --shadow: 0 1px 3px rgba(21,36,44,0.11);
+  --shadow-lg: 0 8px 32px -14px rgba(21,36,44,0.28);
   --glow: 0 0 0 1px var(--accent-line);
 
   /* ---- Scrollbar (thème clair) ---- */
   --scroll-track: var(--bg-2);
-  --scroll-thumb: #c9bfa8;
+  --scroll-thumb: #a9bcc4;
   --scroll-thumb-hover: var(--accent-line);
 }
 
@@ -159,7 +164,7 @@ body::before{
 }
 html[data-theme="light"] body::before{
   background:
-    radial-gradient(70% 40% at 50% -12%, rgba(183,132,42,0.06), transparent 70%);
+    radial-gradient(70% 40% at 50% -12%, rgba(15,98,87,0.07), transparent 70%);
 }
 
 /* ---------- Fine grain texture overlay ---------- */
@@ -212,6 +217,15 @@ button{
   max-width: 880px;
   margin: 0 auto;
   padding: var(--space-7) var(--space-5) 96px;
+}
+/* Grand écran : la colonne s'élargit par paliers (880px laissait ~520px
+   de vide de chaque côté à 1920). Les vues à texte long se bornent
+   elles-mêmes (Changelog 860px, paragraphes en ch). */
+@media (min-width: 1100px){
+  .wrap{ max-width:1120px; }
+}
+@media (min-width: 1400px){
+  .wrap{ max-width:1240px; padding-left:var(--space-6); padding-right:var(--space-6); }
 }
 
 /* ---------- Icons ---------- */

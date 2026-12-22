@@ -331,3 +331,67 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
   }
   .talent-detail.pop{ animation:talentSheetIn .18s ease both; }
 }
+
+/* Share dans la barre de contrôles, Reset dans l'en-tête du résumé :
+   plus de rangée d'actions au-dessus du plateau (prototype compact). */
+.talent-share{ flex:none; }
+.talent-reset{ flex:none; margin-left:auto; }
+.talent-recap-head .talent-recap-classes{ margin-left:0; }
+
+/* ---------- Compact phone board : les 7 tiers sur un écran ----------
+   Objectif 412×915 (A54) : chrome resserré (cloud, onglets, résumé,
+   contrôles en une ligne chacun), titre masqué (l'onglet actif le dit),
+   tuiles 46px de haut. Le résumé des stats suit sous le plateau. */
+@media (max-width:640px){
+  html[data-tab="talents"] .wrap{ padding:6px 12px 64px; }
+  html[data-tab="talents"] .cloud-bar{
+    flex-wrap:nowrap; margin:0 0 4px; padding-left:52px; gap:6px;
+  }
+  html[data-tab="talents"] .server-status{
+    flex:1 1 auto; min-width:0; padding:4px 10px;
+  }
+  html[data-tab="talents"] .server-status-text{
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  html[data-tab="talents"] .cloud-status{ flex:none; }
+  html[data-tab="talents"] .cloud-btn{ padding:0 10px; }
+  html[data-tab="talents"] .theme-toggle{ top:6px; left:12px; }
+  html[data-tab="talents"] .tabs{ margin-bottom:6px; padding:3px; }
+  html[data-tab="talents"] .tab{ min-height:40px; padding:6px 12px; }
+  .talent-head{ display:none; }
+  #talent-summary{ top:4px; }
+  .talent-summary{ padding:5px; margin-bottom:6px; gap:6px; flex-wrap:nowrap; }
+  .talent-class-tabs{ gap:5px; flex:1 1 auto; min-width:0; }
+  .talent-class-tab{ min-height:40px; padding:4px 2px; gap:4px; min-width:0; }
+  .talent-class-tab-name{ font-size:12.5px; }
+  .talent-class-tab-pts{ font-size:12px; white-space:nowrap; }
+  .talent-sum-total{ font-size:13px; }
+  .talent-sum-total strong{ font-size:14px; }
+  .talent-controls{ flex-wrap:nowrap; gap:6px; margin-bottom:6px; }
+  .talent-search{ flex:1 1 auto; min-width:0; min-height:42px; padding:8px 10px; }
+  .talent-tag-select{ flex:0 1 124px; min-width:0; min-height:42px; padding:8px 26px 8px 8px; }
+  .talent-share{
+    min-height:42px; min-width:42px; padding:8px 10px;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .talent-share-label{ display:none; }
+  .talent-share::after{ content:"↗"; font-size:17px; font-weight:700; line-height:1; }
+  .talent-board{ gap:4px; }
+  .talent-tier-row{ grid-template-columns:52px repeat(4, minmax(0, 1fr)); gap:4px; }
+  .talent-tier-label{ padding:2px 1px; gap:0; }
+  .talent-tier-word{ font-size:12px; letter-spacing:.06em; }
+  .talent-tier-num{ font-size:18px; }
+  .talent-tier-req{ font-size:12px; letter-spacing:-0.02em; }
+  .talent-tier-progress{ width:24px; margin-top:2px; }
+  .talent-tile{ min-height:46px; height:46px; padding:3px 6px; gap:1px; border-radius:9px; justify-content:center; }
+  .talent-tile-name{ font-size:12px; line-height:1.05; overflow-wrap:anywhere; }
+  .talent-tile-foot{ gap:4px; line-height:1; }
+  .talent-lvl{ line-height:1; }
+  .talent-pip{ width:6px; height:4px; }
+  .talent-recap{ margin-top:10px; padding:10px 12px; }
+}
+@media (max-width:400px){
+  .talent-tier-row{ grid-template-columns:46px repeat(4, minmax(0, 1fr)); }
+  .talent-tag-select{ flex-basis:104px; }
+  .talent-class-tab-pts{ display:none; } /* le total /31 reste, les pts par classe sont dans le résumé */
+}

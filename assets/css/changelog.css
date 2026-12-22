@@ -71,3 +71,7 @@
   .cl-points{ padding-left:18px; overflow-wrap:break-word; }
   .cl-summary, .cl-title{ overflow-wrap:break-word; }
 }
+
+/* Lecture longue : même sur grand écran, les entrées restent à une
+   largeur de lecture confortable, centrées dans la colonne élargie. */
+#changelog-view{ max-width:860px; margin:0 auto; }

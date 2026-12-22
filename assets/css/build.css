@@ -421,3 +421,8 @@ html[data-theme="light"] .selpick-menu{
 select.selpick-active{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline:none; }
 .selpick-menu::-webkit-scrollbar{ width:8px; }
 .selpick-menu::-webkit-scrollbar-thumb{ background: var(--border-strong); border-radius:8px; border:2px solid var(--panel); }
+
+/* Grand écran : 4 emplacements par ligne dans la colonne élargie. */
+@media (min-width: 1400px){
+  .slots{ grid-template-columns:repeat(auto-fit, minmax(min(260px,100%),1fr)); }
+}

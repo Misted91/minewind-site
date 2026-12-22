@@ -323,3 +323,8 @@ input.trade-input[type="search"]::-webkit-search-cancel-button{
 @media (max-width: 640px){
   .trade-name-save{ flex:1 1 100%; }
 }
+
+/* Grand écran : 3 cartes Trade par ligne au lieu de 2 étirées. */
+@media (min-width: 1400px){
+  .trade-grid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+}

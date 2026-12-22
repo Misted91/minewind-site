@@ -13,7 +13,7 @@
   background: var(--panel);
   border:1px solid var(--border-strong);
   border-radius:8px;
-  min-height:40px;
+  min-height:var(--target);
   padding:8px 16px;
   cursor:pointer;
   max-width:200px;
@@ -29,7 +29,7 @@
   background:transparent;
   border:1px dashed var(--control-border);
   border-radius:8px;
-  min-height:40px;
+  min-height:var(--target);
   padding:8px 14px;
   cursor:pointer;
   transition: all 0.15s ease;
@@ -139,11 +139,11 @@
 .ess-chip-name{
   color: var(--text); font-weight:500;
   flex:1; min-width:0;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  line-height:1.25; overflow-wrap:break-word;
 }
 .lvl-select{
   flex:none;
-  width:148px;
+  width:112px;
   font-family: var(--font-mono);
   font-size:var(--text-xs);
   color: var(--text);
@@ -156,7 +156,7 @@
 }
 .chip-x{
   display:inline-flex; align-items:center; justify-content:center;
-  width:36px; height:36px;
+  width:40px; height:40px;
   font-size:17px; line-height:1;
   color: var(--text-dim);
   background:transparent; border:0; border-radius:5px;
@@ -171,7 +171,7 @@
   background:transparent;
   border:1px dashed var(--control-border);
   border-radius:8px;
-  min-height:40px;
+  min-height:var(--target);
   padding:6px 14px;
   cursor:pointer;
   transition: all 0.15s ease;
@@ -215,7 +215,7 @@
   background: var(--panel-2);
   border:1px solid var(--border);
   border-radius:8px;
-  min-height:40px;
+  min-height:var(--target);
   padding:2px 2px 2px 10px;
   font-size:13.5px; color: var(--text);
 }
@@ -246,7 +246,7 @@
   background: var(--panel);
   border:1px solid var(--border-strong);
   border-radius:8px;
-  min-height:40px;
+  min-height:var(--target);
   padding:6px 12px;
   cursor:pointer;
   transition: all 0.12s ease;

@@ -369,7 +369,7 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
   .talent-sum-total strong{ font-size:14px; }
   .talent-controls{ flex-wrap:nowrap; gap:6px; margin-bottom:6px; }
   .talent-search{ flex:1 1 auto; min-width:0; min-height:42px; padding:8px 10px; }
-  .talent-tag-select{ flex:0 1 124px; min-width:0; min-height:42px; padding:8px 26px 8px 8px; }
+  .talent-tag-select{ flex:0 1 154px; min-width:0; min-height:42px; padding:8px 26px 8px 8px; }
   .talent-share{
     min-height:42px; min-width:42px; padding:8px 10px;
     display:inline-flex; align-items:center; justify-content:center;
@@ -384,7 +384,7 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
   .talent-tier-req{ font-size:12px; letter-spacing:-0.02em; }
   .talent-tier-progress{ width:24px; margin-top:2px; }
   .talent-tile{ min-height:46px; height:46px; padding:3px 6px; gap:1px; border-radius:9px; justify-content:center; }
-  .talent-tile-name{ font-size:12px; line-height:1.05; overflow-wrap:anywhere; }
+  .talent-tile-name{ font-size:11.5px; line-height:1.05; letter-spacing:-0.01em; overflow-wrap:normal; word-break:normal; }
   .talent-tile-foot{ gap:4px; line-height:1; }
   .talent-lvl{ line-height:1; }
   .talent-pip{ width:6px; height:4px; }
@@ -392,6 +392,6 @@ html[data-tab="talents"] .tabs{ margin-bottom:16px; }
 }
 @media (max-width:400px){
   .talent-tier-row{ grid-template-columns:46px repeat(4, minmax(0, 1fr)); }
-  .talent-tag-select{ flex-basis:104px; }
+  .talent-tag-select{ flex-basis:124px; }
   .talent-class-tab-pts{ display:none; } /* le total /31 reste, les pts par classe sont dans le résumé */
 }

@@ -88,6 +88,7 @@ select option{ background:var(--panel); color:var(--text); }
     scroll-padding:0 8px;
   }
   .tabs::-webkit-scrollbar{ display:none; }
+  .tabs{ mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent); -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .tab{
     flex:0 0 auto;
     padding:8px 16px;

@@ -84,7 +84,7 @@
   border:1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   min-height:48px;
-  padding:8px 12px 8px 16px;
+  padding:8px 10px 8px 12px;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -107,7 +107,7 @@
 .legend-item:not(:disabled):hover::before{ opacity:0.8; }
 .legend-item:disabled{ cursor:not-allowed; opacity:0.65; }   /* no essence at this tier yet */
 .legend-tier{ color: var(--accent-text); font-weight:600; flex:none; }
-.legend-value{ color: var(--text-dim); font-size:var(--text-xs); text-align:right; white-space:normal; word-break:break-word; min-width:0; }
+.legend-value{ color: var(--text-dim); font-size:11.5px; text-align:right; white-space:nowrap; min-width:0; }
 /* currency units used by the legend and the price pills */
 .legend-units{
   margin:0 0 24px;
@@ -290,7 +290,7 @@
 .card-caret{
   display:inline-flex;
   align-items:center; justify-content:center;
-  width:40px; height:40px;
+  width:44px; height:44px;
   padding:0;
   color: var(--text-faint);
   background:transparent;
@@ -345,7 +345,7 @@
 .fav-btn{
   flex:none;
   display:inline-flex; align-items:center; justify-content:center;
-  width:40px; height:40px;
+  width:44px; height:44px;
   color: var(--text-faint);
   background:transparent;
   border:0; border-radius:8px;

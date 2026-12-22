@@ -26,10 +26,10 @@
   // ---- meta line ----
   function renderMeta(){
     const source = meta.priceSource
-      ? ` · <a href="${escapeHtml(meta.priceSource)}" target="_blank" rel="noopener" title="${escapeHtml(meta.priceSourceName || '')}">${escapeHtml(tr('metaPriceSource'))}</a>`
+      ? ` <span class="meta-seg"><span class="meta-sep">· </span><a href="${escapeHtml(meta.priceSource)}" target="_blank" rel="noopener" title="${escapeHtml(meta.priceSourceName || '')}">${escapeHtml(tr('metaPriceSource'))}</a></span>`
       : '';
     document.getElementById('meta-line').innerHTML =
-      `${meta.totalEssences} ${escapeHtml(tr('essencesWord'))} · ${escapeHtml(tr('metaUpdated'))} ${meta.updated}${source} · <a href="${meta.discord}" target="_blank" rel="noopener">${escapeHtml(tr('metaDiscord'))}</a>`;
+      `<span class="meta-seg">${meta.totalEssences} ${escapeHtml(tr('essencesWord'))}</span> <span class="meta-seg"><span class="meta-sep">· </span>${escapeHtml(tr('metaUpdated'))} ${meta.updated}</span>${source} <span class="meta-seg"><span class="meta-sep">· </span><a href="${meta.discord}" target="_blank" rel="noopener">${escapeHtml(tr('metaDiscord'))}</a></span>`;
   }
 
   // ---- legend (English values in data.js; French fragments kept as fallback) ----

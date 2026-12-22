@@ -56,6 +56,9 @@
 
 /* Gentle pulse only while checking — motion that means "working on it".
    Online/maintenance/offline dots stay still. */
+@media (max-width:560px){
+  .server-status{ padding:4px 10px; font-size:11px; gap:6px; }
+}
 @media (prefers-reduced-motion: no-preference){
   .server-status[data-state="checking"] .server-status-dot{
     animation:server-status-pulse 1.2s ease-in-out infinite;

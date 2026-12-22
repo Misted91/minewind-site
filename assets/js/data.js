@@ -294,9 +294,9 @@ window.__MINEWIND_DATA__ = {
     {"tier": "BB", "value": "3s"},
     {"tier": "B", "value": "2s"},
     {"tier": "CCC", "value": "1s or less"},
-    {"tier": "CC", "value": "32 dragon eggs or less"},
-    {"tier": "C", "value": "16 dragon eggs or less"},
-    {"tier": "TBD", "value": "Not yet traded"}
+    {"tier": "CC", "value": "≤32 eggs"},
+    {"tier": "C", "value": "≤16 eggs"},
+    {"tier": "TBD", "value": "Not traded"}
   ],
   "meta": {"updated": "13.12.2026", "totalEssences": 280, "discord": "https://discord.gg/3DUq5q3ekJ", "priceSource": "https://docs.google.com/spreadsheets/d/1NreN_qK0pZ0KrREBt6c8M3P5o0c7qjcmf53OPgyYBcA/edit?gid=0#gid=0", "priceSourceName": "Official Minewind Essence Price Charts (ChristieBot)"}
 };

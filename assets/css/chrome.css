@@ -76,6 +76,11 @@ h1.title{
   margin-top:12px;
 }
 .meta-line a{ display:inline-flex; align-items:center; min-height:var(--target); padding:0 6px; color: var(--text-dim); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
+.meta-seg{ white-space:nowrap; }
+@media (max-width:600px){
+  .meta-line{ display:flex; flex-wrap:wrap; justify-content:center; column-gap:14px; }
+  .meta-sep{ display:none; }
+}
 .meta-line a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-line); }
 
 /* Slim hero on the tool tabs (Loadout / Changelog; Talents hides

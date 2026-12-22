@@ -171,8 +171,9 @@
   /* wrap padding-top 64px, theme toggle at 12px: row starts at 12px too.
      The status stays visible in every state — it has its own line now,
      wrapping under the account button if the name is long. */
-  .cloud-bar{ margin:-52px 0 var(--space-1); padding-left:56px; }
-  .cloud-name{ max-width:72px; }
+  .cloud-bar{ margin:-52px 0 var(--space-1); padding-left:56px; gap:6px; }
+  .cloud-btn{ padding:0 10px; }
+  .cloud-name{ max-width:96px; }
   .cloud-backdrop{ align-items:flex-end; padding:var(--space-3); }
   .cloud-modal{ width:100%; max-height:min(72dvh, 640px); }
 }

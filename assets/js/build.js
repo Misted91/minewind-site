@@ -370,7 +370,7 @@
         `<option value="${l.lvl}"${l.lvl===entry.level?' selected':''}>${ROMAN[l.lvl-1]} · ${escapeHtml(priceText(l.raw))}</option>`
       ).join('');
       return `<div class="ess-chip">
-        <span class="ess-chip-name">${escapeHtml(entry.name)}</span>
+        <span class="ess-chip-name" title="${escapeHtml(entry.name)}">${escapeHtml(entry.name)}</span>
         <select class="lvl-select" data-slot="${key}" data-idx="${i}" title="${escapeHtml(tr('build.level'))}" aria-label="${escapeHtml(tr('levelWord') + ' — ' + entry.name)}">${opts}</select>
         <button class="chip-x" type="button" data-rm-ess="${key}" data-idx="${i}" aria-label="${escapeHtml(fmt(tr('removeItem'), {name: entry.name}))}" title="${escapeHtml(fmt(tr('removeItem'), {name: entry.name}))}">×</button>
       </div>`;
@@ -513,7 +513,7 @@
   function renderBuild(){
     const slotsHtml = SLOTS.map(slotMarkup).join('');
     const setTabs = builds.sets.map(s =>
-      `<button class="set-tab${s.id===builds.activeId?' active':''}" type="button" data-set-id="${s.id}" aria-pressed="${s.id===builds.activeId}">${escapeHtml(s.name || '—')}</button>`
+      `<button class="set-tab${s.id===builds.activeId?' active':''}" type="button" data-set-id="${s.id}" aria-pressed="${s.id===builds.activeId}" title="${escapeHtml(s.name || '—')}">${escapeHtml(s.name || '—')}</button>`
     ).join('');
     const canDelete = builds.sets.length > 1;
     buildInner.innerHTML = `

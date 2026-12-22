@@ -4,8 +4,22 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-21',
+  updated: '2026-12-22',
   entries: [
+    {
+      id: '2026-12-21-eye-of-zeus-rework-and-fixes',
+      date: '2026-12-21',
+      title: 'Eye of Zeus rework & fixes',
+      summary: 'Eye of Zeus reworked with a warning before it strikes, claims protect more creatures, plus fixes.',
+      points: [
+        'Eye of Zeus reworked: bolts now wait until you have been off the ground for 2 seconds, with building thunder and spark warnings, then strike twice as fast.',
+        'Eye of Zeus curse now lasts 2/3/4 seconds and only wears off after you have stayed on the ground that long; it no longer strikes players in lava, powder snow or cobwebs, on ladders, slabs, vines or scaffolding, or riding a mount that is on the ground.',
+        'Claims now protect copper, iron and snow golems, allays, fish, squid, dolphins, bats and sulfur cubes from untrusted players, like animals.',
+        'Magic Disrupt now also silences Ice Cube and Giant Snowball shots.',
+        'More server performance improvements, with fewer lag spikes.',
+        'Fixes: Fox Hunt rewards and scoreboard missing players who came to spawn during the hunt, sulfur cubes turning invisible when a claim blocked bucketing them, Aegis getting stuck after its target was bucketed and its targets still taking knockback, Marker glow stuck on armor stands.'
+      ]
+    },
     {
       id: '2026-12-20-damage-cooldown-and-fixes',
       date: '2026-12-20',

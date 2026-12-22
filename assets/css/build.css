@@ -150,13 +150,13 @@
   background: var(--bg);
   border:1px solid var(--control-border);
   border-radius:6px;
-  min-height:36px;
+  min-height:44px;
   padding:4px 6px;
   cursor:pointer;
 }
 .chip-x{
   display:inline-flex; align-items:center; justify-content:center;
-  width:40px; height:40px;
+  width:44px; height:44px;
   font-size:17px; line-height:1;
   color: var(--text-dim);
   background:transparent; border:0; border-radius:5px;
@@ -429,3 +429,6 @@ select.selpick-active{ border-color: var(--accent); box-shadow: 0 0 0 3px var(--
 @media (min-width: 1400px){
   .slots{ grid-template-columns:repeat(auto-fit, minmax(min(260px,100%),1fr)); }
 }
+
+.buy-price{color:var(--tier,var(--text));font-weight:600;min-width:92px}
+.ess-chip-name{font-family:var(--font-display);font-weight:600}

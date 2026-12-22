@@ -367,7 +367,7 @@
       const usedByOthers = slot.essences
         .filter((en, j) => j !== i && norm(en.name) === norm(entry.name)).map(en => en.level);
       const opts = lvls.filter(l => l.lvl === entry.level || !usedByOthers.includes(l.lvl)).map(l =>
-        `<option value="${l.lvl}"${l.lvl===entry.level?' selected':''}>${ROMAN[l.lvl-1]} · ${escapeHtml(priceText(l.raw))}</option>`
+        `<option value="${l.lvl}"${l.lvl===entry.level?' selected':''}>${ROMAN[l.lvl-1]} · ${escapeHtml((l.raw||'').trim())} · ${escapeHtml(priceText(l.raw))}</option>`
       ).join('');
       return `<div class="ess-chip">
         <span class="ess-chip-name" title="${escapeHtml(entry.name)}">${escapeHtml(entry.name)}</span>
@@ -474,7 +474,7 @@
         <span class="buy-name">${escapeHtml(it.name)}</span>
         <span class="buy-slot">${escapeHtml(tr('build.slots.' + it.slot))}</span>
         <span class="buy-lvl">${ROMAN[it.level-1]}</span>
-        <span class="buy-price">${escapeHtml(priceText(it.raw))}</span>
+        <span class="buy-price" style="--tier:var(--tier-${escapeHtml((it.raw||'').trim().toLowerCase())})">${escapeHtml((it.raw||'').trim())} · ${escapeHtml(priceText(it.raw))}</span>
       </label>`).join('');
 
     return `<div class="shopping">

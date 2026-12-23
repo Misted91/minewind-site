@@ -4,8 +4,25 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   entries: [
+    {
+      id: '2026-12-22-hoppers-pickpocket-and-fixes',
+      date: '2026-12-22',
+      title: 'Hoppers, Pickpocket & fixes',
+      summary: 'Pickpocket now copies potion effects, Magic Disrupt only stops soul-cost magic, hopper farms are safer, plus fixes.',
+      points: [
+        'Big hopper farms can no longer lose their items or have their crafters reset, and hoppers cause less lag.',
+        'Pickpocket now copies potion effects from players instead of stealing them, so the victim keeps their potions.',
+        'Experimental balance changes were added; feedback and bug reports are welcome.',
+        'Furnaces, smokers, blast furnaces and brewing stands no longer burn items with lore as fuel, and lore items can no longer be composted by accident.',
+        'Magic Disrupt now only stops magic that costs souls: the Jump Rod, plain cooldown spells and dragon egg spells work through it again.',
+        'The castle trader now restocks every 3 to 5 hours.',
+        'Fire Shotgun, Multiflame and Fire Hand fireballs no longer fly through blocks.',
+        'A labyrinth start no longer leaves players near a Dimension Lock wearer behind, and labyrinths are no longer built from copper bars, chains or lanterns that players could get stuck in.',
+        'Fixes: cancelling a trade turning several replenishing potions into one, Dimension Lock leaving a hanging chat line and endless sound, Eternal Flame affecting candles and campfires, Spongebob not removing water over magma and soul sand, a hotbar slot showing another slot\'s item (and Q throwing an item that was not shown), Blood Soup eating a switched-to stack of bowls or leaving a bowl when drunk from the off hand.'
+      ]
+    },
     {
       id: '2026-12-21-eye-of-zeus-rework-and-fixes',
       date: '2026-12-21',

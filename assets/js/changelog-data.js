@@ -4,8 +4,23 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-23',
+  updated: '2026-12-24',
   entries: [
+    {
+      id: '2026-12-23-polymorph-and-fixes',
+      date: '2026-12-23',
+      title: 'Polymorph & fixes',
+      summary: 'Polymorph no longer sets up one-shots, effect arrows are back to their old durations, plus fixes.',
+      points: [
+        'Polymorph no longer turns players into one-shots: the hit that breaks it deals its normal damage with armor counted, and Fatal Strike no longer executes a polymorphed player just because the animal has little health. Sneaking while polymorphed into a horse or similar no longer yanks your view.',
+        'Levitation arrows work again, and other special-effect arrows and lingering potions last their full time again. Slow, Poison and Cripple arrow effects are back to about 2.5, 2.7 and 11 seconds (they had been lasting over 16 seconds since Dec 19).',
+        'Ball Lightning no longer flies through a player standing still, and quick follow-up hits (a stronger hit right after a weaker one) add their extra damage again.',
+        'Death Claw no longer grabs its own user; Dead Recycling now also raises bogged and parched; Eye of Zeus no longer strikes players sitting on a cushion or in a minecart on a rail.',
+        'Cushions stay put when you switch servers or log out while sitting on one, and chests, barrels, doors and the item in your hand work right away after switching servers.',
+        '267 more blocks can be picked as a claim icon, and the glow on an event\'s top three stays through parrot, cat or bat form.',
+        'Cooldowns no longer look restarted when something shortens them (e.g. Nature\'s Coolant in the rain); mob arrows and Infinity bow arrows disappear after 15 seconds to reduce lag.'
+      ]
+    },
     {
       id: '2026-12-22-hoppers-pickpocket-and-fixes',
       date: '2026-12-22',

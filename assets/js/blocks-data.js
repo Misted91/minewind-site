@@ -4,7 +4,8 @@
    added 2026-12-19 (Minewind changelog), identified from the
    community icon sheet and marked isNew. Prices: community spreadsheet
    "Infinity Block price chart by DjX and Patchika" (priceSource below),
-   transcribed 2026-12-22; tier legend AAA=7s ... C=<=32 dragon eggs.
+   transcribed 2026-12-22, prices rechecked
+   and updated 2026-12-26; tier legend AAA=7s ... C=<=32 dragon eggs.
    Blocks without a spreadsheet row fall back to its generic rules
    (slabs/stairs 20-32 dragon eggs, walls 25-32) in genericPrice;
    the rest have no price. No price is invented.
@@ -16,7 +17,7 @@ window.__BLOCKS__ = {
   "updated": "2026-12-22",
   "priceSource": "https://docs.google.com/spreadsheets/d/1oQQdgtUN_ew87snt1bE3UBAmUBDESP96eShynjfpbj8/edit?pli=1&gid=0#gid=0",
   "priceSourceName": "Infinity Block price chart by DjX and Patchika",
-  "priceUpdated": "2026-12-22",
+  "priceUpdated": "2026-12-26",
   "tierLegend": [
     {
       "tier": "AAA",
@@ -61,7 +62,7 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Oak Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Oak Log",
@@ -96,7 +97,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Acacia Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Acacia Log",
@@ -131,7 +132,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Birch Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Birch Log",
@@ -166,7 +167,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Dark Oak Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Dark Oak Log",
@@ -201,7 +202,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Jungle Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Jungle Log",
@@ -236,7 +237,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Mangrove Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Mangrove Log",
@@ -271,7 +272,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Spruce Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Spruce Log",
@@ -306,7 +307,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Cherry Leaves",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Cherry Log",
@@ -1318,7 +1319,7 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Stone",
-          "tier": "B"
+          "tier": "AA"
         },
         {
           "name": "Stone Stairs",
@@ -1330,7 +1331,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Smooth Stone",
-          "tier": "B"
+          "tier": "AA"
         },
         {
           "name": "Smooth Stone Slab",
@@ -1342,11 +1343,11 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Cracked Stone Bricks",
-          "tier": "AA"
+          "tier": "A"
         },
         {
           "name": "Chiseled Stone Bricks",
-          "tier": "AA"
+          "tier": "A"
         },
         {
           "name": "Stone Brick Stairs",
@@ -1362,7 +1363,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Mossy Stone Bricks",
-          "tier": "AA"
+          "tier": "BB"
         },
         {
           "name": "Mossy Stone Brick Stairs",
@@ -1387,7 +1388,7 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Cobblestone",
-          "tier": "CC"
+          "tier": "AA"
         },
         {
           "name": "Cobblestone Stairs",
@@ -1403,7 +1404,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Mossy Cobblestone",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Mossy Cobblestone Stairs",
@@ -1424,7 +1425,7 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Diorite",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Diorite Stairs",
@@ -1440,7 +1441,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Polished Diorite",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Polished Diorite Stairs",
@@ -1457,7 +1458,7 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Granite",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Granite Stairs",
@@ -1490,7 +1491,7 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Andesite",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Andesite Stairs",
@@ -1506,7 +1507,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Polished Andesite",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Polished Andesite Stairs",
@@ -1527,7 +1528,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Mud Bricks",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Mud Brick Stairs",
@@ -1543,7 +1544,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Bricks",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Brick Stairs",
@@ -1584,11 +1585,11 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Purpur Block",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Purpur Pillar",
-          "tier": "B"
+          "tier": "C"
         },
         {
           "name": "Purpur Stairs",
@@ -1605,19 +1606,19 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Deepslate",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Chiseled Deepslate",
-          "tier": "AA"
+          "tier": "B"
         },
         {
           "name": "Reinforced Deepslate",
-          "tier": "BBB"
+          "tier": "B"
         },
         {
           "name": "Cobbled Deepslate",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Cobbled Deepslate Stairs",
@@ -1633,7 +1634,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Polished Deepslate",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Polished Deepslate Stairs",
@@ -1649,11 +1650,11 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Deepslate Bricks",
-          "tier": "AA"
+          "tier": "B"
         },
         {
           "name": "Cracked Deepslate Bricks",
-          "tier": "AA"
+          "tier": "B"
         },
         {
           "name": "Deepslate Brick Stairs",
@@ -1669,11 +1670,11 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Deepslate Tiles",
-          "tier": "AA"
+          "tier": "CC"
         },
         {
           "name": "Cracked Deepslate Tiles",
-          "tier": "AA"
+          "tier": "CC"
         },
         {
           "name": "Deepslate Tile Stairs",
@@ -1689,7 +1690,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Sculk",
-          "tier": "CC"
+          "tier": "B"
         }
       ]
     },
@@ -1923,20 +1924,23 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Ancient Debris",
-          "tier": "AAA"
+          "tier": "B"
         },
         {
           "name": "Magma Block",
           "tier": "CC"
         },
         {
-          "name": "Respawn Anchor"
+          "name": "Respawn Anchor",
+          "tier": "B"
         },
         {
-          "name": "Obsidian"
+          "name": "Obsidian",
+          "tier": "AA"
         },
         {
-          "name": "Crying Obsidian"
+          "name": "Crying Obsidian",
+          "tier": "BBB"
         }
       ]
     },
@@ -1945,7 +1949,7 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Sandstone Stairs",
@@ -1961,7 +1965,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Smooth Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Smooth Sandstone Stairs",
@@ -1973,7 +1977,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Cut Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Cut Sandstone Slab",
@@ -1981,14 +1985,15 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Chiseled Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
-          "name": "Sand"
+          "name": "Sand",
+          "tier": "B"
         },
         {
           "name": "Red Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Red Sandstone Stairs",
@@ -2004,7 +2009,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Smooth Red Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Smooth Red Sandstone Stairs",
@@ -2016,7 +2021,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Cut Red Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Cut Red Sandstone Slab",
@@ -2024,10 +2029,11 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Chiseled Red Sandstone",
-          "tier": "CC"
+          "tier": "B"
         },
         {
-          "name": "Red Sand"
+          "name": "Red Sand",
+          "tier": "CC"
         }
       ]
     },
@@ -2040,7 +2046,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Cut Copper",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Cut Copper Stairs",
@@ -2056,7 +2062,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Waxed Cut Copper",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Waxed Cut Copper Stairs",
@@ -2068,11 +2074,11 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Oxidized Copper",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Oxidized Cut Copper",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Oxidized Cut Copper Stairs",
@@ -2084,11 +2090,11 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Waxed Oxidized Copper",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Waxed Oxidized Cut Copper",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Waxed Oxidized Cut Copper Stairs",
@@ -2185,23 +2191,23 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Coal Ore",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Deepslate Coal Ore",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Iron Ore",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Deepslate Iron Ore",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Copper Ore",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Deepslate Copper Ore",
@@ -2213,35 +2219,35 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Deepslate Gold Ore",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Emerald Ore",
-          "tier": "A"
+          "tier": "CC"
         },
         {
           "name": "Deepslate Emerald Ore",
-          "tier": "A"
+          "tier": "CC"
         },
         {
           "name": "Diamond Ore",
-          "tier": "AAA"
+          "tier": "CC"
         },
         {
           "name": "Deepslate Diamond Ore",
-          "tier": "AA"
+          "tier": "CC"
         },
         {
           "name": "Lapis Lazuli Ore",
-          "tier": "BB"
+          "tier": "C"
         },
         {
           "name": "Deepslate Lapis Lazuli Ore",
-          "tier": "BB"
+          "tier": "CC"
         },
         {
           "name": "Redstone Ore",
-          "tier": "BB"
+          "tier": "CC"
         },
         {
           "name": "Deepslate Redstone Ore",
@@ -2265,31 +2271,31 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Block of Raw Gold",
-          "tier": "A"
-        },
-        {
-          "name": "Block of Raw Copper",
           "tier": "B"
         },
         {
+          "name": "Block of Raw Copper",
+          "tier": "CC"
+        },
+        {
           "name": "Block of Iron",
-          "tier": "A"
-        },
-        {
-          "name": "Block of Gold",
-          "tier": "AA"
-        },
-        {
-          "name": "Block of Lapis Lazuli",
           "tier": "BB"
         },
         {
+          "name": "Block of Gold",
+          "tier": "B"
+        },
+        {
+          "name": "Block of Lapis Lazuli",
+          "tier": "B"
+        },
+        {
           "name": "Block of Diamond",
-          "tier": "A"
+          "tier": "BBB"
         },
         {
           "name": "Block of Emerald",
-          "tier": "A"
+          "tier": "BBB"
         },
         {
           "name": "Block of Redstone",
@@ -2297,7 +2303,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Block of Coal",
-          "tier": "B"
+          "tier": "A"
         }
       ]
     },
@@ -2306,35 +2312,35 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Dirt",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Coarse Dirt",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Rooted Dirt",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Farmland",
-          "tier": "BB"
-        },
-        {
-          "name": "Grass Block",
           "tier": "CC"
         },
         {
+          "name": "Grass Block",
+          "tier": "AAA"
+        },
+        {
           "name": "Podzol",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Dirt Path",
-          "tier": "BB"
+          "tier": "CC"
         },
         {
           "name": "Mycelium",
-          "tier": "B"
+          "tier": "CC"
         },
         {
           "name": "Mud",
@@ -2342,28 +2348,31 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Gravel",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Clay",
           "tier": "B"
         },
         {
-          "name": "Moss Block"
+          "name": "Moss Block",
+          "tier": "A"
         },
         {
           "name": "Azalea Leaves",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Flowering Azalea Leaves",
+          "tier": "BB"
+        },
+        {
+          "name": "Muddy Mangrove Roots",
+          "tier": "C"
+        },
+        {
+          "name": "Mangrove Roots",
           "tier": "CC"
-        },
-        {
-          "name": "Muddy Mangrove Roots"
-        },
-        {
-          "name": "Mangrove Roots"
         },
         {
           "name": "Pale Moss Block",
@@ -2380,19 +2389,19 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Red Mushroom Block",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Brown Mushroom Block",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Mushroom Stem",
-          "tier": "CC"
+          "tier": "A"
         },
         {
           "name": "Bone Block",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Dried Kelp Block",
@@ -2400,23 +2409,23 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Hay Bale",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Melon",
-          "tier": "CC"
+          "tier": "A"
         },
         {
           "name": "Pumpkin",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Carved Pumpkin",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Jack o'Lantern",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Dripstone Block",
@@ -2428,7 +2437,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Block of Amethyst",
-          "tier": "BB"
+          "tier": "B"
         }
       ]
     },
@@ -2437,19 +2446,19 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Ice",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Snow Block",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Packed Ice",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Blue Ice",
-          "tier": "B"
+          "tier": "BB"
         }
       ]
     },
@@ -2483,22 +2492,23 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Slime Block",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Honey Block",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
-          "name": "Honeycomb Block"
+          "name": "Honeycomb Block",
+          "tier": "CC"
         },
         {
           "name": "Bee Nest",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Beehive",
-          "tier": "CC"
+          "tier": "BB"
         }
       ]
     },
@@ -2506,26 +2516,28 @@ window.__BLOCKS__ = {
       "name": "Redstone & Mechanics",
       "blocks": [
         {
-          "name": "Target Block"
+          "name": "Target Block",
+          "tier": "B"
         },
         {
           "name": "Note Block",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Observer",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
           "name": "Piston",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Sticky Piston",
-          "tier": "CC"
+          "tier": "BB"
         },
         {
-          "name": "Daylight Detector"
+          "name": "Daylight Detector",
+          "tier": "CC"
         }
       ]
     },
@@ -2546,23 +2558,23 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Sea Lantern",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Glowstone",
-          "tier": "CC"
+          "tier": "A"
         },
         {
           "name": "Shroomlight",
-          "tier": "B"
+          "tier": "BBB"
         },
         {
           "name": "Redstone Lamp",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "End Rod",
-          "tier": "CC"
+          "tier": "BB"
         }
       ]
     },
@@ -2571,11 +2583,11 @@ window.__BLOCKS__ = {
       "blocks": [
         {
           "name": "Smithing Table",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Loom",
-          "tier": "CC"
+          "tier": "B"
         },
         {
           "name": "Lodestone",
@@ -2583,26 +2595,27 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Composter",
-          "tier": "CC"
-        },
-        {
-          "name": "Sponge",
           "tier": "B"
         },
         {
+          "name": "Sponge",
+          "tier": "BBB"
+        },
+        {
           "name": "Bookshelf",
-          "tier": "CC"
+          "tier": "BBB"
         },
         {
           "name": "Petrified Oak Slab",
           "genericPrice": "20–32 dragon eggs"
         },
         {
-          "name": "Chain"
+          "name": "Chain",
+          "tier": "CC"
         },
         {
           "name": "Iron Bars",
-          "tier": "B"
+          "tier": "CC"
         }
       ]
     },

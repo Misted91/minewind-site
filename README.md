@@ -64,10 +64,13 @@ fonctionner aussi en `file://`). L'ordre dans `index.html` compte :
 ## Essence prices
 
 Source: "Official Minewind Essence Price Charts (ChristieBot)" community
-spreadsheet (updated 13 December 2026), transcribed 2026-12-22.
+spreadsheet (header still dated 13 December 2026, "update in progress"),
+transcribed 2026-12-22 and rechecked 2026-12-26: Origin prices are now
+filled in, plus a few Chaos changes (Exp Gain Boost V, Quickstep,
+Safe Teleport).
 `assets/js/data.js` holds 280 essences, including all 24 Origin essences
 (the 18 newest appended at the end with a New badge; their effects are not
-documented yet and most prices are TBD). Prices are indicative community
+documented yet). Prices are indicative community
 tiers (Z = bidding wars, X = 1-2 sheggs, SSS = 15s-26s ... CCC = 1s or
 less, CC = at most 32 dragon eggs, C = at most 16 dragon eggs).
 The file is append-only: share links and Trade listings encode essences by
@@ -106,9 +109,10 @@ Moss, Potent Sulfur and Poplar Leaves), identified from a community
 icon sheet. Prices are indicative community tiers
 from the "Infinity Block price chart by DjX and Patchika" spreadsheet
 (AAA = 7s ... C = at most 32 dragon eggs; 1s = 64 dragon eggs),
-transcribed 2026-12-22: 339 blocks have a spreadsheet tier, 218 more
+transcribed 2026-12-22, prices rechecked and updated 2026-12-26
+(126 tiers changed): 351 blocks have a spreadsheet tier, 218 more
 use its generic slab/stairs (20-32 dragon eggs) and wall (25-32)
-rules, and 74 have no price yet. Spreadsheet rows for blocks outside
+rules, and 62 have no price yet. Spreadsheet rows for blocks outside
 the catalog are not shown. The file is append-only: add
 new blocks at the end of their category, never reorder. In game, the
 blocks come from the Malphas Key, opened at `/warp auction-house`.

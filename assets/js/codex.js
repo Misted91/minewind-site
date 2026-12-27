@@ -2,7 +2,6 @@
   const DATA = window.__MINEWIND_DATA__;
   const essences = DATA.essences;
   const tierLegend = DATA.tierLegend;
-  const meta = DATA.meta;
 
   // ---- UI strings (English only) ----
   const S = window.__STRINGS__;
@@ -21,15 +20,6 @@
     moon: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
   };
   const legendGrid = document.getElementById('legend-grid');
-
-  // ---- meta line ----
-  function renderMeta(){
-    const source = meta.priceSource
-      ? ` <span class="meta-seg"><span class="meta-sep">· </span><a href="${escapeHtml(meta.priceSource)}" target="_blank" rel="noopener" title="${escapeHtml(meta.priceSourceName || '')}">${escapeHtml(tr('metaPriceSource'))}</a></span>`
-      : '';
-    document.getElementById('meta-line').innerHTML =
-      `<span class="meta-seg">${meta.totalEssences} ${escapeHtml(tr('essencesWord'))}</span> <span class="meta-seg"><span class="meta-sep">· </span>${escapeHtml(tr('metaUpdated'))} ${meta.updated}</span>${source} <span class="meta-seg"><span class="meta-sep">· </span><a href="${meta.discord}" target="_blank" rel="noopener">${escapeHtml(tr('metaDiscord'))}</a></span>`;
-  }
 
   // ---- legend (English values in data.js; French fragments kept as fallback) ----
   function translateLegend(value){
@@ -403,7 +393,7 @@
   function setPrices(open){ if(!pricesPanel)return; pricesPanel.hidden=!open; pricesBtn.setAttribute('aria-expanded',open?'true':'false'); if(open) document.getElementById('prices-close').focus(); else pricesBtn.focus(); }
   if(pricesBtn){ pricesBtn.addEventListener('click',()=>setPrices(pricesPanel.hidden)); document.getElementById('prices-close').addEventListener('click',()=>setPrices(false));
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pricesPanel.hidden)setPrices(false);});
-    pricesGrid.addEventListener('click',e=>{const b=e.target.closest('[data-price-tier]');if(!b)return;filterTier=b.getAttribute('data-price-tier');showAll=false;setPrices(false);const t=document.getElementById('tab-codex');if(t)t.click();render();}); }
+    pricesGrid.addEventListener('click',e=>{const b=e.target.closest('[data-price-tier]');if(!b)return;filterTier=b.getAttribute('data-price-tier');showAll=false;setPrices(false);const t=document.getElementById('tab-codex');if(t)t.click();const st=document.getElementById('subtab-essences');if(st)st.click();render();}); }
   // ---- init ----
   function init(){
     // drop data saved by removed features (language switcher, Inventory tab)
@@ -413,7 +403,6 @@
     const footerLine = document.getElementById('footer-line');
     if (footerLine) footerLine.textContent = fmt(tr('footer1'), {n: essences.length});
     applyTheme();
-    renderMeta();
     renderLegend(); renderPrices();
     render();
   }

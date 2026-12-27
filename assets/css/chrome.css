@@ -1,5 +1,5 @@
 /* ==========================================================================
-   chrome.css — page chrome: theme toggle, meta line, tabs,
+   chrome.css — page chrome: theme toggle, tabs, codex sections,
    shared tab header, footer
    ========================================================================== */
 
@@ -39,25 +39,6 @@
 }
 .theme-toggle:hover{ color: var(--accent-text); border-color: var(--accent-line); }
 .theme-toggle .ico{ width:17px; height:17px; }
-
-/* ---------- Meta line (essence count, price date, links) ----------
-   The hero block was removed at Aurélien's request (2026-12-22); only
-   this compact line stays above the sticky tab bar. Hidden on Talents
-   (talents.css) so the board keeps fitting one phone screen. */
-.meta-line{
-  font-family: var(--font-mono);
-  font-size:var(--text-xs);
-  color: var(--text-dim);
-  text-align:center;
-  margin:0 0 14px;
-}
-.meta-line a{ display:inline-flex; align-items:center; min-height:var(--target); padding:0 6px; color: var(--text-dim); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--border-strong); transition: color 0.15s ease, border-color 0.15s ease; }
-.meta-seg{ white-space:nowrap; }
-@media (max-width:600px){
-  .meta-line{ display:flex; flex-wrap:wrap; justify-content:center; column-gap:14px; }
-  .meta-sep{ display:none; }
-}
-.meta-line a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-line); }
 
 /* don't flash the wrong tab while the saved tab is being restored
    (Trade and Codex are visible in the markup; data-tab, set before paint
@@ -105,7 +86,7 @@ html[data-codex="essences"] #blocks-view{ display:none; }
 }
 
 /* ---------- Codex sections (Essences | Blocks) ----------
-   Segmented control under the Codex title: same active treatment as the
+   Segmented control at the top of the Codex: same active treatment as the
    main tabs, one level down. Two equal halves on phones. */
 .codex-subtabs{
   display:flex;
@@ -198,9 +179,3 @@ footer a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-l
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:8px;font-weight:700}
 .skip-link:focus{top:12px}
 .view-title{font-family:var(--font-display);font-weight:600;letter-spacing:.01em}
-.codex-title{text-align:center;margin:4px 0 14px}
-html[data-tab]:not([data-tab="codex"]) .meta-line{display:none}
-html[data-tab]:not([data-tab="codex"]) .codex-title{display:none}
-/* the meta line and title describe the Essences section; Blocks has its own head */
-html[data-codex="blocks"] .meta-line{display:none}
-html[data-codex="blocks"] .codex-title{display:none}

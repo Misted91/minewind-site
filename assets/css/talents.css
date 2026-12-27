@@ -3,9 +3,7 @@
    détail au clic, résumé des stats en dessous.
    ========================================================================== */
 
-/* Ligne meta masquée ici pour que le plateau tienne sur un écran.
-   Les autres onglets inchangés. */
-html[data-tab="talents"] .meta-line{ display:none; }
+/* Chrome resserré ici pour que le plateau tienne sur un écran. */
 html[data-tab="talents"] .wrap{ padding-top:16px; }
 
 .talent-head{ margin-bottom:12px; align-items:center; }

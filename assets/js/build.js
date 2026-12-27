@@ -686,19 +686,60 @@
   });
 
   // ---- tabs ----
+  // Main tabs: Trade (home), Codex, Loadout, Talents, Changelog.
+  // Codex holds two sections, Essences and Blocks (Blocks was a main tab
+  // until 2026-12-27; a legacy saved 'blocks' tab opens Codex > Blocks).
   const TAB_KEY = 'minewind-tab';
+  const SECTION_KEY = 'minewind-codex-section';
   const talentsView = document.getElementById('talents-view');
   const changelogView = document.getElementById('changelog-view');
   const tradeView = document.getElementById('trade-view');
+  const essencesView = document.getElementById('essences-view');
   const blocksView = document.getElementById('blocks-view');
+  const subtabs = document.getElementById('codex-subtabs');
   let built = false;
+  function setCodexSection(section){
+    section = section === 'blocks' ? 'blocks' : 'essences';
+    if (essencesView) essencesView.hidden = section !== 'essences';
+    if (blocksView) blocksView.hidden = section !== 'blocks';
+    if (subtabs) subtabs.querySelectorAll('.codex-subtab').forEach(b => {
+      const on = b.getAttribute('data-codex-section') === section;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    // drives the meta line / Codex title (Essences only) and the wide
+    // Blocks column; also set before paint in index.html
+    document.documentElement.setAttribute('data-codex', section);
+    try { localStorage.setItem(SECTION_KEY, section); } catch(e){}
+  }
+  if (subtabs){
+    subtabs.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.codex-subtab');
+      if (b) setCodexSection(b.getAttribute('data-codex-section'));
+    });
+    subtabs.addEventListener('keydown', (ev) => {
+      const cur = ev.target.closest('.codex-subtab');
+      if (!cur) return;
+      const list = Array.from(subtabs.querySelectorAll('.codex-subtab'));
+      let i = list.indexOf(cur);
+      if (ev.key === 'ArrowRight') i = (i + 1) % list.length;
+      else if (ev.key === 'ArrowLeft') i = (i - 1 + list.length) % list.length;
+      else if (ev.key === 'Home') i = 0;
+      else if (ev.key === 'End') i = list.length - 1;
+      else return;
+      ev.preventDefault();
+      setCodexSection(list[i].getAttribute('data-codex-section'));
+      list[i].focus();
+    });
+  }
   function setTab(tab){
+    if (tab === 'blocks'){ setCodexSection('blocks'); tab = 'codex'; }
     codexView.hidden = tab !== 'codex';
     buildView.hidden = tab !== 'build';
     if (talentsView) talentsView.hidden = tab !== 'talents';
     if (changelogView) changelogView.hidden = tab !== 'changelog';
     if (tradeView) tradeView.hidden = tab !== 'trade';
-    if (blocksView) blocksView.hidden = tab !== 'blocks';
     tabs.querySelectorAll('.tab').forEach(b => {
       const on = b.getAttribute('data-tab') === tab;
       b.classList.toggle('active', on);
@@ -753,10 +794,14 @@
     if (!document.hidden) showImportedBuild(false);
   });
   const imported = importFromHash();
-  let savedTab = null;
+  let savedTab = null, savedSection = null;
   try { savedTab = localStorage.getItem(TAB_KEY); } catch(e){}
+  try { savedSection = localStorage.getItem(SECTION_KEY); } catch(e){}
+  if (savedTab === 'blocks'){ savedTab = 'codex'; savedSection = 'blocks'; }
+  setCodexSection(savedSection);
   const talentsLink = /[#&]t=/.test(location.hash || '');
-  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'trade' || savedTab === 'talents' || savedTab === 'changelog' || savedTab === 'blocks') ? savedTab : 'codex');
+  // shared link first, then the saved tab, else Trade (home for new visitors)
+  setTab(talentsLink ? 'talents' : imported ? 'build' : (savedTab === 'build' || savedTab === 'codex' || savedTab === 'talents' || savedTab === 'changelog') ? savedTab : 'trade');
 
 
 })();

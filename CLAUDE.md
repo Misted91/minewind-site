@@ -18,7 +18,7 @@ sert le dossier. Pas d'étape de compilation.
   - `build.css` : onglet Équipement (sets, slots, âmes, liste d'achat)
   - `talents.css` : onglet Talents (planificateur Warrior/Rogue/Wizard)
   - `changelog.css` : onglet Changelog (patch notes)
-  - `blocks.css` : onglet Blocks (catalogue infinity blocks)
+  - `blocks.css` : section Blocks du Codex (catalogue infinity blocks)
   - `responsive.css` : media queries + reduced-motion
   - `cloud.css` : barre compte / indicateur cloud (en flux, au-dessus de la ligne meta)
   - `server-status.css` : pastille de statut serveur dans la barre d'en-tête
@@ -44,7 +44,8 @@ sert le dossier. Pas d'étape de compilation.
     (`.lvl-select`, `.soul-count`, `.talent-tag-select`).
   - `codex.js` : logique onglet Codex (recherche, cartes, thème).
   - `build.js` : logique onglet Équipement (sets multiples, slots, liste d'achat).
-    Gère aussi la barre d'onglets globale (Codex/Blocks/Loadout/Trade/Talents/Changelog).
+    Gère aussi la barre d'onglets globale (Trade/Codex/Loadout/Talents/Changelog ;
+    Trade = accueil des nouveaux visiteurs, Codex = sections Essences/Blocks).
   - `talents-data.js` : données des 142 talents (47 Warrior, 46 Rogue, 49 Wizard) ;
   `talents-effects.js` : effets quantifiés curés par talent pour le résumé des stats
   (les talents absents ou flagués `special` sont listés en effets spéciaux),
@@ -60,7 +61,7 @@ sert le dossier. Pas d'étape de compilation.
     mise à jour automatique dans README.md (« Changelog updates ») : comparer
     les dates/`id`, prépendre les nouvelles entrées, bumper `updated` et le
     cache-busting, republier ; rien de nouveau = rien changer.
-  - `blocks-data.js` / `blocks.js` : onglet Blocks, catalogue des
+  - `blocks-data.js` / `blocks.js` : section Blocks du Codex, catalogue des
     infinity blocks (631 blocs, 36 catégories) transcrit le 2026-12-22,
     dont les 150 nouveaux du 2026-12-19 marqués New (Pale Oak, Poplar,
     Tuff, Resin, Cinnabar, Sulfur, copper bulb/grate/bars/chiseled/chain
@@ -101,6 +102,8 @@ sert le dossier. Pas d'étape de compilation.
   rechargement navigateur. `legal.html` charge aussi `base.css` : y reporter la
   même version.
 - **Persistance** : `localStorage` (`minewind-theme`, `minewind-tab`,
+  `minewind-codex-section` (Essences/Blocks ; l'ancien onglet sauvegardé
+  `blocks` migre vers Codex > Blocks),
   `minewind-builds`, `minewind-talents`). `build.js` migre l'ancien format
   `minewind-build` → `minewind-builds`.
 - **Compte + sauvegarde cloud** (`cloud.js`, Supabase projet `minewind-site`,

@@ -16,7 +16,7 @@ minewind-site/
 │  │  ├─ build.css           onglet Équipement : sets, slots, âmes, liste d'achat
 │  │  ├─ talents.css         onglet Talents : planificateur Warrior/Rogue/Wizard
 │  │  ├─ changelog.css       onglet Changelog : patch notes résumés
-│  │  ├─ blocks.css          onglet Blocks : catalogue des infinity blocks
+│  │  ├─ blocks.css          Codex > Blocks : catalogue des infinity blocks
 │  │  ├─ responsive.css      media queries + préférences de mouvement
 │  │  ├─ cloud.css           barre compte / indicateur de sauvegarde cloud
 │  │  └─ server-status.css   pastille de statut du serveur (en-tête)
@@ -33,7 +33,7 @@ minewind-site/
 │     ├─ changelog-data.js  entrées du changelog (résumées depuis minewind.com/changelog)
 │     ├─ changelog.js       onglet Changelog (liste + recherche)
 │     ├─ blocks-data.js     catalogue infinity blocks (631 blocs, 36 catégories, source swrd.io)
-│     ├─ blocks.js          onglet Blocks (recherche + filtres catégorie/tier de prix)
+│     ├─ blocks.js          Codex > Blocks (recherche + filtres catégorie/tier de prix)
 │     ├─ cloud.js           connexion Discord (Supabase) + sauvegarde cloud
 │     ├─ trade.js           annonces Trade (Supabase public.listings)
 │     └─ server-status.js   statut serveur Minewind via api.mcsrvstat.us (60 s)

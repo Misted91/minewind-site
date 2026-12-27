@@ -5,6 +5,8 @@
 /* One content column for the whole tab: search, filters, legend and
    result cards all share the same width and left/right edges. */
 #codex-view{ max-width:720px; margin:0 auto; }
+/* Blocks tiles use the full column, like the old Blocks tab did */
+html[data-codex="blocks"] #codex-view{ max-width:none; }
 
 /* ---------- Search ---------- */
 .search-shell{

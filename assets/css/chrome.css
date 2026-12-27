@@ -59,8 +59,14 @@
 }
 .meta-line a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-line); }
 
-/* don't flash the Codex while the saved tab is being restored */
+/* don't flash the wrong tab while the saved tab is being restored
+   (Trade and Codex are visible in the markup; data-tab, set before paint
+   in index.html, picks one until build.js syncs the hidden attributes) */
 html[data-tab]:not([data-tab="codex"]) #codex-view{ display:none; }
+html[data-tab]:not([data-tab="trade"]) #trade-view{ display:none; }
+html[data-codex="blocks"] #essences-view{ display:none; }
+html[data-codex="blocks"] #blocks-view{ display:block; }
+html[data-codex="essences"] #blocks-view{ display:none; }
 
 /* ---------- Tabs (centre of the top bar) ---------- */
 .tabs{
@@ -93,6 +99,43 @@ html[data-tab]:not([data-tab="codex"]) #codex-view{ display:none; }
 .tab:hover{ color: var(--text); background: var(--panel-2); }
 .tab.active{
   /* état actif sans ambiguïté : aplat accent + texte contrasté (pas que la couleur) */
+  color: var(--on-accent);
+  font-weight:700;
+  background: var(--accent);
+}
+
+/* ---------- Codex sections (Essences | Blocks) ----------
+   Segmented control under the Codex title: same active treatment as the
+   main tabs, one level down. Two equal halves on phones. */
+.codex-subtabs{
+  display:flex;
+  gap:4px;
+  width:min(420px, 100%);
+  margin:0 auto 20px;
+  padding:4px;
+  background: var(--panel);
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+  box-shadow: var(--shadow-sm);
+}
+.codex-subtab{
+  flex:1 1 0;
+  min-width:0;
+  font-family: var(--font-sans);
+  font-size:15px;
+  font-weight:500;
+  color: var(--text-dim);
+  background:transparent;
+  border:0;
+  border-radius:10px;
+  min-height:var(--target);
+  padding:8px 14px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition: color 0.15s ease, background 0.2s ease;
+}
+.codex-subtab:hover{ color: var(--text); background: var(--panel-2); }
+.codex-subtab.active{
   color: var(--on-accent);
   font-weight:700;
   background: var(--accent);
@@ -158,3 +201,6 @@ footer a:hover{ color: var(--accent-text); text-decoration-color: var(--accent-l
 .codex-title{text-align:center;margin:4px 0 14px}
 html[data-tab]:not([data-tab="codex"]) .meta-line{display:none}
 html[data-tab]:not([data-tab="codex"]) .codex-title{display:none}
+/* the meta line and title describe the Essences section; Blocks has its own head */
+html[data-codex="blocks"] .meta-line{display:none}
+html[data-codex="blocks"] .codex-title{display:none}

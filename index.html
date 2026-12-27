@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tab="trade" data-codex="essences">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Minewind Codex of Essences: price tiers, effects, loadout planner, essence trade listings, infinity block catalog, Warrior / Rogue / Wizard talents and patch changelog.">
+<meta name="description" content="Minewind essence trade listings, Codex of Essences and Infinity Blocks with price tiers and effects, loadout planner, Warrior / Rogue / Wizard talents and patch changelog.">
 <meta name="theme-color" content="#0a0b0e">
 <title>Codex of Essences — Minewind</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4a543' d='M12 2c.3 4.5 3.5 7.7 8 8-4.5.3-7.7 3.5-8 8-.3-4.5-3.5-7.7-8-8 4.5-.3 7.7-3.5 8-8z'/%3E%3C/svg%3E">
@@ -12,8 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css?v=20261222m">
-<link rel="stylesheet" href="assets/css/chrome.css?v=20261222n">
-<link rel="stylesheet" href="assets/css/codex.css?v=20261223b">
+<link rel="stylesheet" href="assets/css/chrome.css?v=20261227a">
+<link rel="stylesheet" href="assets/css/codex.css?v=20261227a">
 <link rel="stylesheet" href="assets/css/build.css?v=20261222p">
 <link rel="stylesheet" href="assets/css/talents.css?v=20261222r">
 <link rel="stylesheet" href="assets/css/responsive.css?v=20261222l">
@@ -31,11 +31,16 @@
     if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
   try {
-    // same rule as setTab() in build.js: a shared-set link opens Loadout, else the saved tab
-    var saved = null;
+    // same rule as setTab() in build.js: a shared link opens its tab, else the
+    // saved tab, else Trade (the home tab). Legacy saved 'blocks' (a main tab
+    // until 2026-12-27) now opens Codex on its Blocks section.
+    var saved = null, section = null;
     try { saved = localStorage.getItem('minewind-tab'); } catch (e) {}
+    try { section = localStorage.getItem('minewind-codex-section'); } catch (e) {}
+    if (saved === 'blocks') { saved = 'codex'; section = 'blocks'; }
     var tab = /[#&]t=/.test(location.hash) ? 'talents' : /[#&]s=/.test(location.hash) ? 'build' : saved;
-    document.documentElement.setAttribute('data-tab', (tab === 'build' || tab === 'trade' || tab === 'talents' || tab === 'changelog' || tab === 'blocks') ? tab : 'codex');
+    document.documentElement.setAttribute('data-tab', (tab === 'build' || tab === 'codex' || tab === 'talents' || tab === 'changelog') ? tab : 'trade');
+    document.documentElement.setAttribute('data-codex', section === 'blocks' ? 'blocks' : 'essences');
   } catch (e) {}
 </script>
 </head>
@@ -49,10 +54,9 @@
   <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme"></button>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Site sections">
-    <button class="tab active" type="button" role="tab" id="tab-codex" aria-controls="codex-view" aria-selected="true" data-tab="codex">Codex</button>
-    <button class="tab" type="button" role="tab" id="tab-blocks" aria-controls="blocks-view" aria-selected="false" data-tab="blocks">Blocks</button>
+    <button class="tab active" type="button" role="tab" id="tab-trade" aria-controls="trade-view" aria-selected="true" data-tab="trade">Trade</button>
+    <button class="tab" type="button" role="tab" id="tab-codex" aria-controls="codex-view" aria-selected="false" data-tab="codex">Codex</button>
     <button class="tab" type="button" role="tab" id="tab-build" aria-controls="build-view" aria-selected="false" data-tab="build">Loadout</button>
-    <button class="tab" type="button" role="tab" id="tab-trade" aria-controls="trade-view" aria-selected="false" data-tab="trade">Trade</button>
     <button class="tab" type="button" role="tab" id="tab-talents" aria-controls="talents-view" aria-selected="false" data-tab="talents">Talents</button>
     <button class="tab" type="button" role="tab" id="tab-changelog" aria-controls="changelog-view" aria-selected="false" data-tab="changelog">Changelog</button>
   </nav>
@@ -67,8 +71,17 @@
     <div class="legend-grid" id="prices-grid"></div>
   </div>
 
+  <div id="trade-view" role="tabpanel" aria-labelledby="tab-trade">
+    <div id="trade-inner"></div>
+  </div>
+
   <h1 class="view-title codex-title">Codex of Essences</h1>
   <div id="codex-view" role="tabpanel" aria-labelledby="tab-codex">
+  <nav class="codex-subtabs" id="codex-subtabs" role="tablist" aria-label="Codex sections">
+    <button class="codex-subtab active" type="button" role="tab" id="subtab-essences" aria-controls="essences-view" aria-selected="true" data-codex-section="essences">Essences</button>
+    <button class="codex-subtab" type="button" role="tab" id="subtab-blocks" aria-controls="blocks-view" aria-selected="false" tabindex="-1" data-codex-section="blocks">Blocks</button>
+  </nav>
+  <div id="essences-view" role="tabpanel" aria-labelledby="subtab-essences">
 
   <div class="search-shell">
     <div class="search-frame">
@@ -94,18 +107,15 @@
 
   <div id="results"></div>
 
-  </div><!-- /codex-view -->
+  </div><!-- /essences-view -->
 
-  <div id="blocks-view" role="tabpanel" aria-labelledby="tab-blocks" hidden>
+  <div id="blocks-view" role="tabpanel" aria-labelledby="subtab-blocks" hidden>
     <div id="blocks-inner"></div>
   </div>
+  </div><!-- /codex-view -->
 
   <div id="build-view" role="tabpanel" aria-labelledby="tab-build" hidden>
     <div id="build-inner"></div>
-  </div>
-
-  <div id="trade-view" role="tabpanel" aria-labelledby="tab-trade" hidden>
-    <div id="trade-inner"></div>
   </div>
 
   <div id="talents-view" role="tabpanel" aria-labelledby="tab-talents" hidden>
@@ -129,7 +139,7 @@
 <script src="assets/js/esspicker.js?v=20261221e"></script>
 <script src="assets/js/selectpick.js?v=20261222m"></script>
 <script src="assets/js/codex.js?v=20261222m"></script>
-<script src="assets/js/build.js?v=20261222p"></script>
+<script src="assets/js/build.js?v=20261227a"></script>
 <script src="assets/js/talents-data.js?v=20261218l"></script>
 <script src="assets/js/talents-effects.js?v=20261218e"></script>
 <script src="assets/js/talents.js?v=20261222n"></script>

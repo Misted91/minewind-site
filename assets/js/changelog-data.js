@@ -4,8 +4,21 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-24',
+  updated: '2026-12-27',
   entries: [
+    {
+      id: '2026-12-26-force-field-and-fixes',
+      date: '2026-12-26',
+      title: 'Force Field & fixes',
+      summary: 'Force Field now follows its caster for longer on a longer cooldown, crouch moves are blocked while polymorphed and in the labyrinth, plus fixes.',
+      points: [
+        'Polymorphed players can no longer get out with Quickstep or any other crouch move, and crouch moves (Riftwalker, Backtrack, Quickstep, Web Step, Shadow Leap, Recall, Grug Charge) no longer work in the labyrinth.',
+        'Force Field now follows its caster and lasts 12 seconds (was 6), on a 20 second cooldown (was 8.8); it no longer pushes your own mount. Some more balance changes were made.',
+        'Bear Tactic no longer pulls players who have Knockback Immunity, and Tornado now works with Solar Winds.',
+        'Spongebob boots now dry seagrass and kelp too; Bone Path no longer digs out a nether portal\'s frame; camel husks and parched no longer spawn in claims that keep monsters out.',
+        'Falling into the void under chill spawn puts you back at chill spawn, and summons there no longer get struck without end by Eye of Zeus with Chaos Curse.'
+      ]
+    },
     {
       id: '2026-12-23-polymorph-and-fixes',
       date: '2026-12-23',

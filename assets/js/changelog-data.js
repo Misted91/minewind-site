@@ -4,8 +4,20 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-27',
+  updated: '2026-12-28',
   entries: [
+    {
+      id: '2026-12-27-spell-effects-and-fixes',
+      date: '2026-12-27',
+      title: 'Spell effects & fixes',
+      summary: 'Spells keep the effects they were cast with, spell effects show their own particles, Tornado has a new look, plus fixes.',
+      points: [
+        'Spells now keep the effects they were cast with: swapping gear mid-spell no longer adds or strips effects, and effects on a spell show with their own particles so you can read what is coming at you.',
+        'Tornado has a new look.',
+        'Damage that goes straight to health now shows on the hearts over heads and as damage numbers; Wither and poison ticks show numbers too.',
+        'Fixes: maps showing up blank, Meteor Storm fireballs getting stuck or bunching up (mostly over a Black Hole), and health bars left floating after a player logs out.'
+      ]
+    },
     {
       id: '2026-12-26-force-field-and-fixes',
       date: '2026-12-26',

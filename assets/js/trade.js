@@ -604,8 +604,6 @@
     var head = el('div', 'view-head');
     var main = el('div', 'view-head-main');
     main.appendChild(el('h1', 'view-title', 'Trade'));
-    main.appendChild(el('p', 'view-intro',
-      'Essences for sale by other players. Prices are in dragon eggs — sellers can quote in eggs, s (stack = 64) or sh (shegg = 1,728). Sellers may use a Trade name; their Discord name is always shown beside it. Contact the seller on Discord and trade in game.'));
     head.appendChild(main);
     root.appendChild(head);
 

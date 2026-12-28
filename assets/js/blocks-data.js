@@ -5,7 +5,8 @@
    community icon sheet and marked isNew. Prices: community spreadsheet
    "Infinity Block price chart by DjX and Patchika" (priceSource below),
    transcribed 2026-12-22, prices rechecked
-   and updated 2026-12-26; tier legend AAA=7s ... C=<=32 dragon eggs.
+   and updated 2026-12-26, rechecked 2026-12-28
+   (Block of Redstone B -> A); tier legend AAA=7s ... C=<=32 dragon eggs.
    Blocks without a spreadsheet row fall back to its generic rules
    (slabs/stairs 20-32 dragon eggs, walls 25-32) in genericPrice;
    the rest have no price. No price is invented.
@@ -17,7 +18,7 @@ window.__BLOCKS__ = {
   "updated": "2026-12-22",
   "priceSource": "https://docs.google.com/spreadsheets/d/1oQQdgtUN_ew87snt1bE3UBAmUBDESP96eShynjfpbj8/edit?pli=1&gid=0#gid=0",
   "priceSourceName": "Infinity Block price chart by DjX and Patchika",
-  "priceUpdated": "2026-12-26",
+  "priceUpdated": "2026-12-28",
   "tierLegend": [
     {
       "tier": "AAA",
@@ -2299,7 +2300,7 @@ window.__BLOCKS__ = {
         },
         {
           "name": "Block of Redstone",
-          "tier": "B"
+          "tier": "A"
         },
         {
           "name": "Block of Coal",

@@ -27,7 +27,8 @@ sert le dossier. Pas d'étape de compilation.
   - `data.js` : données des essences (280, dont les 24 Origin complètes
     depuis le 2026-12-22 ; prix communautaires indicatifs du tableur
     « Official Minewind Essence Price Charts (ChristieBot) » (en-tête
-    13.12.2026 « update in progress », revérifié le 2026-12-26 : prix
+    13.12.2026 « update in progress », revérifié les 2026-12-26 et
+    2026-12-28 (Grug Stomp BB→BBB, Eye of Zeus II X→SSS) : prix
     Origin remplis, Exp Gain Boost V / Quickstep / Safe Teleport changés), tiers Z/X/SSS…CCC/CC/C/TBD, CC = ≤32 dragon eggs,
     C = ≤16). **Append-only** : liens de partage Loadout et annonces Trade
     encodent par index, ne jamais réordonner ni insérer au milieu ; les
@@ -72,7 +73,8 @@ sert le dossier. Pas d'étape de compilation.
     https://swrd.io/guides/infinity-blocks/, prix communautaires
     indicatifs du tableur « Infinity Block price chart by DjX and
     Patchika » transcrit le même jour, prix revérifiés et mis à jour le
-    2026-12-26 (126 tiers changés ; tiers AAA=7s … C=≤32 dragon
+    2026-12-26 (126 tiers changés), revérifiés le 2026-12-28
+    (Block of Redstone B→A, reste inchangé ; tiers AAA=7s … C=≤32 dragon
     eggs, 1s=64 ; 351 tiers spécifiques, 218 prix génériques
     slabs/stairs 20–32 et walls 25–32, 62 sans prix ; les lignes du
     tableur hors catalogue ne sont pas affichées). **Append-only**

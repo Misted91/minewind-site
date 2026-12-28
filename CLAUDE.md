@@ -120,7 +120,11 @@ sert le dossier. Pas d'étape de compilation.
   uniquement dans `public.listings` (schéma, RLS, grants et trigger limite
   10 annonces actives dans `docs/supabase-trade.sql`). Lecture publique des
   annonces actives non expirées ; publication réservée aux connectés Discord.
-  Pseudo Trade unique par compte, modifiable dans l'onglet (champ
+  Page : annonces publiques d'abord (recherche/tri, bouton « Sell an
+  essence » dans l'en-tête), puis bloc « My shop » regroupant ses annonces
+  (compteur x/10, prolongation/retrait, relist si expirée) et le formulaire
+  de vente intégré ; non connecté, My shop est une invitation à se connecter.
+  Pseudo Trade unique par compte, modifiable dans My shop (champ
   `seller_name`, réglage synchronisé via le document cloud `tradeName` +
   localStorage `minewind-trade-name`, changement appliqué à toutes ses
   annonces) ; le pseudo Discord vérifié (`seller_discord`, immuable) est

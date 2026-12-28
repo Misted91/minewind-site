@@ -516,7 +516,7 @@
     inner.innerHTML =
       '<div class="view-head talent-head"><div class="view-head-main">' +
       '<h1 class="view-title">' + escapeHtml(tr('talents.heading')) + '</h1>' +
-      '<p class="view-intro">' + escapeHtml(tr('talents.tapHint')) + '</p></div></div>' +
+      '</div></div>' +
       '<div id="talent-summary"></div>' +
       '<div class="talent-controls">' +
       '<input type="search" id="talent-search" class="talent-search" placeholder="' + escapeHtml(tr('talents.search')) + '"' +

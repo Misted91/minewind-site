@@ -8,7 +8,6 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
 
 .talent-head{ margin-bottom:12px; align-items:center; }
 .talent-head .view-title{ font-size:var(--text-lg); margin:0; }
-.talent-head .view-intro{ font-size:13px; }
 
 /* ---------- Sticky class menu + counters ---------- */
 /* Sous la barre d'onglets sticky (top 8 + ~54px) : le résumé se colle
@@ -303,7 +302,6 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
 .talent-source{ margin-top:20px; font-size:13px; line-height:1.7; color:var(--text-dim); text-align:center; }
 
 @media (max-width:640px){
-  .talent-head .view-intro{ display:none; }
   .talent-class-tabs{ flex:1 1 auto; }
   .talent-class-tab{ gap:4px; padding:6px 4px; }
   .talent-class-tab-name{ font-size:13px; }

@@ -50,7 +50,6 @@ window.__STRINGS__ = {
     deleteSetConfirm: 'Delete this set?',
     defaultSetName: 'Set',
     heading: 'Gear simulator',
-    intro: 'Up to 3 essences and 4 souls per piece. Your setup is saved automatically on this device.',
     essences: 'Essences',
     souls: 'Souls',
     addEssence: 'Essence',
@@ -68,7 +67,6 @@ window.__STRINGS__ = {
   },
   talents: {
     heading: 'Talent planner',
-    intro: '31 talent points at global level 30 (1 per level + 1). A tier unlocks once you have spent the shown number of points in its class. Saved automatically on this device.',
     spent: 'Points spent',
     remaining: '{n} left',
     classPoints: '{n} pts',
@@ -95,7 +93,6 @@ window.__STRINGS__ = {
     noResults: 'No talent matches your search.',
     alsoIn: 'Also found in:',
     classMenu: 'Choose a class',
-    tapHint: 'Click a talent to see its description and allocate it.',
     summaryTitle: 'Allocation summary',
     statsTitle: 'Combined stats',
     specialTitle: 'Special effects',

@@ -520,7 +520,6 @@
       <div class="view-head">
         <div class="view-head-main">
           <h1 class="view-title">${escapeHtml(tr('build.heading'))}</h2>
-          <p class="view-intro">${escapeHtml(tr('build.intro'))}</p>
         </div>
       </div>
       <div class="sets-bar">

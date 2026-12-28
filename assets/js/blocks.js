@@ -38,14 +38,6 @@
   root.innerHTML =
     '<div class="view-head"><div class="view-head-main">' +
       '<h1 class="view-title">Infinity Blocks</h1>' +
-      '<p class="view-intro">Every block the Malphas Key can give, opened at ' +
-      '<code>/warp auction-house</code>. Blocks marked <span class="new-badge">New</span> ' +
-      'are the 150 added on 19 December 2026. Catalog transcribed from <a href="' +
-      esc(data.source || 'https://swrd.io/guides/infinity-blocks/') +
-      '" target="_blank" rel="noopener">swrd.io</a>; prices are indicative community ' +
-      'tiers from the <a href="' + esc(data.priceSource || '#') +
-      '" target="_blank" rel="noopener">Infinity Block price chart by DjX and Patchika</a> ' +
-      '(1s = 1 stack = 64 dragon eggs).</p>' +
     '</div></div>' +
     '<div class="blocks-controls">' +
       '<div class="search-shell blocks-search"><div class="search-frame">' +

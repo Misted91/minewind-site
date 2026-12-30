@@ -4,8 +4,21 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-28',
+  updated: '2026-12-30',
   entries: [
+    {
+      id: '2026-12-29-magic-disrupt-and-fixes',
+      date: '2026-12-29',
+      title: 'Magic Disrupt & fixes',
+      summary: 'Magic Disrupt now also stops dragon egg spells, Parrot Form no longer dies in one hit, plus fixes.',
+      points: [
+        'Magic Disrupt now also stops spells cast with a Dragon Egg: Black Hole, Meteor Storm, Life Swap, Static Field and Mass Polymorph.',
+        'Parrot Form no longer dies in one hit: your own health, armor and totems count.',
+        'Bind, Reduce Heal, other curse effects and Heightened Senses now show with Particles on Decreased or Minimal.',
+        'Fixes: respawn beds turning into regular beds when placed, Eye of Zeus hitting you after landing or dropping into water or lava, gliding by spamming jump while cursed by Wing Eater, weapon-strike spells (Sonic Slash, Earth Spikes, thrown daggers) losing Bind and other curses on item swap, Immovable not holding against your own Tornado, Berry Bush not growing through snow and grass, and rejoining inside the Abyssal Event world after leaving there.',
+        'Less lag from bow skeletons and from villagers that fell out of the world.'
+      ]
+    },
     {
       id: '2026-12-27-spell-effects-and-fixes',
       date: '2026-12-27',

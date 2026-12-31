@@ -4,8 +4,21 @@
    new entries without duplicates. See README.md "Changelog updates". */
 window.__CHANGELOG__ = {
   source: 'https://minewind.com/changelog/',
-  updated: '2026-12-30',
+  updated: '2026-12-31',
   entries: [
+    {
+      id: '2026-12-31-monster-waves-railgun-and-fixes',
+      date: '2026-12-31',
+      title: 'Monster Waves, Railgun & fixes',
+      summary: 'Monster Waves are shorter and scored by kills, Railgun hits players 25% harder, Mass Polymorph gets a 30 second cooldown, plus fixes.',
+      points: [
+        'Monster Waves: half as many monster kills are needed for each wave, and a wave lasts at most 2.5 minutes instead of 5. Places now go by kills instead of damage, with tougher monsters counting for more, and dying during Monster Waves costs a third of your points. The last monsters of a wave glow and fresh ones come to you.',
+        'Mass Polymorph now has a 30 second cooldown. Railgun reaches less far to the sides and hits players 25% harder. Eye of Zeus bolts only hit the cursed player, no longer the people around them.',
+        'Spell explosions and destruction were reworked: Black Hole leaves a smaller hole and Meteor Storm digs less.',
+        'Fixes: arrows drifting sideways while strafing and missing when they should hit since the 26.3 update, Aegis ending (and overcharging) when you and the one you protect are hit by the same blast, Fire of Eden pushing players with Knockback Immunity, Dragon Leap not working after dying at spawn and working in the Labyrinth, putting on armor with a right click also casting the off-hand spell, ominous potions doing nothing in claims, and maps in many frames not going into another frame. Immovable no longer makes the anvil sound.',
+        'Monster Waves, villager crowds and big mob farms should lag less.'
+      ]
+    },
     {
       id: '2026-12-29-magic-disrupt-and-fixes',
       date: '2026-12-29',

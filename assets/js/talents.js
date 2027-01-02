@@ -295,7 +295,7 @@
     var locked = spent < t.requiresPoints && lvl === 0;
     var isSel = selected && selected.cls === cls && selected.name === t.name;
     var dim = filtering() && !matches(t);
-    return '<button type="button" class="talent-tile' + (lvl ? ' allocated' : '') + (locked ? ' locked' : '') +
+    return '<button type="button" class="talent-tile' + (t.requiresPoints === 30 ? ' capstone' : '') + (lvl ? ' allocated' : '') + (locked ? ' locked' : '') +
       (lvl >= t.maxLevel ? ' maxed' : '') + (isSel ? ' selected' : '') + (dim ? ' dimmed' : '') + '"' +
       ' data-tile="' + escapeHtml(cls) + '|' + escapeHtml(t.name) + '" aria-pressed="' + !!isSel + '"' +
       ' title="' + escapeHtml(t.name + ' — ' + fmt(tr('talents.levelOf'), { n: lvl, max: t.maxLevel })) + '">' +
@@ -321,7 +321,7 @@
     var cls = activeClass;
     var spent = classPoints(state, cls);
     var rows = TIERS.map(function(p, i){
-      // Display in in-game grid order (displayOrder); data array order is
+      // Display in SWRD talent-builder order (displayOrder); data array order is
       // append-only for share links and must not be used for display.
       var talents = (DATA.classes[cls] || []).filter(function(t){ return t.requiresPoints === p; })
         .sort(function(a, b){ return (a.displayOrder || 0) - (b.displayOrder || 0); });
@@ -335,10 +335,10 @@
         '<span class="talent-tier-word">Tier</span>' +
         '<span class="talent-tier-num">' + tierNumber(p) + '</span>' +
         '<span class="talent-tier-req">' + escapeHtml(req) + '</span>' + progress + '</div>';
-      return '<div class="talent-tier-row' + (locked ? ' locked' : '') + '" style="--ti:' + i + '">' + label +
+      return '<div class="talent-tier-row' + (locked ? ' locked' : ' unlocked') + (p === 30 ? ' capstone-row' : '') + '" style="--ti:' + i + '">' + label +
         talents.map(function(t){ return tileHtml(cls, t); }).join('') + '</div>';
     }).join('');
-    return otherMatchesHtml() + '<div class="talent-board" role="group" aria-label="' + escapeHtml(cls) + '">' + rows + '</div>';
+    return otherMatchesHtml() + '<div class="talent-board" data-class="' + escapeHtml(cls) + '" role="group" aria-label="' + escapeHtml(cls) + '">' + rows + '</div>';
   }
 
   function summaryBarHtml(){

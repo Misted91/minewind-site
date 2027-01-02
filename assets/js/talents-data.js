@@ -1,6 +1,6 @@
 // Talent data transcribed from in-game screenshots (Origin update, Dec 2026).
 // ORDER MATTERS: share links encode levels by index in each class array — append only, never reorder.
-// displayOrder = in-game grid order within the tier (from Aurélien's screenshots, 2026-12-17); display only, indexes unchanged.
+// displayOrder = display order within the tier, aligned with the SWRD talent builder (2027-01-02); display only, indexes unchanged.
 window.__MINEWIND_TALENTS__ = {
  "meta": {
   "classes": {
@@ -838,7 +838,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 4,
-    "displayOrder": 0
+    "displayOrder": 6
    },
    {
     "name": "Chorus Fruit Lover",
@@ -848,7 +848,7 @@ window.__MINEWIND_TALENTS__ = {
     "requiresPoints": 15,
     "requiresSkill": null,
     "tier": 4,
-    "displayOrder": 1
+    "displayOrder": 5
    },
    {
     "name": "Space Violator",
@@ -858,7 +858,7 @@ window.__MINEWIND_TALENTS__ = {
     "requiresPoints": 15,
     "requiresSkill": null,
     "tier": 4,
-    "displayOrder": 2
+    "displayOrder": 4
    },
    {
     "name": "Beast Blood",
@@ -881,7 +881,7 @@ window.__MINEWIND_TALENTS__ = {
     "requiresPoints": 15,
     "requiresSkill": null,
     "tier": 4,
-    "displayOrder": 4
+    "displayOrder": 2
    },
    {
     "name": "Opportunist",
@@ -891,7 +891,7 @@ window.__MINEWIND_TALENTS__ = {
     "requiresPoints": 15,
     "requiresSkill": null,
     "tier": 4,
-    "displayOrder": 5
+    "displayOrder": 1
    },
    {
     "name": "Loyal Wolf Spirit",
@@ -904,7 +904,7 @@ window.__MINEWIND_TALENTS__ = {
      "level": 10
     },
     "tier": 4,
-    "displayOrder": 6
+    "displayOrder": 0
    },
    {
     "name": "Release The Hounds",

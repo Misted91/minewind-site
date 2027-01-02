@@ -338,9 +338,10 @@
         .sort(function(a, b){ return (a.displayOrder || 0) - (b.displayOrder || 0); });
       var locked = spent < p;
       var req = p ? fmt(tr('talents.classPoints'), { n: p }) : tr('talents.tierStart');
-      var progress = locked
-        ? '<span class="talent-tier-progress" aria-hidden="true"><span style="width:' + Math.round(spent / p * 100) + '%"></span></span>'
-        : '';
+      // Always rendered (hidden once unlocked) so the tier label keeps the
+      // exact same height when the tier validates — no grid shift.
+      var progress = '<span class="talent-tier-progress" aria-hidden="true"><span style="width:' +
+        (locked ? Math.round(spent / p * 100) : 100) + '%"></span></span>';
       var label = '<div class="talent-tier-label' + (locked ? ' locked' : ' unlocked') + '"' +
         (locked ? ' title="' + escapeHtml(fmt(tr('talents.tierLocked'), { tier: tierNumber(p), p: p, cls: cls })) + '"' : '') + '>' +
         '<span class="talent-tier-word">Tier</span>' +

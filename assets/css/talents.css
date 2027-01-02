@@ -536,3 +536,29 @@ html[data-theme="light"] .talent-class-tab[data-cls="Wizard"]{ --branch:#4b3fa8;
   .talent-empty-slot{ min-height:46px; height:46px; border-radius:9px 3px 9px 9px; }
   .talent-tier-row.capstone-row .talent-empty-slot{ min-height:50px; height:50px; }
 }
+
+/* Géométrie uniforme des 3 arbres (2027-01-02, retour d'Aurélien :
+   décalage au switch de classe et à la validation d'un palier).
+   Toutes les cases — tuiles des 3 classes, trous, capstone, tous états
+   verrouillé/disponible/investi/maxé — occupent exactement la même boîte :
+   hauteur fixe, bordures dans la boîte (border-box), aucun padding ni
+   margin d'état. Les noms longs se règlent dans la tuile (clamp 2 lignes).
+   La barre de progression du palier garde son espace même débloquée,
+   pour que l'étiquette ne change pas de hauteur quand le palier valide. */
+.talent-tile, .talent-tile.capstone, .talent-empty-slot,
+.talent-tier-row.capstone-row .talent-empty-slot{
+  height:72px; min-height:72px;
+}
+.talent-tile-name{ min-height:2.4em; }
+.talent-tile-foot{ min-height:18px; flex:none; }
+.talent-pips{ flex-wrap:nowrap; }
+.talent-tier-label .talent-tier-progress{ visibility:visible; }
+.talent-tier-label.unlocked .talent-tier-progress{ visibility:hidden; }
+@media (max-width:640px){
+  .talent-tile, .talent-tile.capstone, .talent-empty-slot,
+  .talent-tier-row.capstone-row .talent-empty-slot{
+    height:46px; min-height:46px;
+  }
+  .talent-tile-name{ min-height:2.1em; }
+  .talent-tile-foot{ min-height:14px; }
+}

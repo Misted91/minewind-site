@@ -316,6 +316,17 @@
     return '<p class="talent-other">' + escapeHtml(tr('talents.alsoIn')) + ' ' + chips + '</p>';
   }
 
+  // Empty slots in the SWRD talent-builder grid (7 slots per tier), kept at
+  // the same positions so the board matches SWRD visually: 1-based slot
+  // positions per class and tier number. Wizard's grid is full.
+  var EMPTY_SLOTS = {
+    Warrior: { 6: [7], 7: [4] },
+    Rogue: { 5: [5], 6: [5, 7] }
+  };
+  function emptySlotHtml(){
+    return '<div class="talent-empty-slot" aria-hidden="true"></div>';
+  }
+
   // One class, all 7 tiers as compact rows — sized to fit one screen.
   function classesHtml(){
     var cls = activeClass;
@@ -335,8 +346,15 @@
         '<span class="talent-tier-word">Tier</span>' +
         '<span class="talent-tier-num">' + tierNumber(p) + '</span>' +
         '<span class="talent-tier-req">' + escapeHtml(req) + '</span>' + progress + '</div>';
+      // Tiles in display order, with SWRD's empty slots inserted at their
+      // grid positions (slot 1..7) so holes land in the same place.
+      var holes = (EMPTY_SLOTS[cls] || {})[tierNumber(p)] || [];
+      var cells = '', ti = 0;
+      for (var slot = 1; slot <= talents.length + holes.length; slot++){
+        cells += holes.indexOf(slot) >= 0 ? emptySlotHtml() : tileHtml(cls, talents[ti++]);
+      }
       return '<div class="talent-tier-row' + (locked ? ' locked' : ' unlocked') + (p === 30 ? ' capstone-row' : '') + '" style="--ti:' + i + '">' + label +
-        talents.map(function(t){ return tileHtml(cls, t); }).join('') + '</div>';
+        cells + '</div>';
     }).join('');
     return otherMatchesHtml() + '<div class="talent-board" data-class="' + escapeHtml(cls) + '" role="group" aria-label="' + escapeHtml(cls) + '">' + rows + '</div>';
   }

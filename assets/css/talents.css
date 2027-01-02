@@ -520,3 +520,19 @@ html[data-theme="light"] .talent-class-tab[data-cls="Wizard"]{ --branch:#4b3fa8;
 @media (max-width:400px){
   .talent-board::before{ left:28px; }
 }
+
+/* Trous de la grille SWRD (2027-01-02) : emplacements vides aux mêmes
+   positions que le talent builder swrd.io (Warrior T6/T7, Rogue T5/T6),
+   à peine marqués pour garder l'alignement de l'arbre sans créer de
+   cible tactile fantôme. */
+.talent-empty-slot{
+  border:1.5px dashed color-mix(in srgb, var(--branch) 22%, var(--border));
+  border-radius:10px 3px 10px 10px;
+  background:color-mix(in srgb, var(--branch) 3%, transparent);
+  pointer-events:none;
+}
+.talent-tier-row.capstone-row .talent-empty-slot{ min-height:62px; }
+@media (max-width:640px){
+  .talent-empty-slot{ min-height:46px; height:46px; border-radius:9px 3px 9px 9px; }
+  .talent-tier-row.capstone-row .talent-empty-slot{ min-height:50px; height:50px; }
+}

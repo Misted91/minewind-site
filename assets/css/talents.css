@@ -531,3 +531,39 @@ html[data-theme="light"] .talent-class-tab[data-cls="Wizard"]{ --branch:#4b3fa8;
   .talent-tile-name{ min-height:2.1em; }
   .talent-tile-foot{ min-height:14px; }
 }
+
+/* Barre de contrôles unique (2027-01-02, capture d'Aurélien : Share et
+   Reset seuls sur une ligne vide sous la barre des classes). Les onglets
+   de classe, le compteur de points et Share/Reset vivent dans le même
+   panneau sticky : une seule ligne en desktop ; en mobile, les classes
+   en première ligne, puis compteur + barre de progression à gauche et
+   Share/Reset à droite sur la même ligne, aucun vide. */
+.talent-topbar{
+  position:sticky; top:70px; z-index:30;
+  display:flex; align-items:center; gap:8px 16px;
+  background:var(--panel); border:1px solid var(--border-strong);
+  border-radius:var(--radius); padding:8px; margin-bottom:8px;
+  box-shadow:var(--shadow-sm);
+}
+#talent-summary{ position:static; flex:1 1 auto; min-width:0; }
+.talent-summary{
+  background:transparent; border:0; border-radius:0;
+  padding:0; margin:0; box-shadow:none;
+}
+.talent-controls{ flex:none; margin:0; }
+.talent-message{ margin:8px 0 0; }
+@media (max-width:640px){
+  .talent-topbar{
+    top:104px; /* barre supérieure 2 lignes : 8 + ~90 + jeu */
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"tabs tabs" "sum controls";
+    gap:6px; padding:5px; margin-bottom:6px;
+  }
+  #talent-summary, .talent-summary{ display:contents; }
+  .talent-class-tabs{ grid-area:tabs; }
+  .talent-sum-row{ grid-area:sum; flex:none; min-width:0; }
+  .talent-sum-bar{ display:block; flex:1 1 40px; min-width:24px; }
+  .talent-sum-left{ display:none; }
+  .talent-controls{ grid-area:controls; margin:0; }
+  .talent-message{ grid-column:1 / -1; margin:0; }
+}

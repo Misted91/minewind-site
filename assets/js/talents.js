@@ -497,11 +497,15 @@
       '<div class="view-head talent-head"><div class="view-head-main">' +
       '<h1 class="view-title">' + escapeHtml(tr('talents.heading')) + '</h1>' +
       '</div></div>' +
+      // One coherent control bar: class tabs + points counter + Share/Reset
+      // on the same row (Aurélien, 2027-01-02: the buttons must not sit
+      // alone on an empty line under the class bar).
+      '<div class="talent-topbar">' +
       '<div id="talent-summary"></div>' +
       '<div class="talent-controls">' +
       '<button class="build-reset accent talent-share" type="button" id="talent-share" aria-label="' + escapeHtml(tr('talents.share')) + '"><span class="talent-share-label">' + escapeHtml(tr('talents.share')) + '</span></button>' +
       '<button class="build-reset danger talent-reset" type="button" id="talent-reset">' + escapeHtml(tr('talents.reset')) + '</button>' +
-      '</div>' +
+      '</div></div>' +
       '<div id="talent-classes"></div>' +
       '<div id="talent-recap"></div>' +
       '<p class="talent-source">' + escapeHtml(tr('talents.source')) + '<br>' + escapeHtml(tr('talents.resetInfo')) + '</p>' +

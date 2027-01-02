@@ -99,6 +99,8 @@ select option{ background:var(--panel); color:var(--text); }
   /* ---- build tab ---- */
   .set-name-field{ flex-basis:100%; }
   .set-name-input{ font-size:16px; max-width:none; }
+  .set-actions{ width:100%; }
+  .set-actions .build-reset{ flex:1; text-align:center; }
   .slots{ grid-template-columns:1fr; }
   .lvl-select{ width:132px; }
   .ess-input{ font-size:16px; }
@@ -115,8 +117,18 @@ select option{ background:var(--panel); color:var(--text); }
 @media (max-width: 900px){
   .topbar{ flex-wrap:wrap; row-gap:4px; }
   .theme-toggle{ order:1; }
-  .cloud-bar{ order:2; margin-left:auto; }
-  .tabs{ order:3; flex:1 1 100%; }
+  .prices-btn{ order:2; }
+  /* The account cluster shrinks (long server-pill text ellipsizes)
+     instead of dropping to its own row and leaving the first row
+     half empty (coherence review, 2027-01-02). */
+  .topbar .cloud-bar{ order:3; margin-left:auto; flex:1 1 0; min-width:0; }
+  .topbar .cloud-bar .server-status{ flex:1 1 0; min-width:0; }
+  .topbar .cloud-bar .cloud-btn{ flex:none; }
+  .topbar .cloud-bar .cloud-name{ min-width:0; }
+  .topbar .cloud-bar .server-status-text{
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .tabs{ order:4; flex:1 1 100%; }
 }
 
 /* ---------- Very small phones ---------- */

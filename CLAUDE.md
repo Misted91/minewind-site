@@ -42,7 +42,7 @@ sert le dossier. Pas d'étape de compilation.
     Expose `window.EssPicker.filters` pour des filtres de candidats par input ;
     `build.js` y enregistre `filters.build` (essences éligibles à un slot).
   - `selectpick.js` : dropdown stylé partagé pour les `<select>` natifs
-    (`.lvl-select`, `.soul-count`, `.talent-tag-select`).
+    (`.lvl-select`, `.soul-count`).
   - `codex.js` : logique onglet Codex (recherche, cartes, thème).
   - `build.js` : logique onglet Équipement (sets multiples, slots, liste d'achat).
     Gère aussi la barre d'onglets globale (Trade/Codex/Loadout/Talents/Changelog ;

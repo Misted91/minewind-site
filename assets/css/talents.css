@@ -49,32 +49,8 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
   border:1px solid color-mix(in srgb, var(--danger) 35%, transparent);
   border-radius:var(--radius);
 }
-.talent-other{
-  display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;
-  margin:0 0 8px; font-size:13px; color:var(--text-dim);
-}
-.talent-other-chip{
-  font-family:var(--font-sans); font-size:13px; cursor:pointer; color:var(--accent-text);
-  background:var(--accent-soft); border:1px solid var(--accent-line);
-  border-radius:999px; min-height:var(--target); padding:6px 14px; transition:all .13s ease;
-}
-.talent-other-chip:hover{ border-color:var(--accent); }
-
 /* ---------- Controls ---------- */
-.talent-controls{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-.talent-search{
-  flex:1 1 220px; font-family:var(--font-sans); font-size:15px; color:var(--text);
-  background:var(--panel); border:1px solid var(--control-border); border-radius:8px;
-  min-height:var(--target); padding:9px 12px;
-}
-.talent-search::placeholder{ color:var(--text-dim); opacity:1; }
-.talent-search:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
-.talent-tag-select{
-  flex:0 1 220px; font-family:var(--font-sans); font-size:14px; color:var(--text);
-  background:var(--panel); border:1px solid var(--control-border); border-radius:8px;
-  min-height:var(--target); padding:9px 10px; cursor:pointer;
-}
-.talent-tag-select:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.talent-controls{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-bottom:12px; }
 
 /* ---------- Compact board : 7 tier rows ----------
    Étiquette « Tier N » en rail à gauche ; la teinte or s'intensifie de
@@ -137,7 +113,6 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
 .talent-tile.locked{ border-style:dashed; border-color:var(--border); background:var(--panel-2); }
 .talent-tile.locked:hover{ border-color:var(--border-strong); }
 .talent-tile.locked .talent-tile-name{ color:var(--text-dim); font-weight:500; }
-.talent-tile.dimmed{ opacity:.4; }
 .talent-tile-name{
   font-size:13px; font-weight:600; line-height:1.2; color:var(--text);
   transition:color .2s ease;
@@ -307,8 +282,6 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
   .talent-class-tab-name{ font-size:13px; }
   .talent-sum-row{ flex:0 0 auto; }
   .talent-sum-bar, .talent-sum-left{ display:none; }
-  .talent-search{ font-size:16px; flex-basis:150px; } /* anti-zoom iOS */
-  .talent-tag-select{ flex:1 1 120px; font-size:16px; }
   /* 4 tuiles par ligne, rail Tier à gauche sur les 2 lignes */
   .talent-tier-row{ grid-template-columns:48px repeat(4, minmax(0, 1fr)); gap:4px; }
   .talent-tier-label{ grid-row:span 2; }
@@ -328,10 +301,9 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
   .talent-detail.pop{ animation:talentSheetIn .18s ease both; }
 }
 
-/* Share dans la barre de contrôles, Reset dans l'en-tête du résumé :
-   plus de rangée d'actions au-dessus du plateau (prototype compact). */
-.talent-share{ flex:none; }
-.talent-reset{ flex:none; margin-left:auto; }
+/* Share et Reset ensemble en haut, dans la barre de contrôles au-dessus
+   du plateau (Reset remonté du résumé à la demande d'Aurélien). */
+.talent-share, .talent-reset{ flex:none; min-height:var(--target); }
 .talent-recap-head .talent-recap-classes{ margin-left:0; }
 
 /* ---------- Compact phone board : les 7 tiers sur un écran ----------
@@ -356,10 +328,8 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
   .talent-sum-total{ font-size:13px; }
   .talent-sum-total strong{ font-size:14px; }
   .talent-controls{ flex-wrap:nowrap; gap:6px; margin-bottom:6px; }
-  .talent-search{ flex:1 1 auto; min-width:0; min-height:42px; padding:8px 10px; }
-  .talent-tag-select{ flex:0 1 154px; min-width:0; min-height:42px; padding:8px 26px 8px 8px; }
-  .talent-share{
-    min-height:42px; min-width:42px; padding:8px 10px;
+  .talent-share, .talent-reset{
+    min-height:44px; min-width:44px; padding:8px 10px;
     display:inline-flex; align-items:center; justify-content:center;
   }
   .talent-share-label{ display:none; }
@@ -380,7 +350,6 @@ html[data-tab="talents"] .wrap{ padding-top:16px; }
 }
 @media (max-width:400px){
   .talent-tier-row{ grid-template-columns:46px repeat(4, minmax(0, 1fr)); }
-  .talent-tag-select{ flex-basis:124px; }
   .talent-class-tab-pts{ display:none; } /* le total /31 reste, les pts par classe sont dans le résumé */
 }
 

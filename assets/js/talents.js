@@ -194,7 +194,6 @@
   function escapeHtml(s){
     return (s || '').replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   }
-  function norm(s){ return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
 
   // ---- state + persistence ----
   var STORE_KEY = 'minewind-talents';
@@ -242,8 +241,6 @@
   }
   importFromHash();
 
-  var query = '';
-  var activeTag = '';
   var message = '';
   var built = false;
   var selected = null; // {cls, name} — detail panel, click never allocates
@@ -257,6 +254,7 @@
     activeClass = importedClass;
     try { localStorage.setItem(CLASS_KEY, activeClass); } catch (e) {}
   }
+  function tierNumber(p){ return TIERS.indexOf(p) + 1; } // 0 pts = Tier 1 … 30 pts = Tier 7
   function setClass(cls){
     if (CLASSES.indexOf(cls) < 0) return;
     activeClass = cls;
@@ -264,23 +262,6 @@
     renderDynamic();
   }
 
-  function allTags(){
-    var seen = {}, out = [];
-    CLASSES.forEach(function(cls){
-      (DATA.classes[cls] || []).forEach(function(t){
-        tagsOf(t).forEach(function(tag){ if (!seen[tag]){ seen[tag] = 1; out.push(tag); } });
-      });
-    });
-    return out.sort();
-  }
-  function tierNumber(p){ return TIERS.indexOf(p) + 1; } // 0 pts = Tier 1 … 30 pts = Tier 7
-  function matches(t){
-    if (activeTag && tagsOf(t).indexOf(activeTag) < 0) return false;
-    if (!query) return true;
-    var hay = norm(t.name + ' ' + t.description + ' ' + (t.category || ''));
-    return norm(query).split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
-  }
-  function filtering(){ return !!(query || activeTag); }
 
   function pipsHtml(lvl, max){
     var pips = '';
@@ -294,26 +275,13 @@
     var spent = classPoints(state, cls);
     var locked = spent < t.requiresPoints && lvl === 0;
     var isSel = selected && selected.cls === cls && selected.name === t.name;
-    var dim = filtering() && !matches(t);
     return '<button type="button" class="talent-tile' + (t.requiresPoints === 30 ? ' capstone' : '') + (lvl ? ' allocated' : '') + (locked ? ' locked' : '') +
-      (lvl >= t.maxLevel ? ' maxed' : '') + (isSel ? ' selected' : '') + (dim ? ' dimmed' : '') + '"' +
+      (lvl >= t.maxLevel ? ' maxed' : '') + (isSel ? ' selected' : '') + '"' +
       ' data-tile="' + escapeHtml(cls) + '|' + escapeHtml(t.name) + '" aria-pressed="' + !!isSel + '"' +
       ' title="' + escapeHtml(t.name + ' — ' + fmt(tr('talents.levelOf'), { n: lvl, max: t.maxLevel })) + '">' +
       '<span class="talent-tile-name">' + escapeHtml(t.name) + '</span>' +
       '<span class="talent-tile-foot">' + pipsHtml(lvl, t.maxLevel) +
       '<span class="talent-lvl">' + lvl + '/' + t.maxLevel + '</span></span></button>';
-  }
-
-  function otherMatchesHtml(){
-    if (!filtering()) return '';
-    var chips = CLASSES.filter(function(cls){ return cls !== activeClass; }).map(function(cls){
-      var n = (DATA.classes[cls] || []).filter(matches).length;
-      if (!n) return '';
-      return '<button type="button" class="talent-other-chip" data-cls="' + escapeHtml(cls) + '">' +
-        escapeHtml(cls) + ' · ' + n + '</button>';
-    }).join('');
-    if (!chips) return '';
-    return '<p class="talent-other">' + escapeHtml(tr('talents.alsoIn')) + ' ' + chips + '</p>';
   }
 
   // Empty slots in the SWRD talent-builder grid (7 slots per tier), kept at
@@ -357,7 +325,7 @@
       return '<div class="talent-tier-row' + (locked ? ' locked' : ' unlocked') + (p === 30 ? ' capstone-row' : '') + '" style="--ti:' + i + '">' + label +
         cells + '</div>';
     }).join('');
-    return otherMatchesHtml() + '<div class="talent-board" data-class="' + escapeHtml(cls) + '" role="group" aria-label="' + escapeHtml(cls) + '">' + rows + '</div>';
+    return '<div class="talent-board" data-class="' + escapeHtml(cls) + '" role="group" aria-label="' + escapeHtml(cls) + '">' + rows + '</div>';
   }
 
   function summaryBarHtml(){
@@ -404,10 +372,7 @@
     }).join('');
     var head = '<summary class="talent-recap-head"><span class="talent-recap-title">' + escapeHtml(tr('talents.summaryTitle')) + '</span>' +
       '<span class="talent-recap-classes">' + perClass +
-      '<span class="talent-recap-class total">' + escapeHtml(tr('talents.spent')) + ' <strong>' + total + ' / ' + MAX_POINTS + '</strong></span></span>' +
-      // Reset lives in the recap head (compact board prototype): the head
-      // row above the board is gone on phones, so the 7 tiers fit one screen.
-      '<button class="build-reset danger talent-reset" type="button" id="talent-reset">' + escapeHtml(tr('talents.reset')) + '</button></summary>';
+      '<span class="talent-recap-class total">' + escapeHtml(tr('talents.spent')) + ' <strong>' + total + ' / ' + MAX_POINTS + '</strong></span></span>' + '</summary>';
     if (!total) return '<details class="talent-recap" open>' + head +
       '<p class="talent-recap-empty">' + escapeHtml(tr('talents.noStats')) + '</p></details>';
     var stats = agg.stats.map(function(s){
@@ -528,20 +493,14 @@
   function render(){
     var inner = document.getElementById('talents-inner');
     if (!inner) return;
-    var tagOptions = '<option value="">' + escapeHtml(tr('talents.allTags')) + '</option>' +
-      allTags().map(function(tag){
-        return '<option value="' + escapeHtml(tag) + '"' + (tag === activeTag ? ' selected' : '') + '>' + escapeHtml(tag) + '</option>';
-      }).join('');
     inner.innerHTML =
       '<div class="view-head talent-head"><div class="view-head-main">' +
       '<h1 class="view-title">' + escapeHtml(tr('talents.heading')) + '</h1>' +
       '</div></div>' +
       '<div id="talent-summary"></div>' +
       '<div class="talent-controls">' +
-      '<input type="search" id="talent-search" class="talent-search" placeholder="' + escapeHtml(tr('talents.search')) + '"' +
-      ' aria-label="' + escapeHtml(tr('talents.search')) + '" autocomplete="off" spellcheck="false" enterkeyhint="search" value="' + escapeHtml(query) + '">' +
-      '<select id="talent-tag" class="talent-tag-select" aria-label="' + escapeHtml(tr('talents.allTags')) + '">' + tagOptions + '</select>' +
       '<button class="build-reset accent talent-share" type="button" id="talent-share" aria-label="' + escapeHtml(tr('talents.share')) + '"><span class="talent-share-label">' + escapeHtml(tr('talents.share')) + '</span></button>' +
+      '<button class="build-reset danger talent-reset" type="button" id="talent-reset">' + escapeHtml(tr('talents.reset')) + '</button>' +
       '</div>' +
       '<div id="talent-classes"></div>' +
       '<div id="talent-recap"></div>' +
@@ -550,14 +509,6 @@
     built = true;
     renderDynamic();
 
-    document.getElementById('talent-search').addEventListener('input', function(ev){
-      query = ev.target.value;
-      renderDynamic();
-    });
-    document.getElementById('talent-tag').addEventListener('change', function(ev){
-      activeTag = ev.target.value;
-      renderDynamic();
-    });
     document.getElementById('talent-share').addEventListener('click', function(ev){
       var url = location.origin + location.pathname + '#t=' + encode(state);
       var btn = ev.currentTarget;
@@ -590,8 +541,8 @@
   var inner = document.getElementById('talents-inner');
   if (inner){
     inner.addEventListener('click', function(ev){
-      // Reset sits in the recap <summary>, rebuilt on every renderDynamic:
-      // delegate, and stop the click from toggling the <details>.
+      // Reset sits in the top controls next to Share (moved up at
+      // Aurélien's request); delegated like the rest of the tab.
       if (ev.target.closest('#talent-reset')){
         ev.preventDefault();
         ev.stopPropagation();
